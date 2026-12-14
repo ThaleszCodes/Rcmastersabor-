@@ -1,0 +1,143 @@
+.destaque {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  color: white;
+  text-align: left;
+  background: linear-gradient(#f9f7f1, #fbfaf6 16%, white 17%);
+}
+.desktop,
+.mobile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.mobile {
+  display: none;
+}
+.frame {
+  width: min(100%, 1480px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  padding: 8.9% 4% 8.9% 10%;
+  padding-block: min(8.9vw, 132px);
+}
+.info {
+  font-size: clamp(14px, 1.48vw, 22px);
+}
+.selo {
+  display: inline-block;
+  padding: 0.54em 1em;
+  background: #ffb021;
+  color: #700900;
+  text-transform: uppercase;
+  font-size: 0.88em;
+  line-height: 1.1;
+  font-weight: 800;
+  border-radius: 3em;
+}
+.info h2,
+.info strong {
+  color: white;
+  font:
+    700 3.42em/1.1 Oswald,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.info h2 {
+  margin: 0.29em 0;
+  max-width: 7em;
+}
+.info p {
+  max-width: 22em;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+.info strong {
+  display: block;
+  font-size: 2.33em;
+  margin: 0.54em 0 0.76em;
+}
+.info button {
+  font-size: 1em;
+  padding: 0.65em 1.1em;
+  box-shadow: 0 5px 12px #54000555;
+  transition: transform 0.22s;
+}
+.info button:hover {
+  transform: translateY(-2px);
+}
+.produto {
+  width: 97%;
+  justify-self: end;
+  overflow: visible;
+}
+.sanduiche,
+.mesa {
+  filter: drop-shadow(0px 4px 4px #4a12033b);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folha,
+  .bacon {
+    transform-origin: center;
+    animation: flutuar 5s ease-in-out infinite alternate;
+  }
+  .bacon {
+    animation-delay: -3s;
+    animation-duration: 4s;
+  }
+  @keyframes flutuar {
+    from {
+      transform: translateY(-6px) rotate(-0.7deg);
+    }
+    to {
+      transform: translateY(7px) rotate(0.7deg);
+    }
+  }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .frame {
+    padding-inline: 7% 3%;
+    grid-template-columns: 43% 57%;
+  }
+  .info h2 {
+    font-size: 3em;
+  }
+}
+@media (max-width: 760px) {
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .frame {
+    display: block;
+    padding: clamp(74px, 22vw, 120px) 0 5vw;
+    width: min(100%, 560px);
+  }
+  .info {
+    margin: 0 9%;
+    font-size: clamp(14px, 3.6vw, 19px);
+  }
+  .info h2 {
+    font-size: clamp(34px, 10.6vw, 59px);
+    margin: 0.3em 0;
+    line-height: 1.14;
+  }
+  .info strong {
+    font-size: 2.1em;
+    margin: 0.52em 0 0.7em;
+  }
+  .info button {
+    min-height: 44px;
+  }
+  .produto {
+    margin: 3vw auto 0;
+    width: 94%;
+  }
+}
