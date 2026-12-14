@@ -1,18 +1,49 @@
 import { Filtrar } from "../data/catalogo";
+import styles from "./Passos.module.css";
+
+const etapas = [
+  [
+    "Escolha seu favorito",
+    "Navegue pelo cardápio e escolha o que deu vontade.",
+    "cardapio",
+  ],
+  [
+    "Chame no WhatsApp",
+    "Envie seu pedido direto para a nossa equipe.",
+    "conversa",
+  ],
+  [
+    "Pronto, agora é só aproveitar",
+    "Preparamos tudo fresquinho para você saborear.",
+    "lanche",
+  ],
+];
+
 export default function Passos({ filtrar }: Filtrar) {
   return (
-    <section className="cream">
-      <h2>Pedir é fácil. Aproveitar é melhor ainda.</h2>
-      <ol className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto my-12">
-        {[
-          ["Escolha seu favorito", "Filtre por categoria e toque em Pedir."],
-          ["Chame no WhatsApp", "Confira a quantidade e envie a mensagem."],
-          ["Agora é só aproveitar", "Combine a entrega ou a retirada."],
-        ].map(([titulo, texto], i) => (
-          <li key={titulo}>
-            <b>0{i + 1}</b>
+    <section
+      id="como-pedir"
+      className={styles.passos}
+      aria-labelledby="titulo-passos"
+    >
+      <h2 id="titulo-passos">
+        Pedir é fácil. <span>Aproveitar é melhor ainda.</span>
+      </h2>
+      <ol role="list">
+        {etapas.map(([titulo, texto, icone], i) => (
+          <li key={icone}>
+            <div aria-hidden="true" className={styles.arte}>
+              <span>0{i + 1}</span>
+              <img
+                src={`/passos/${icone}.svg`}
+                alt=""
+                width="100"
+                height="100"
+              />
+            </div>
             <h3>{titulo}</h3>
-            {texto}
+            <p>{texto}</p>
+            {i < 2 && <span className={styles.seta} aria-hidden="true" />}
           </li>
         ))}
       </ol>
