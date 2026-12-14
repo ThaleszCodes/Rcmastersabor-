@@ -1,12 +1,14 @@
 # RC Master Sabor
 
-Landing page e cardápio digital em português. A versão inicial usa a prévia v4.
+Landing page e cardápio digital em Next.js, TypeScript e Tailwind CSS.
 
 ## Desenvolvimento
 
-Use `python3 -m http.server 8000` na raiz e abra http://localhost:8000.
-Na Vercel, importe a raiz como site estático (Other), sem comando de build.
+Use Node.js 22, execute `npm ci` e `npm run dev`. Para validar a versão de produção, execute `npm run build`.
 
-## Antes de divulgar
+## Vercel
 
-Confirme os produtos, preços e o WhatsApp comercial da loja. Enquanto o telefone estiver vazio, a janela de pedido mostra apenas a prévia da mensagem.
+Importe a raiz do repositório com o preset Next.js. A variável NEXT_PUBLIC_WHATSAPP recebe o número comercial com DDI e DDD, somente dígitos. Sem ela, o pedido funciona como prévia. Após configurar, gere novo deploy.
+
+Produtos e preços são ilustrativos até a revisão da loja. Edite os dados em `data/catalogo.ts`. As sete seções ficam em `components` e os recursos visuais em `public`.
+

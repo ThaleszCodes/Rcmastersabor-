@@ -1,9 +1,0 @@
-footer { background:var(--r); padding:54px 0 }
-footer h2 { color:white }
-footer a { margin:12px }
-@media(max-width:800px) { footer .row { flex-direction:column } }
-footer { background:linear-gradient(115deg,#710217,#a00a20); padding:44px 0 24px }
-footer .bottom { margin-top:32px; padding-top:18px; border-top:1px solid #fff4; font-size:14px; color:#fff3eb }
-footer a { margin:0 }
-@media(max-width:800px) { footer .row { gap:24px } }
-@media(max-width:800px) { footer .bottom { gap:12px } }
