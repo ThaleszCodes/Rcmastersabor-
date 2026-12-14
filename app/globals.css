@@ -262,24 +262,24 @@ mark {
   .trilha {
     display: block;
     background-image: url(/diagonal.svg);
-    font-size: 5.6vw;
+    font-size: 4.65vw;
     margin-top: 4vw;
     padding: 0 0 3vw;
   }
   .trilha a {
     display: block;
-    width: 49%;
-    margin-left: 7%;
-    padding-bottom: 4vw;
+    width: 40%;
+    margin-left: 9%;
+    padding-bottom: 3.3vw;
   }
   .trilha a:nth-child(2) {
-    margin: -10vw 0 0 24%;
+    margin: -3.5vw 0 0 29%;
   }
   .trilha a:last-child {
-    margin: -10vw 0 0 44%;
+    margin: -3.5vw 0 0 51%;
   }
   .trilha strong {
-    margin-top: -5vw;
+    margin-top: -4vw;
   }
   .especial {
     flex-direction: column;
