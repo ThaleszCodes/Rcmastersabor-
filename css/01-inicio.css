@@ -1,0 +1,37 @@
+header,footer { color:white; text-align:center; background:#fff url(../assets/01-inicio/desktop.svg) center top/100% 83% no-repeat; padding:24px 0 }
+nav { border:1px solid #fff5; border-radius:23px; padding:10px 20px; background:#40001444; box-shadow:0 12px 24px #38001033; position:relative }
+nav div { display:flex; gap:32px }
+#toggle { display:none }
+h1 { font-size:clamp(38px,5vw,78px); color:white; transform:scaleX(.84) }
+header p { margin:5vh 0 10px; font-size:1.3em }
+header img { display:block; width:min(96%,80vh,880px); margin:10px auto }
+header>a { color:var(--r) }
+@media(max-width:800px) { header { background-image:url(../assets/01-inicio/mobile.svg); background-size:100% 77% } }
+@media(max-width:800px) { nav { padding:10px; gap:5px } }
+@media(max-width:800px) { nav .wa { font-size:0; padding:3px 9px } }
+@media(max-width:800px) { nav .wa:before { font-size:24px } }
+@media(max-width:800px) { #toggle { display:block; padding:6px; background:none; font-size:22px } }
+@media(max-width:800px) { nav div { display:none } }
+@media(max-width:800px) { nav.open div { display:grid; position:absolute; top:100%; right:0; background:var(--r); padding:26px; gap:20px; border-radius:14px } }
+@media(max-width:800px) { nav { z-index:2 } }
+@media(max-width:800px) { header p { font-size:16px; margin-top:65px } }
+@media(max-width:800px) { h1 { font-size:clamp(36px,10vw,61px) } }
+@media(max-width:800px) { header img { margin:40px auto 34px; width:100% } }
+h1 { transform:none; font-size:clamp(44px,5.3vw,86px); margin:auto; width:94%; text-wrap:balance }
+header img { margin:18px auto }
+header>a:after { content:''; display:block; width:11px; height:11px; transform:rotate(45deg); border:solid currentColor; border-width:0 3px 3px 0; margin:5px auto }
+nav a:hover,footer a:hover { text-decoration:underline }
+@media(min-width:801px) and (max-width:1060px) { nav div { gap:14px } }
+@media(min-width:801px) and (max-width:1060px) { nav { font-size:15px; padding:10px } }
+@media(max-width:800px) { nav .wa { margin-left:auto; width:44px; padding:0 } }
+@media(max-width:800px) { #toggle { width:44px } }
+@media(max-width:800px) { header p { margin:clamp(38px,7vh,70px) auto 12px; font-size:clamp(14px,4vw,20px) } }
+@media(max-width:800px) { h1 { font-size:clamp(35px,11.6vw,70px); max-width:13em } }
+@media(max-width:800px) { header img { margin:30px auto; width:min(100%,590px) } }
+header p { margin-top:clamp(32px,5vh,68px) }
+header img { width:min(96%,max(620px,79vh),880px) }
+header>a { display:inline-block; min-height:48px; font-size:19px }
+nav div a { padding:10px 0 }
+nav.open div { box-shadow:0 12px 24px #41001040; gap:4px; padding:16px 28px }
+@media(max-width:800px) { header img { width:min(100%,580px) } }
+@media (min-width:801px) and (max-width:940px) { nav div {gap:10px} nav .wa {font-size:0; width:44px; gap:0; padding:0} }

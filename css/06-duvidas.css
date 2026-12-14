@@ -1,0 +1,22 @@
+#faq { padding:150px 0 110px; grid-template-columns:35% 1fr }
+details { border-bottom:1px solid #89051b55; padding:21px 0 }
+summary { color:var(--r); list-style:none }
+summary:after { content:'+'; float:right }
+details[open] summary:after { content:'−' }
+@media(max-width:800px) { #faq { padding:104px 0 70px } }
+#faq { align-items:start; counter-reset:q }
+#faq h2 { margin-bottom:30px }
+summary { display:flex; align-items:center; gap:18px; font-size:clamp(17px,1.45vw,22px); line-height:1.35 }
+summary:before { counter-increment:q; content:counter(q,decimal-leading-zero); color:#ae6100 }
+summary:after { margin-left:auto; font-size:26px }
+details p { margin:14px 32px 0 43px }
+@media(max-width:800px) { #faq { padding-top:90px } }
+@media(max-width:800px) { summary { gap:12px } }
+@media(max-width:800px) { details p { margin-left:32px } }
+#faq { align-items:start; padding-top:clamp(94px,10vw,150px) }
+#faq button { margin-top:4px }
+summary:hover { color:#b40b21 }
+summary::-webkit-details-marker { display:none }
+@media(max-width:800px) { #faq { gap:14px } }
+@media(max-width:800px) { #faq h2 { margin-bottom:18px } }
+@media(max-width:800px) { #faq { grid-template-columns:1fr } }

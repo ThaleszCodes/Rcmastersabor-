@@ -1,0 +1,38 @@
+* { box-sizing:border-box }
+body { margin:0; font:17px/1.5 Arial,sans-serif; color:#301b18; --r:#89051b; background:#fffaf4 }
+a,button,summary { cursor:pointer; color:inherit; font:inherit; font-weight:bold; text-decoration:none }
+button,.btn { border:none; border-radius:10px; background:var(--r); color:white; padding:12px 21px; display:inline-block }
+button:hover,.btn:hover { filter:brightness(1.17) }
+.wa { background:#087a40; color:white }
+.wa:before { content:'✆ '; font-size:1.15em }
+nav,.wrap { width:min(1140px,90%); margin:auto }
+nav,.row { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.brand { font:italic bold 29px 'Brush Script MT',Georgia }
+h1,h2,h3,strong { font-family:Impact,'Arial Narrow','DejaVu Sans Condensed',sans-serif; font-weight:950; letter-spacing:-.045em; line-height:1.04; margin:0; color:var(--r) }
+h2 { font-size:clamp(35px,4vw,60px); margin:14px 0 }
+section { padding:80px 0; text-align:center }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin:45px auto }
+strong { font-size:30px }
+[hidden] { display:none!important }
+#chef,#faq { text-align:left; display:grid; grid-template-columns:43% 1fr; gap:7%; align-items:center }
+small { font-size:14px; letter-spacing:.12em; font-weight:bold; color:var(--r) }
+small:before { content:''; display:block; width:88px; height:5px; background:#f6ac08; margin:20px 0 }
+@media(max-width:800px) { .brand { font-size:21px } }
+@media(max-width:800px) { .grid,#chef,#faq { grid-template-columns:1fr; gap:26px } }
+@media(max-width:800px) { section { padding:50px 0 } }
+@font-face { font-family:Oswald; src:url(../assets/fontes/oswald.ttf); font-weight:700 }
+@font-face { font-family:Caveat; src:url(../assets/fontes/caveat.ttf); font-weight:700 }
+.brand { font:700 clamp(23px,3vw,36px)/1 Caveat,cursive; white-space:nowrap }
+h1,h2,h3,strong,#steps b { font-family:Oswald,sans-serif; font-weight:700; letter-spacing:-.022em; line-height:1.14 }
+.wa { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border-radius:30px; padding:11px 18px }
+.wa:before { content:''; width:21px; height:21px; background:center/contain no-repeat url(../assets/icones/wa.svg) }
+:focus-visible { outline:3px solid #ec9900; outline-offset:3px }
+@media(min-width:801px) and (max-width:1060px) { .grid { gap:16px } }
+@media(min-width:801px) and (max-width:1060px) { strong { font-size:24px } }
+@media(min-width:801px) and (max-width:1060px) { .wa { padding:10px 13px } }
+@media(max-width:370px) { strong { font-size:24px } }
+@media(max-width:370px) { .wa { padding:10px 13px } }
+@media(max-width:370px) { .brand { font-size:21px } }
+h2 { text-wrap:balance }
+#chef,#faq { align-items:center }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }

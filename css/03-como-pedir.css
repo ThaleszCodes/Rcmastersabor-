@@ -1,0 +1,12 @@
+#steps b { display:block; font-size:54px; color:#d39006 }
+#steps h3 { font-size:25px }
+#steps h3 { margin:12px 0 }
+@media(max-width:800px) { #steps .grid { gap:35px } }
+#steps { padding-block:clamp(60px,7vw,110px) }
+#steps b { font-size:31px; background:#ffedc2; color:#89051b; display:grid; place-items:center; width:64px; height:64px; border-radius:50%; margin:auto }
+#steps .grid>div { position:relative }
+@media(min-width:801px) { #steps .grid>div+div:before { content:''; position:absolute; right:68%; top:32px; width:72%; border-top:2px dashed #deb877 } }
+@media(max-width:800px) { #steps .grid { max-width:400px; text-align:left; margin:36px auto } }
+@media(max-width:800px) { #steps .grid>div { padding-left:76px } }
+@media(max-width:800px) { #steps b { position:absolute; left:0; top:0; width:56px; height:56px; font-size:27px } }
+@media(max-width:800px) { #steps h3 { margin:0 0 6px; font-size:22px } }

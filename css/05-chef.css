@@ -1,0 +1,14 @@
+#chef { padding-bottom:0 }
+.portrait { position:relative; isolation:isolate }
+.portrait:before { content:''; position:absolute; background:var(--r); inset:25% 0 -12% -45%; border-radius:50%; z-index:-1 }
+.portrait img { display:block; width:100%; clip-path:ellipse(65% 63% at 47% 41%) }
+@media(max-width:800px) { #chef div:last-child { grid-row:1 } }
+@media(max-width:800px) { .portrait { max-width:420px } }
+#chef p { font-size:clamp(18px,1.6vw,23px) }
+.portrait { background:var(--r); border-radius:48% 48% 50% 50% / 30% 30% 22% 22%; background:linear-gradient(transparent 30%,var(--r) 30%) }
+.portrait:before { inset:32% 4% -7% -10%; border-radius:45% 55% 48% 52%; background:#af0c23 }
+.portrait img { clip-path:ellipse(67% 71% at 50% 27%) }
+@media(max-width:800px) { .portrait { margin:auto; width:90% } }
+.portrait { background:none }
+.portrait:before { inset:24% 0 -5% -6%; background:linear-gradient(130deg,#b70c23,#790019) }
+.portrait img { clip-path:ellipse(56% 65% at 50% 33%) }

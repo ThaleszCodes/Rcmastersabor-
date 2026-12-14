@@ -1,0 +1,18 @@
+dialog { border:0; padding:32px; border-radius:20px; width:min(440px,92%) }
+dialog::backdrop { background:#27000c99 }
+dialog h3 { font-size:28px }
+dialog p:last-of-type { font-size:15px; color:#614e48 }
+dialog { color:#301b18; padding:28px; max-height:90dvh }
+dialog h3 { padding-right:38px; line-height:1.25 }
+dialog .close { position:absolute; right:12px; top:12px; padding:0; width:44px; height:44px; font:28px Arial; color:var(--r); background:#fff4ee; border-radius:50% }
+dialog .count { margin:22px 0; gap:10px; justify-content:start }
+.count button { width:44px; height:44px; padding:0; font-size:23px }
+.count output { min-width:32px; text-align:center; font-weight:bold }
+.count strong { margin-left:auto; font-size:24px }
+.count button:disabled { background:#efe4df; color:#795752; cursor:default }
+dialog #msg { background:#fff6ed; border-radius:12px; padding:16px; white-space:pre-line }
+dialog .wa { width:100% }
+body:has(dialog[open]) { overflow:hidden }
+@media(max-width:380px) { dialog { padding:22px 16px } }
+@media(max-width:380px) { .count strong { font-size:21px } }
+@media(max-width:380px) { .count output { min-width:20px } }
