@@ -23,50 +23,71 @@ export default function Pedido({
       subtotal +
       ". Pode confirmar a disponibilidade?"
     : "Olá! Gostaria de informações sobre o cardápio.";
+  const envio = telefone && /^\d{12,13}$/.test(telefone);
   return (
     <dialog
+      className="pedido"
       aria-labelledby="titulo"
       ref={ref}
       onClose={fechar}
-      className="m-auto p-7 rounded-2xl w-96 max-w-[92%] backdrop:bg-black/60"
     >
-      <h3 id="titulo">{produto?.nome || "Fale com a RC"}</h3>
-      {produto && (
-        <div className="flex items-center justify-between my-5">
-          <button
-            aria-label="Diminuir"
-            disabled={n === 1}
-            onClick={() => set(n - 1)}
-          >
-            −
-          </button>
-          {n}
-          <button
-            aria-label="Aumentar"
-            disabled={n === 99}
-            onClick={() => set(n + 1)}
-          >
-            +
-          </button>
-          <output>{subtotal}</output>
-        </div>
-      )}
-      <p className="my-4">{texto}</p>
-      {telefone && /^\d{12,13}$/.test(telefone) ? (
-        <a
-          className="wa"
-          href={
-            "https://wa.me/" + telefone + "?text=" + encodeURIComponent(texto)
-          }
-        >
-          Enviar pelo WhatsApp
-        </a>
-      ) : (
-        <p>Prévia sem envio. WhatsApp ainda não configurado.</p>
-      )}
-      <button className="block mt-4" onClick={() => ref.current?.close()}>
-        Voltar
+      <button
+        className="fechar"
+        aria-label="Fechar"
+        onClick={() => ref.current?.close()}
+      >
+        ×
       </button>
+      {produto && <img src={produto.foto} alt="" />}
+      <div className="resumo">
+        <h3 id="titulo">{produto?.nome || "Fale com a RC"}</h3>
+        {produto && (
+          <>
+            <p>{produto.descricao}</p>
+            <div className="quantidade">
+              <div role="group" aria-label="Quantidade">
+                <button
+                  aria-label="Diminuir"
+                  disabled={n === 1}
+                  onClick={() => set(n - 1)}
+                >
+                  −
+                </button>
+                <b>{n}</b>
+                <button
+                  aria-label="Aumentar"
+                  disabled={n === 99}
+                  onClick={() => set(n + 1)}
+                >
+                  +
+                </button>
+              </div>
+              <div>
+                Subtotal<output>{subtotal}</output>
+              </div>
+            </div>
+          </>
+        )}
+        <small>Mensagem para a RC</small>
+        <p className="mensagem">{texto}</p>
+        {envio ? (
+          <a
+            className="wa"
+            href={
+              "https://wa.me/" + telefone + "?text=" + encodeURIComponent(texto)
+            }
+          >
+            Enviar pelo WhatsApp
+          </a>
+        ) : (
+          <p className="aviso">
+            Prévia sem envio. WhatsApp ainda não configurado.
+          </p>
+        )}
+        <button className="voltar" onClick={() => ref.current?.close()}>
+          Voltar
+        </button>
+      </div>
     </dialog>
   );
 }

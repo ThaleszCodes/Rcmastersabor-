@@ -9,6 +9,7 @@ export const categorias = [
 export const produtos = [
   {
     nome: "Duplo Artesanal Bacon",
+    resumo: "Dois burgers artesanais, cheddar, bacon crocante e molho da casa.",
     descricao:
       "Pão brioche, dois burgers artesanais, queijo cheddar, bacon crocante e molho especial da casa.",
     centavos: 2990,

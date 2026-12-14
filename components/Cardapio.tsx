@@ -51,6 +51,7 @@ export default function Cardapio({
         <div
           id="lista-produtos"
           className={s.grade}
+          key={categoria}
           data-resumo={!categoria && !expandido}
         >
           {itens.map((p) => {
@@ -61,12 +62,14 @@ export default function Cardapio({
                 className={destaque ? s.destaque : undefined}
               >
                 <div className={s.foto}>
-                  <img src={p.foto} alt="" loading="lazy" />
+                  <img src={p.foto} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className={s.dados}>
-                  {destaque && <span className={s.selo}>Produto destaque</span>}
+                  {destaque && (
+                    <span className={s.selo}>Destaque da semana</span>
+                  )}
                   <h3>{p.nome}</h3>
-                  <p>{p.descricao}</p>
+                  <p>{p.resumo ?? p.descricao}</p>
                   <div className={s.acao}>
                     <strong>{moeda(p.centavos)}</strong>
                     <button
