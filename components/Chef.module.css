@@ -1,0 +1,154 @@
+.chef {
+  padding: 0;
+  background: linear-gradient(180deg, #faf7f1, #fff3de);
+  text-align: left;
+  color: #7c0718;
+  overflow: clip;
+}
+.composicao {
+  max-width: 1440px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: 5%;
+  align-items: center;
+  position: relative;
+}
+.composicao:before {
+  content: "";
+  position: absolute;
+  inset: 0 72% 0 0;
+  background: linear-gradient(138deg, #790016, #af0022);
+  border-radius: 0 58% 38% 0 / 0 88% 12% 0;
+}
+.retrato {
+  align-self: end;
+  position: relative;
+  overflow: hidden;
+  border-bottom-right-radius: 38% 27%;
+}
+.retrato img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -14%;
+}
+.historia {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 0 5%;
+  padding-block: min(10vw, 144px) min(6vw, 86px);
+}
+.fundo {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -6%;
+  color: transparent;
+  -webkit-text-stroke: 1px #d596462f;
+  font:
+    700 min(16vw, 230px)/1 Oswald,
+    sans-serif;
+  transform: skew(-8deg) translateY(-30%);
+  letter-spacing: -0.045em;
+  user-select: none;
+}
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(12px, 1.2vw, 17px);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.rotulo:before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #b50d26;
+}
+.chef .historia h2 {
+  font-size: min(4.72vw, 68px);
+  margin: 0.22em 0 0.34em;
+  color: #880819;
+  line-height: 1.12;
+}
+.texto {
+  font-size: clamp(16px, 1.65vw, 24px);
+  line-height: 1.47;
+  max-width: 34em;
+  text-wrap: pretty;
+  color: #501b19;
+}
+.assinatura {
+  margin-top: clamp(20px, 2.2vw, 34px);
+  font:
+    700 clamp(21px, 2.7vw, 40px)/1.15 Oswald,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.assinatura svg {
+  margin-bottom: 12px;
+}
+@media (min-width: 1441px) {
+  .composicao:before {
+    left: calc(720px - 50vw);
+  }
+}
+@media (max-width: 767px) {
+  .composicao {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+  .composicao:before {
+    display: none;
+  }
+  .historia {
+    width: 100%;
+    padding: clamp(64px, 16vw, 96px) 7% 0;
+  }
+  .fundo {
+    font-size: 30vw;
+    top: 0;
+    left: 11%;
+    transform: skew(-7deg) translateY(-8%);
+  }
+  .chef .historia h2 {
+    font-size: clamp(30px, 8.9vw, 54px);
+    margin: 12px 0 16px;
+  }
+  .texto {
+    max-width: 32em;
+    font-size: clamp(16px, 3.7vw, 19px);
+  }
+  .assinatura {
+    font-size: clamp(21px, 5vw, 30px);
+  }
+  .assinatura svg {
+    margin-bottom: 8px;
+    width: 64px;
+  }
+  .retrato {
+    width: 100%;
+    border-radius: 0;
+    margin: 12px auto 0;
+    width: min(86%, 490px);
+    border-bottom-right-radius: 60px;
+    isolation: isolate;
+  }
+  .retrato:before {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0 0;
+    border-radius: 24px 24px 0 0;
+    background: linear-gradient(135deg, #820017, #bd1028);
+    z-index: -1;
+  }
+  .retrato img {
+    width: min(98%, 485px);
+    margin: -12% 0 0 auto;
+  }
+}
