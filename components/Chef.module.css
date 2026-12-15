@@ -1,154 +1,178 @@
 .chef {
-  padding: 0;
-  background: linear-gradient(180deg, #faf7f1, #fff3de);
-  text-align: left;
-  color: #7c0718;
+  position: relative;
   overflow: clip;
+  padding: clamp(48px, 6vw, 100px) 6% clamp(78px, 9vw, 150px);
+  background:
+    radial-gradient(ellipse at 23% 50%, #ffe5bc88, transparent 58%),
+    linear-gradient(#faf7f1, #fff3e3);
+  color: #800619;
+  text-align: left;
 }
 .composicao {
-  max-width: 1440px;
+  max-width: 1150px;
   margin: auto;
   display: grid;
-  grid-template-columns: 43% 1fr;
-  gap: 5%;
+  grid-template-columns: 44% 46%;
   align-items: center;
-  position: relative;
-}
-.composicao:before {
-  content: "";
-  position: absolute;
-  inset: 0 72% 0 0;
-  background: linear-gradient(138deg, #790016, #af0022);
-  border-radius: 0 58% 38% 0 / 0 88% 12% 0;
+  gap: 10%;
 }
 .retrato {
-  align-self: end;
-  position: relative;
-  overflow: hidden;
-  border-bottom-right-radius: 38% 27%;
-}
-.retrato img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: -14%;
-}
-.historia {
   position: relative;
   isolation: isolate;
-  padding-inline: 0 5%;
-  padding-block: min(10vw, 144px) min(6vw, 86px);
+  aspect-ratio: 1/1.1;
 }
-.fundo {
+.retrato:before,
+.retrato:after {
   position: absolute;
+  content: "";
+  inset: auto 0 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
   z-index: -1;
-  top: 0;
-  left: -6%;
-  color: transparent;
-  -webkit-text-stroke: 1px #d596462f;
+}
+.retrato:before {
+  background: radial-gradient(ellipse at 65% 20%, #d81830, #8a0019 70%);
+  box-shadow: 0 18px 32px -20px #59000d70;
+}
+.retrato:after {
+  border: 1.5px solid #e99c27;
+  transform: translate(-2%, 1%) scale(1.025);
+  z-index: -2;
+}
+.foto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 48% 48% 50% 50%/42% 42% 45.45% 45.45%;
+}
+.foto img {
+  position: absolute;
+  width: 109%;
+  max-width: none;
+  height: auto;
+  right: 0;
+  top: -19%;
+  filter: drop-shadow(-9px 7px 13px #52001438);
+}
+.raios {
+  position: absolute;
+  width: 14%;
+  top: 4%;
+  left: 11%;
+  transform: rotate(-7deg);
+}
+.selo {
+  position: absolute;
+  width: 30%;
+  bottom: 3%;
+  left: -3%;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 5px 6px #47040028);
+}
+.selo text {
   font:
-    700 min(16vw, 230px)/1 Oswald,
+    700 15px Oswald,
     sans-serif;
-  transform: skew(-8deg) translateY(-30%);
-  letter-spacing: -0.045em;
-  user-select: none;
+  letter-spacing: 1.8px;
 }
 .rotulo {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: clamp(12px, 1.2vw, 17px);
-  font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  font: bold clamp(12px, 1.1vw, 16px) Arial;
+  letter-spacing: 0.18em;
 }
 .rotulo:before {
   content: "";
-  width: 36px;
+  width: 38px;
   height: 2px;
   background: #b50d26;
 }
-.chef .historia h2 {
-  font-size: min(4.72vw, 68px);
-  margin: 0.22em 0 0.34em;
-  color: #880819;
-  line-height: 1.12;
+:global(#chef).chef .historia h2 {
+  color: #830517;
+  font-size: clamp(54px, 6.6vw, 90px);
+  line-height: 1.05;
+  margin: 0.22em 0 0.68em;
+  letter-spacing: -0.045em;
+}
+.historia h2 span {
+  display: block;
+  position: relative;
+  width: fit-content;
+}
+.historia h2 svg {
+  position: absolute;
+  left: 0;
+  width: 101%;
+  height: 0.21em;
+  bottom: -0.29em;
 }
 .texto {
-  font-size: clamp(16px, 1.65vw, 24px);
-  line-height: 1.47;
-  max-width: 34em;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.52;
+  color: #472622;
   text-wrap: pretty;
-  color: #501b19;
+  max-width: 34em;
 }
 .assinatura {
-  margin-top: clamp(20px, 2.2vw, 34px);
   font:
-    700 clamp(21px, 2.7vw, 40px)/1.15 Oswald,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.025em;
+    600 clamp(34px, 3.3vw, 50px)/1.2 Caveat,
+    cursive;
+  margin-top: 0.5em;
+  transform: rotate(-3deg);
+  width: fit-content;
 }
-.assinatura svg {
-  margin-bottom: 12px;
-}
-@media (min-width: 1441px) {
-  .composicao:before {
-    left: calc(720px - 50vw);
-  }
+.onda {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(40px, 5vw, 80px);
 }
 @media (max-width: 767px) {
+  .chef {
+    padding: 32px 6% 65px;
+  }
   .composicao {
     display: flex;
-    flex-direction: column-reverse;
-    gap: 0;
-  }
-  .composicao:before {
-    display: none;
-  }
-  .historia {
-    width: 100%;
-    padding: clamp(64px, 16vw, 96px) 7% 0;
-  }
-  .fundo {
-    font-size: 30vw;
-    top: 0;
-    left: 11%;
-    transform: skew(-7deg) translateY(-8%);
-  }
-  .chef .historia h2 {
-    font-size: clamp(30px, 8.9vw, 54px);
-    margin: 12px 0 16px;
-  }
-  .texto {
-    max-width: 32em;
-    font-size: clamp(16px, 3.7vw, 19px);
-  }
-  .assinatura {
-    font-size: clamp(21px, 5vw, 30px);
-  }
-  .assinatura svg {
-    margin-bottom: 8px;
-    width: 64px;
+    flex-direction: column;
+    gap: 32px;
   }
   .retrato {
-    width: 100%;
-    border-radius: 0;
-    margin: 12px auto 0;
-    width: min(86%, 490px);
-    border-bottom-right-radius: 60px;
-    isolation: isolate;
+    width: min(70vw, 315px);
   }
-  .retrato:before {
+  .historia {
+    text-align: center;
+    max-width: 490px;
+  }
+  .rotulo {
+    justify-content: center;
+    font-size: 11px;
+  }
+  .rotulo:after {
     content: "";
-    position: absolute;
-    inset: 30% 0 0 0;
-    border-radius: 24px 24px 0 0;
-    background: linear-gradient(135deg, #820017, #bd1028);
-    z-index: -1;
+    width: 30px;
+    height: 1px;
+    background: #b50d26;
   }
-  .retrato img {
-    width: min(98%, 485px);
-    margin: -12% 0 0 auto;
+  .rotulo:before {
+    width: 30px;
+    height: 1px;
+  }
+  :global(#chef).chef .historia h2 {
+    font-size: clamp(29px, 8.7vw, 50px);
+    margin: 12px auto 30px;
+  }
+  .historia h2 span {
+    display: inline-block;
+  }
+  .assinatura {
+    margin: 12px auto 0;
+  }
+  .texto {
+    font-size: 16px;
+    line-height: 1.43;
+    text-wrap: balance;
   }
 }
