@@ -1,0 +1,36 @@
+"use client";
+import { useState } from "react";
+import { Produto } from "../data/catalogo";
+import Hero from "../components/Hero";
+import Categorias from "../components/Categorias";
+import Passos from "../components/Passos";
+import Destaque from "../components/Destaque";
+import Cardapio from "../components/Cardapio";
+import Chef from "../components/Chef";
+import Duvidas from "../components/Duvidas";
+import Pedido from "../components/Pedido";
+export default function Page() {
+  const [categoria, filtrar] = useState(0);
+  const [pedido, abrir] = useState<{ produto?: Produto } | null>(null);
+  const pedir = (produto?: Produto) => abrir({ produto });
+  return (
+    <>
+      <Hero {...{ filtrar, pedir }} />
+      <main>
+        <Categorias filtrar={filtrar} />
+        <Passos filtrar={filtrar} />
+        <Destaque pedir={pedir} />
+        <Cardapio {...{ categoria, filtrar, pedir }} />
+        <Chef />
+        <Duvidas pedir={pedir} />
+      </main>
+      <footer className="flex justify-around py-8">
+        <a href="#inicio">RC Master Sabor ↑</a>
+        <a href="#menu" onClick={() => filtrar(0)}>
+          Cardápio
+        </a>
+      </footer>
+      {pedido && <Pedido produto={pedido.produto} fechar={() => abrir(null)} />}
+    </>
+  );
+}
