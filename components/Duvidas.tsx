@@ -1,40 +1,130 @@
-import { Pedir } from "../data/catalogo";
-export default function Duvidas({ pedir }: Pedir) {
+import { useState } from "react";
+import type { Filtrar } from "../data/catalogo";
+import s from "./Duvidas.module.css";
+
+const perguntas = [
+  [
+    "Como faço meu pedido?",
+    "Escolha um item no cardápio, toque em “Pedir” e ajuste a quantidade. Confira o subtotal e envie a mensagem pelo WhatsApp. O pedido só vale após a confirmação da equipe.",
+    "Quero fazer um pedido. Podem me ajudar?",
+  ],
+  [
+    "Posso receber ou retirar?",
+    "Informe seu bairro para consultar o prazo e a taxa de entrega. Se preferir buscar, combine o endereço e o horário de retirada com a equipe.",
+    "Quais são as opções de entrega e retirada para hoje?",
+  ],
+  [
+    "Como faço uma encomenda?",
+    "Diga o que gostaria de encomendar, a quantidade e a data. A equipe confere a disponibilidade e combina os detalhes com você.",
+    "Gostaria de consultar a disponibilidade para uma encomenda.",
+  ],
+  [
+    "Como posso pagar?",
+    "Antes de fechar o pedido, diga como prefere pagar. A equipe confirma as opções disponíveis e o total com a entrega, se houver.",
+    "Quais formas de pagamento vocês aceitam?",
+  ],
+  [
+    "Qual é o horário de atendimento?",
+    "Informe o dia e a hora em que gostaria de receber ou retirar o pedido. A equipe confirma se consegue atender nesse horário.",
+    "Qual é o horário de atendimento de hoje?",
+  ],
+  [
+    "Posso mudar os ingredientes?",
+    "Inclua o nome do item e a alteração desejada na mensagem. Aguarde a confirmação da equipe sobre a troca e uma possível diferença no preço.",
+    "Queria alterar um ingrediente do meu pedido. É possível?",
+  ],
+];
+
+export default function Duvidas({
+  falar,
+  filtrar,
+}: Filtrar & { falar: (mensagem: string) => void }) {
+  const [aberta, selecionar] = useState<number | null>(null);
+  const assunto =
+    aberta === null
+      ? "Tenho uma dúvida sobre o cardápio."
+      : perguntas[aberta][2];
   return (
-    <section id="contato" className="max-w-4xl mx-auto">
-      <h2>Antes de pedir, tire suas dúvidas.</h2>
-      <div className="my-8 text-left">
-        {[
-          [
-            "Como faço meu pedido?",
-            "Toque em Pedir, ajuste a quantidade e confira o subtotal. Envie a mensagem pelo WhatsApp e aguarde a confirmação da equipe.",
-          ],
-          [
-            "Vocês trabalham com encomendas?",
-            "Informe a data e a quantidade pelo WhatsApp para consultar a disponibilidade.",
-          ],
-          [
-            "Quais formas de pagamento aceitam?",
-            "Confirme as opções com a equipe antes de fechar o pedido.",
-          ],
-          [
-            "Qual é o horário de atendimento?",
-            "Consulte a equipe para saber o horário do dia.",
-          ],
-          [
-            "Posso falar com vocês pelo WhatsApp?",
-            "Use o botão Fale com a gente para iniciar a conversa.",
-          ],
-        ].map(([q, a]) => (
-          <details className="border-b border-red-100 py-4" key={q}>
-            <summary className="font-bold cursor-pointer">{q}</summary>
-            {a}
-          </details>
-        ))}
+    <section id="contato" className={s.faq} aria-labelledby="titulo-faq">
+      <div className={s.conteudo} id="faq">
+        <div className={s.chamada}>
+          <p className={s.rotulo}>Dúvidas frequentes</p>
+          <h2 id="titulo-faq">
+            Antes de pedir,
+            <br />
+            tire suas{" "}
+            <span>
+              dúvidas.
+              <svg
+                viewBox="0 0 180 14"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  fill="#ffb321"
+                  d="M2 9Q64 -2 147 4Q186 7 176 10Q85 7 3 14Z"
+                />
+              </svg>
+            </span>
+          </h2>
+          <p className={s.apoio}>
+            Não encontrou a resposta? Chama a gente no WhatsApp.
+          </p>
+        </div>
+        <div className={s.lista}>
+          {perguntas.map(([pergunta, resposta], i) => {
+            const ativa = aberta === i;
+            return (
+              <div className={s.item} key={pergunta}>
+                <h3>
+                  <button
+                    type="button"
+                    id={"pergunta-" + i}
+                    aria-expanded={ativa}
+                    aria-controls={"resposta-" + i}
+                    onClick={() => selecionar(ativa ? null : i)}
+                  >
+                    <span className={s.numero} aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    {pergunta}
+                    <span className={s.icone} aria-hidden="true" />
+                  </button>
+                </h3>
+                <div
+                  id={"resposta-" + i}
+                  hidden={!ativa}
+                  className={s.resposta}
+                >
+                  <p>{resposta}</p>
+                  {i === 0 && (
+                    <a href="#menu" onClick={() => filtrar(0)}>
+                      Ver cardápio <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+          <button className={s.whats} onClick={() => falar("Olá! " + assunto)}>
+            <span className={s.marca} aria-hidden="true" />
+            Fale com a gente no WhatsApp
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2.3"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 19L19 5M6 5H19V18" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <button className="wa" onClick={() => pedir()}>
-        Fale com a gente
-      </button>
     </section>
   );
 }

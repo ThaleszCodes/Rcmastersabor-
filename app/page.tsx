@@ -11,7 +11,10 @@ import Duvidas from "../components/Duvidas";
 import Pedido from "../components/Pedido";
 export default function Page() {
   const [categoria, filtrar] = useState(0);
-  const [pedido, abrir] = useState<{ produto?: Produto } | null>(null);
+  const [pedido, abrir] = useState<{
+    produto?: Produto;
+    mensagem?: string;
+  } | null>(null);
   const pedir = (produto?: Produto) => abrir({ produto });
   return (
     <>
@@ -22,7 +25,7 @@ export default function Page() {
         <Destaque pedir={pedir} />
         <Cardapio {...{ categoria, filtrar, pedir }} />
         <Chef />
-        <Duvidas pedir={pedir} />
+        <Duvidas falar={(mensagem) => abrir({ mensagem })} filtrar={filtrar} />
       </main>
       <footer className="flex justify-around py-8">
         <a href="#inicio">RC Master Sabor ↑</a>
@@ -30,7 +33,7 @@ export default function Page() {
           Cardápio
         </a>
       </footer>
-      {pedido && <Pedido produto={pedido.produto} fechar={() => abrir(null)} />}
+      {pedido && <Pedido {...pedido} fechar={() => abrir(null)} />}
     </>
   );
 }

@@ -2,9 +2,11 @@ import { useState, useRef, useEffect } from "react";
 import { Produto, moeda } from "../data/catalogo";
 export default function Pedido({
   produto,
+  mensagem,
   fechar,
 }: {
   produto?: Produto;
+  mensagem?: string;
   fechar: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -22,7 +24,7 @@ export default function Pedido({
       ". Subtotal de " +
       subtotal +
       ". Pode confirmar a disponibilidade?"
-    : "Olá! Gostaria de informações sobre o cardápio.";
+    : (mensagem ?? "Olá! Gostaria de informações sobre o cardápio.");
   const envio = telefone && /^\d{12,13}$/.test(telefone);
   return (
     <dialog
