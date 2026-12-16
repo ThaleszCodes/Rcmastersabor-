@@ -1,10 +1,10 @@
 .menu {
   background: linear-gradient(#fff, #fcf8f3 18%, #fcf8f3 85%, #faf7f1);
-  padding: clamp(25px, 4vw, 64px) 5% 55px;
+  padding: clamp(25px, 4vw, 64px) var(--margem) var(--respiro);
   color: #311a17;
 }
 .conteudo {
-  max-width: 1180px;
+  max-width: var(--largura);
   margin: auto;
 }
 .menu h2,
@@ -13,8 +13,8 @@
   color: #880718;
 }
 .menu h2 {
-  font-size: clamp(36px, 4vw, 58px) !important;
-  margin: 0 0 9px !important;
+  font-size: var(--titulo-secao);
+  margin: 0 0 9px;
 }
 .sub {
   font-size: clamp(16px, 1.45vw, 21px);
@@ -45,7 +45,7 @@
   background: #98071a;
   color: white;
   text-decoration: none;
-  border-radius: 9px;
+  border-radius: var(--raio-acao);
   padding: 0 20px;
 }
 .filtros button:focus-visible {
@@ -60,12 +60,12 @@
 }
 .grade article {
   border: 1px solid #e7dcd3;
-  border-radius: 14px;
+  border-radius: var(--raio-card);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   background: #fffdf9;
-  box-shadow: 0 4px 12px #521c0806;
+  box-shadow: var(--sombra-card);
 }
 .foto {
   overflow: hidden;
@@ -82,7 +82,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: var(--espaco-4);
   gap: 6px;
 }
 .selo {
@@ -91,18 +91,16 @@
   left: 16px;
   background: #ffbd1a;
   color: #651009;
-  font:
-    700 13px Oswald,
-    sans-serif;
+  font: var(--peso-forte) 13px var(--fonte-titulo);
   padding: 2px 9px;
-  border-radius: 6px;
+  border-radius: var(--raio-selo);
 }
 .dados h3 {
-  font-size: clamp(22px, 1.95vw, 29px);
+  font-size: var(--titulo-item);
   line-height: 1.17;
 }
 .dados p {
-  font-size: 14px;
+  font-size: var(--texto-apoio);
   line-height: 1.38;
   color: #513936;
   flex: 1;
@@ -116,20 +114,17 @@
   flex-wrap: wrap;
 }
 .acao strong {
-  font:
-    700 24px/1.15 Oswald,
-    sans-serif;
+  font: var(--peso-forte) 24px/1.15 var(--fonte-titulo);
   letter-spacing: -0.035em;
 }
 .acao button {
   padding: 8px 17px;
   min-height: 42px;
-  background: #078342;
 }
 .menu small {
   display: block;
   color: #745751;
-  margin-top: 16px;
+  margin-top: var(--espaco-4);
 }
 @media (min-width: 901px) {
   .menu h2,
@@ -188,7 +183,7 @@
 }
 @media (max-width: 620px) {
   .menu h2 {
-    font-size: 7.2vw !important;
+    font-size: clamp(25px, 7.4vw, 42px);
   }
   .sub {
     font-size: clamp(13px, 3.5vw, 17px);
@@ -206,14 +201,12 @@
     min-height: 42px;
   }
   .filtros button[aria-pressed="true"] {
-    border-radius: 8px;
+    border-radius: var(--raio-acao);
   }
   .grade {
     gap: 12px 9px;
   }
-  .grade article {
-    border-radius: 10px;
-  }
+
   .foto {
     aspect-ratio: 1.58;
   }
@@ -222,10 +215,10 @@
     gap: 6px;
   }
   .dados h3 {
-    font-size: clamp(18px, 4.8vw, 23px);
+    font-size: var(--titulo-item);
   }
   .dados p {
-    font-size: 13px;
+    font-size: var(--legenda);
     line-height: 1.32;
   }
   .acao strong {
@@ -275,11 +268,7 @@
     display: inline-flex;
   }
 }
-.grade article {
-  box-shadow:
-    0 3px 8px #58240a06,
-    0 9px 28px #53220405;
-}
+
 .dados p {
   text-wrap: pretty;
 }
@@ -287,15 +276,15 @@
   white-space: nowrap;
 }
 .acao button {
-  min-height: 44px;
+  min-height: var(--toque);
 }
 .filtros button {
-  min-height: 44px;
+  min-height: var(--toque);
   text-decoration: none;
 }
 .filtros button[aria-pressed="false"]:hover {
   background: #f9e7df;
-  border-radius: 9px;
+  border-radius: var(--raio-acao);
 }
 .filtros button[aria-pressed="true"] {
   box-shadow: inset 0 -3px #62031633;
@@ -317,13 +306,13 @@
   .filtros {
     background: #f6ebe3;
     border-radius: 13px;
-    padding: 4px;
+    padding: var(--espaco-1);
     gap: 3px;
     margin: 16px auto;
   }
   .filtros button,
   .filtros button[aria-pressed="true"] {
-    min-height: 44px;
+    min-height: var(--toque);
     letter-spacing: -0.02em;
   }
   .grade article:not(.destaque):not(:only-child) h3 {
@@ -340,11 +329,11 @@
     aspect-ratio: 1.9;
   }
   .dados {
-    padding: 12px;
+    padding: var(--espaco-3);
     gap: 5px;
   }
   .acao {
-    margin-top: 8px;
+    margin-top: var(--espaco-2);
     gap: 9px;
   }
   .acao strong {
@@ -355,7 +344,7 @@
   }
   .destaque .dados {
     padding: 14px 12px;
-    gap: 8px;
+    gap: var(--espaco-2);
   }
   .destaque h3 {
     font-size: clamp(20px, 5.6vw, 26px);
@@ -376,7 +365,7 @@
       border-color 0.25s;
   }
   .grade article:hover {
-    box-shadow: 0 8px 24px #6d240c14;
+    box-shadow: var(--sombra-elevada);
     border-color: #dbb8a6;
   }
 }
@@ -395,7 +384,7 @@
     aspect-ratio: 1.8;
   }
   .grade article:only-child .dados {
-    padding: 24px;
+    padding: var(--espaco-6);
     justify-content: center;
   }
   .grade article:only-child .dados p {

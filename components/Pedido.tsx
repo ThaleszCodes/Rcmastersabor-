@@ -1,3 +1,4 @@
+import Icone from "./Icone";
 import { useState, useRef, useEffect } from "react";
 import { Produto, moeda } from "../data/catalogo";
 export default function Pedido({
@@ -38,7 +39,7 @@ export default function Pedido({
         aria-label="Fechar"
         onClick={() => ref.current?.close()}
       >
-        ×
+        <Icone nome="fechar" />
       </button>
       {produto && <img src={produto.foto} alt="" />}
       <div className="resumo">
@@ -53,7 +54,7 @@ export default function Pedido({
                   disabled={n === 1}
                   onClick={() => set(n - 1)}
                 >
-                  −
+                  <Icone nome="menos" />
                 </button>
                 <b>{n}</b>
                 <button
@@ -61,7 +62,7 @@ export default function Pedido({
                   disabled={n === 99}
                   onClick={() => set(n + 1)}
                 >
-                  +
+                  <Icone nome="mais" />
                 </button>
               </div>
               <div>

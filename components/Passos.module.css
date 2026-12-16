@@ -10,13 +10,13 @@
   color: var(--vinho);
 }
 .passos h2 {
-  font-size: calc(36 * var(--escala));
+  font-size: var(--titulo-secao);
   line-height: 1.18;
 }
 .passos ol {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  max-width: 1210px;
+  max-width: var(--largura);
   margin: calc(48 * var(--escala)) auto calc(38 * var(--escala));
 }
 .passos li {
@@ -30,9 +30,7 @@
 }
 .arte span {
   color: #efdbd5;
-  font:
-    700 calc(128 * var(--escala))/1 Oswald,
-    sans-serif;
+  font: var(--peso-forte) calc(128 * var(--escala))/1 var(--fonte-titulo);
   letter-spacing: -0.065em;
   padding-right: 0.065em;
 }
@@ -76,10 +74,8 @@
   background: #fffdf8;
 }
 .passos a {
-  background: #088542;
   font-size: clamp(16px, 1.5vw, 20px);
   padding: 0.78em 1.28em;
-  box-shadow: 0 5px 12px #07833b1c;
 }
 @media (max-width: 767px) {
   .passos {
@@ -145,6 +141,6 @@
     font-size: clamp(14px, 3.5vw, 16px);
   }
   .passos ol {
-    margin-bottom: 24px;
+    margin-bottom: var(--espaco-6);
   }
 }

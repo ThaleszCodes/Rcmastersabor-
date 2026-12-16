@@ -1,7 +1,7 @@
 .chef {
   position: relative;
   overflow: clip;
-  padding: clamp(48px, 6vw, 100px) 6% clamp(78px, 9vw, 150px);
+  padding: var(--respiro) var(--margem) clamp(78px, 9vw, 150px);
   background:
     radial-gradient(ellipse at 23% 50%, #ffe5bc88, transparent 58%),
     linear-gradient(#faf7f1, #fff3e3);
@@ -9,7 +9,7 @@
   text-align: left;
 }
 .composicao {
-  max-width: 1150px;
+  max-width: var(--largura);
   margin: auto;
   display: grid;
   grid-template-columns: 44% 46%;
@@ -70,17 +70,15 @@
   filter: drop-shadow(0 5px 6px #47040028);
 }
 .selo text {
-  font:
-    700 15px Oswald,
-    sans-serif;
+  font: var(--peso-forte) 15px var(--fonte-titulo);
   letter-spacing: 1.8px;
 }
 .rotulo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--espaco-3);
   text-transform: uppercase;
-  font: bold clamp(12px, 1.1vw, 16px) Arial;
+  font: bold clamp(12px, 1.1vw, 16px) var(--fonte-texto);
   letter-spacing: 0.18em;
 }
 .rotulo:before {
@@ -89,7 +87,7 @@
   height: 2px;
   background: #b50d26;
 }
-:global(#chef).chef .historia h2 {
+.chef .historia h2 {
   color: #830517;
   font-size: clamp(54px, 6.6vw, 90px);
   line-height: 1.05;
@@ -116,9 +114,7 @@
   max-width: 34em;
 }
 .assinatura {
-  font:
-    600 clamp(34px, 3.3vw, 50px)/1.2 Caveat,
-    cursive;
+  font: var(--peso-forte) clamp(34px, 3.3vw, 50px)/1.2 var(--fonte-marca);
   margin-top: 0.5em;
   transform: rotate(-3deg);
   width: fit-content;
@@ -160,7 +156,7 @@
     width: 30px;
     height: 1px;
   }
-  :global(#chef).chef .historia h2 {
+  .chef .historia h2 {
     font-size: clamp(29px, 8.7vw, 50px);
     margin: 12px auto 30px;
   }

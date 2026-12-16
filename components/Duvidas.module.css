@@ -1,11 +1,11 @@
 .faq {
-  padding: clamp(48px, 6vw, 96px) 6% clamp(62px, 8vw, 125px);
+  padding: var(--respiro) var(--margem) clamp(62px, 8vw, 125px);
   background: linear-gradient(#fff, #fff9f0 49%, #fff6e9);
   text-align: left;
   color: #800619;
 }
 .conteudo {
-  max-width: 1170px;
+  max-width: var(--largura);
   margin: auto;
   display: grid;
   grid-template-columns: 36% 58%;
@@ -15,7 +15,7 @@
 }
 .rotulo {
   font-size: clamp(12px, 1.1vw, 16px);
-  font-weight: 700;
+  font-weight: var(--peso-forte);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -50,7 +50,7 @@
   text-wrap: pretty;
   color: #4e3027;
   font-size: clamp(16px, 1.36vw, 19px);
-  line-height: 1.5;
+  line-height: var(--entrelinha);
 }
 .item {
   border-bottom: 1px solid #cc8781;
@@ -68,15 +68,13 @@
   text-align: left;
   min-height: 68px;
   padding: 17px 0;
-  font-weight: 700;
+  font-weight: var(--peso-forte);
   font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.3;
   color: #840b19;
 }
 .numero {
-  font:
-    600 1.03em Oswald,
-    sans-serif;
+  font: var(--peso-forte) 1.03em var(--fonte-titulo);
   color: #c77900;
   letter-spacing: 0.04em;
 }
@@ -113,18 +111,18 @@
   color: #4c322d;
 }
 .resposta p {
-  font-size: clamp(15px, 1.18vw, 17px);
+  font-size: var(--texto);
   line-height: 1.55;
   text-wrap: pretty;
 }
 .resposta a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--espaco-2);
   color: #920819;
   font-size: 16px;
-  font-weight: bold;
-  min-height: 44px;
+  font-weight: var(--peso-forte);
+  min-height: var(--toque);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -133,9 +131,9 @@
   align-items: center;
   gap: 11px;
   color: #076934;
-  font-weight: bold;
+  font-weight: var(--peso-forte);
   min-height: 48px;
-  margin-top: 24px;
+  margin-top: var(--espaco-6);
   font-size: clamp(16px, 1.33vw, 19px);
 }
 .marca {
@@ -206,12 +204,12 @@
     justify-content: center;
     background: #07793e;
     color: white;
-    padding: 12px;
+    padding: var(--espaco-3);
     width: 100%;
     font-size: clamp(14px, 3.85vw, 17px);
-    border-radius: 12px;
-    gap: 8px;
-    box-shadow: 0 5px 12px #006e2618;
+    border-radius: var(--raio-acao);
+    gap: var(--espaco-2);
+    box-shadow: var(--sombra-acao);
   }
   .marca {
     width: 23px;

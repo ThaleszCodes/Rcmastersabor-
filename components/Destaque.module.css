@@ -43,9 +43,7 @@
 .info h2,
 .info strong {
   color: white;
-  font:
-    700 3.42em/1.1 Oswald,
-    sans-serif;
+  font: var(--peso-forte) 3.42em/1.1 var(--fonte-titulo);
   letter-spacing: -0.04em;
 }
 .info h2 {
@@ -65,7 +63,7 @@
 .info button {
   font-size: 1em;
   padding: 0.65em 1.1em;
-  box-shadow: 0 5px 12px #54000555;
+
   transition: transform 0.22s;
 }
 .info button:hover {
@@ -134,7 +132,7 @@
     margin: 0.52em 0 0.7em;
   }
   .info button {
-    min-height: 44px;
+    min-height: var(--toque);
   }
   .produto {
     margin: 3vw auto 0;
@@ -153,7 +151,4 @@
     inset 0 1px #fff5,
     0 3px 8px #64000c33;
   letter-spacing: 0.018em;
-}
-.info button {
-  background: #067c40;
 }

@@ -1,0 +1,41 @@
+/* Escalas compartilhadas. As ilustrações mantêm suas proporções locais. */
+:root {
+  --fonte-texto: Arial, sans-serif;
+  --fonte-titulo: Oswald, "Arial Narrow", sans-serif;
+  --fonte-marca: Caveat, cursive;
+  --peso-forte: 700;
+  --titulo-secao: clamp(36px, 4.15vw, 62px);
+  --titulo-item: clamp(22px, 1.95vw, 29px);
+  --texto: clamp(16px, 1.18vw, 18px);
+  --texto-apoio: clamp(14px, 1vw, 16px);
+  --texto-acao: clamp(16px, 1.24vw, 18px);
+  --legenda: clamp(13px, 0.95vw, 15px);
+  --entrelinha: 1.48;
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 20px;
+  --espaco-6: 24px;
+  --largura: 1180px;
+  --margem: clamp(16px, 6vw, 112px);
+  --respiro: clamp(48px, 6vw, 96px);
+  --raio-acao: 10px;
+  --raio-card: clamp(12px, 1.2vw, 16px);
+  --raio-painel: 20px;
+  --raio-selo: 6px;
+  --sombra-card: 0 3px 8px #58240a06, 0 9px 28px #53220408;
+  --sombra-elevada: 0 8px 24px #6d240c14;
+  --sombra-acao: inset 0 1px 0 #ffffff21, 0 3px 7px #3e0a1017;
+  --sombra-painel: 0 24px 80px #3506114d;
+  --toque: 44px;
+  --icone: 21px;
+  --tempo: 0.18s;
+}
+@media (max-width: 767px) {
+  :root {
+    --titulo-secao: clamp(28px, 8.4vw, 48px);
+    --titulo-item: clamp(18px, 4.8vw, 23px);
+    --respiro: 40px;
+  }
+}

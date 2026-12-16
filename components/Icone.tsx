@@ -1,0 +1,28 @@
+const formas = {
+  menu: "M3 5h18M3 12h18M3 19h18",
+  fechar: "M5 5l14 14M5 19L19 5",
+  mais: "M5 12h14M12 5v14",
+  menos: "M5 12h14",
+  direita: "M4 12h16m-7-7 7 7-7 7",
+  topo: "M12 20V4m-7 7 7-7 7 7",
+  externo: "M5 19L19 5M6 5H19V18",
+  descer: "m6 6 6 5 6-5m-12 7 6 5 6-5",
+};
+export default function Icone({ nome }: { nome: keyof typeof formas }) {
+  return (
+    <svg
+      className="icone-rc"
+      aria-hidden="true"
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    >
+      <path d={formas[nome]} />
+    </svg>
+  );
+}

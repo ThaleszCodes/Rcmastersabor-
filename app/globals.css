@@ -1,26 +1,26 @@
 @import "tailwindcss";
+@import "./design.css";
 @font-face {
   font-family: Oswald;
   src: url(/oswald.ttf);
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: Caveat;
   src: url(/caveat.ttf);
+  font-weight: 700;
   font-display: swap;
 }
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-texto);
   color: #442526;
 }
 h1,
 h2,
 h3,
-li b,
 .trilha {
-  font:
-    700 clamp(35px, 4.35vw, 80px)/1.08 Oswald,
-    sans-serif;
+  font: var(--peso-forte) var(--titulo-secao)/1.08 var(--fonte-titulo);
   letter-spacing: -0.04em;
 }
 h2,
@@ -30,7 +30,7 @@ summary {
   color: #75091c;
 }
 h3 {
-  font-size: 25px;
+  font-size: var(--titulo-item);
 }
 button,
 summary {
@@ -50,20 +50,20 @@ dialog button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  border-radius: 9px;
+  padding: var(--espaco-3) var(--espaco-5);
+  border-radius: var(--raio-acao);
   color: white;
-  font-weight: bold;
+  font-weight: var(--peso-forte);
   background: #bb1025;
-  gap: 8px;
+  gap: var(--espaco-2);
 }
 .wa {
-  background: #068942;
+  background: #07793e;
 }
 .wa:before {
   content: "";
-  width: 22px;
-  height: 22px;
+  width: var(--icone);
+  height: var(--icone);
   background: url(/wa.svg) center/contain no-repeat;
 }
 .wa:hover,
@@ -74,10 +74,10 @@ header {
   background: url(/desktop.svg) center top/100% 87% no-repeat;
   color: white;
   text-align: center;
-  padding: 24px 4% 0;
+  padding: var(--espaco-6) 5% 0;
 }
 nav {
-  max-width: 1200px;
+  max-width: var(--largura);
   background: #57041988;
   border: 1px solid #ffffff40;
   border-radius: 48px;
@@ -85,11 +85,9 @@ nav {
 }
 nav div {
   display: flex;
-  gap: 24px;
+  gap: var(--espaco-6);
 }
-.brand {
-  font: 700 clamp(23px, 2.4vw, 36px) Caveat;
-}
+
 h1 {
   margin: 10px auto 0;
   font-size: clamp(40px, 4.6vw, 86px);
@@ -99,7 +97,7 @@ header img {
   width: min(96%, 800px, 85vh);
 }
 header > a {
-  font-weight: bold;
+  font-weight: var(--peso-forte);
   color: #790720;
 }
 .categorias {
@@ -107,7 +105,7 @@ header > a {
 }
 .categorias h2 {
   text-align: left;
-  margin-left: 8.6%;
+  margin-left: max(var(--margem), (100% - var(--largura)) / 2);
 }
 .trilha {
   display: flex;
@@ -156,7 +154,7 @@ header > a {
   place-items: center;
   width: 1.3em;
   height: 1.3em;
-  font: normal clamp(12px, 0.47em, 24px) Arial;
+  font: normal clamp(12px, 0.47em, 24px) var(--fonte-texto);
   letter-spacing: 0;
   border: 1px solid;
   border-radius: 100%;
@@ -170,54 +168,15 @@ header > a {
 .categorias .btn {
   margin-top: 3vw;
 }
-.cream {
-  background: #faf7f1;
-}
-.cream li b {
-  font-size: 90px;
-  color: #efd9d2;
-}
-.cream li h3 {
-  margin: -16px auto 10px;
-}
-.especial,
 footer {
   background: radial-gradient(ellipse at center, #d30a24, #870013);
   color: white;
-}
-.especial {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4vw;
-  text-align: left;
-}
-.especial div {
-  max-width: 440px;
-}
-.especial img {
-  width: min(50%, 600px);
-}
-mark {
-  border-radius: 30px;
-  padding: 6px 14px;
-  background: #ffc239;
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 13px;
-}
-.especial h2,
-.especial h3 {
-  color: white;
-  margin: 22px 0;
 }
 [aria-pressed="false"] {
   background: #fff1eb;
   color: #78051c;
 }
-#chef h2 {
-  margin: 14px 0;
-}
+
 @media (max-width: 767px) {
   header {
     background-image: url(/mobile.svg);
@@ -231,8 +190,8 @@ mark {
     position: absolute;
     inset: 100% 0 auto;
     background: #74041c;
-    border-radius: 20px;
-    padding: 20px;
+    border-radius: var(--raio-painel);
+    padding: var(--espaco-5);
     z-index: 3;
   }
   nav .wa {
@@ -242,7 +201,7 @@ mark {
     margin-right: 3px;
   }
   header p {
-    font-size: 14px;
+    font-size: var(--texto-apoio);
   }
   header img {
     width: 108%;
@@ -253,7 +212,7 @@ mark {
     padding: 9vw 0;
   }
   .categorias h2 {
-    font-size: 9.5vw;
+    font-size: clamp(32px, 9.5vw, 60px);
   }
   .categorias h2 span {
     display: block;
@@ -279,12 +238,6 @@ mark {
   }
   .trilha strong {
     margin-top: -4vw;
-  }
-  .especial {
-    flex-direction: column;
-  }
-  .especial img {
-    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -333,7 +286,7 @@ nav div a:hover {
 }
 .wa,
 .btn {
-  min-height: 44px;
+  min-height: var(--toque);
 }
 @media (max-width: 767px) {
   header {
@@ -344,8 +297,8 @@ nav div a:hover {
   }
   header nav .wa,
   .nav-toggle {
-    width: 44px;
-    height: 44px;
+    width: var(--toque);
+    height: var(--toque);
     display: grid;
     place-items: center;
   }
@@ -381,8 +334,8 @@ nav div a:hover {
   .trilha a,
   .pedido button {
     transition:
-      transform 0.18s ease,
-      filter 0.18s ease;
+      transform var(--tempo) ease,
+      filter var(--tempo) ease;
   }
   .btn:active,
   .wa:active,
@@ -407,10 +360,10 @@ html:has(.pedido[open]) {
   margin: auto;
   width: min(92%, 410px);
   max-height: 90dvh;
-  border-radius: 20px;
+  border-radius: var(--raio-painel);
   color: #3b2520;
   background: #fffdf9;
-  box-shadow: 0 24px 80px #3506114d;
+  box-shadow: var(--sombra-painel);
 }
 .pedido::backdrop {
   background: #26060dc2;
@@ -426,8 +379,8 @@ html:has(.pedido[open]) {
   top: 10px;
   right: 10px;
   border-radius: 50%;
-  height: 44px;
-  width: 44px;
+  height: var(--toque);
+  width: var(--toque);
   background: #fffcf5;
   color: #820920;
   font-size: 28px;
@@ -441,7 +394,7 @@ html:has(.pedido[open]) {
   margin: 0 30px 7px 0;
 }
 .resumo p {
-  font-size: 14px;
+  font-size: var(--texto-apoio);
   line-height: 1.45;
 }
 .quantidade,
@@ -454,8 +407,8 @@ html:has(.pedido[open]) {
   margin: 18px 0;
   text-align: right;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--espaco-2);
+  font-size: var(--texto-apoio);
 }
 .quantidade [role] {
   border-radius: 12px;
@@ -467,20 +420,18 @@ html:has(.pedido[open]) {
 .resumo .voltar {
   color: #890819;
   background: transparent;
-  width: 44px;
-  height: 44px;
+  width: var(--toque);
+  height: var(--toque);
   padding: 0;
   font-size: 23px;
 }
 .quantidade output {
   display: block;
-  font:
-    700 24px/1.3 Oswald,
-    sans-serif;
+  font: var(--peso-forte) 24px/1.3 var(--fonte-titulo);
   color: #83061b;
 }
 .resumo small {
-  font-weight: bold;
+  font-weight: var(--peso-forte);
 }
 .resumo .mensagem {
   padding: 12px 14px;
@@ -490,7 +441,7 @@ html:has(.pedido[open]) {
 }
 .resumo .aviso {
   color: #725b50;
-  font-size: 13px;
+  font-size: var(--legenda);
 }
 .resumo .voltar,
 .resumo .wa {
@@ -510,9 +461,77 @@ html:has(.pedido[open]) {
     height: 100px;
   }
   .resumo {
-    padding: 16px;
+    padding: var(--espaco-4);
   }
   .quantidade {
     margin: 10px 0;
+  }
+}
+.icone-rc {
+  width: var(--icone);
+  height: var(--icone);
+  flex: none;
+}
+.trilha span .icone-rc {
+  width: 100%;
+  height: 100%;
+}
+.marca-rc {
+  font: var(--peso-forte) clamp(23px, 2.4vw, 36px)/1.1 var(--fonte-marca);
+  white-space: nowrap;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 5px;
+}
+.marca-rc svg {
+  position: absolute;
+  bottom: 0;
+  right: 1%;
+  width: 46%;
+  height: 5px;
+  color: #ffb522;
+}
+.marca-rc.compacta {
+  font-size: 29px;
+  transform: rotate(-5deg);
+}
+.compacta svg {
+  width: 100%;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-weight: var(--peso-forte);
+  min-height: var(--toque);
+}
+.btn,
+.wa {
+  font-size: var(--texto-acao);
+  line-height: 1.2;
+  box-shadow: var(--sombra-acao);
+}
+.btn:focus-visible,
+.wa:focus-visible {
+  box-shadow: 0 0 0 5px #70031b;
+}
+.pedido .voltar {
+  background: transparent;
+}
+@media (max-width: 767px) {
+  header {
+    padding-inline: 4%;
+  }
+  .categorias .btn {
+    font-size: 15px;
+  }
+}
+@media (min-width: 768px) and (max-width: 870px) {
+  nav div {
+    gap: var(--espaco-4);
+  }
+  nav .wa {
+    font-size: 15px;
+    padding-inline: var(--espaco-3);
   }
 }

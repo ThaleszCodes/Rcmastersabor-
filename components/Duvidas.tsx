@@ -1,3 +1,4 @@
+import Icone from "./Icone";
 import { useState } from "react";
 import type { Filtrar } from "../data/catalogo";
 import s from "./Duvidas.module.css";
@@ -99,7 +100,7 @@ export default function Duvidas({
                   <p>{resposta}</p>
                   {i === 0 && (
                     <a href="#menu" onClick={() => filtrar(0)}>
-                      Ver cardápio <span aria-hidden="true">→</span>
+                      Ver cardápio <Icone nome="direita" />
                     </a>
                   )}
                 </div>
@@ -109,19 +110,7 @@ export default function Duvidas({
           <button className={s.whats} onClick={() => falar("Olá! " + assunto)}>
             <span className={s.marca} aria-hidden="true" />
             Fale com a gente no WhatsApp
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2.3"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 19L19 5M6 5H19V18" />
-            </svg>
+            <Icone nome="externo" />
           </button>
         </div>
       </div>
