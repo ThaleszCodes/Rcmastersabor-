@@ -18,8 +18,7 @@ body {
 }
 h1,
 h2,
-h3,
-.trilha {
+h3 {
   font: var(--peso-forte) var(--titulo-secao)/1.08 var(--fonte-titulo);
   letter-spacing: -0.04em;
 }
@@ -70,74 +69,6 @@ dialog button {
 .btn:hover {
   filter: brightness(0.89);
 }
-.categorias {
-  padding: 5vw 0;
-}
-.categorias h2 {
-  text-align: left;
-  margin-left: max(var(--margem), (100% - var(--largura)) / 2);
-}
-.trilha {
-  display: flex;
-  justify-content: center;
-  background: url(/faixa.svg) center/100% 100% no-repeat;
-  padding: 4vw 0 1vw;
-  font-size: 3.15vw;
-}
-.trilha a {
-  width: 29%;
-  position: relative;
-  isolation: isolate;
-  color: white;
-  padding-bottom: 2vw;
-  text-transform: uppercase;
-  transition: transform 0.25s;
-}
-.trilha a:before {
-  content: "";
-  position: absolute;
-  inset: 12% 7% 4%;
-  border-radius: 20% 24% 10% 16%;
-  background: linear-gradient(135deg, #512819, #bb0b24 70%, #670417);
-  transform: rotate(-11deg);
-  z-index: -1;
-}
-.trilha a:nth-child(2):before {
-  background: linear-gradient(#6d401e, #80071d);
-}
-.trilha a:last-child:before {
-  background: linear-gradient(#eddcc7, #650214 80%);
-}
-.trilha img {
-  width: 100%;
-  filter: drop-shadow(0 6px 5px #35020b45);
-}
-.trilha strong {
-  display: block;
-  color: white;
-  position: relative;
-  margin-top: -2.6vw;
-  text-shadow: 0 2px 6px #440010;
-}
-.trilha span {
-  display: grid;
-  place-items: center;
-  width: 1.3em;
-  height: 1.3em;
-  font: normal clamp(12px, 0.47em, 24px) var(--fonte-texto);
-  letter-spacing: 0;
-  border: 1px solid;
-  border-radius: 100%;
-  margin: 0.32em auto 0;
-}
-@media (hover: hover) {
-  .trilha a:hover {
-    transform: translateY(-7px) rotate(2deg);
-  }
-}
-.categorias .btn {
-  margin-top: 3vw;
-}
 footer {
   background: radial-gradient(ellipse at center, #d30a24, #870013);
   color: white;
@@ -147,44 +78,6 @@ footer {
   color: #78051c;
 }
 
-@media (max-width: 767px) {
-  .categorias {
-    padding: 9vw 0;
-  }
-  .categorias h2 {
-    font-size: clamp(32px, 9.5vw, 60px);
-  }
-  .categorias h2 span {
-    display: block;
-  }
-  .trilha {
-    display: block;
-    background-image: url(/diagonal.svg);
-    font-size: 4.65vw;
-    margin-top: 4vw;
-    padding: 0 0 3vw;
-  }
-  .trilha a {
-    display: block;
-    width: 40%;
-    margin-left: 9%;
-    padding-bottom: 3.3vw;
-  }
-  .trilha a:nth-child(2) {
-    margin: -3.5vw 0 0 29%;
-  }
-  .trilha a:last-child {
-    margin: -3.5vw 0 0 51%;
-  }
-  .trilha strong {
-    margin-top: -4vw;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .trilha a:hover {
-    transform: none;
-  }
-}
 :where(button, a, summary):focus-visible {
   outline: 3px solid #ffb42d;
   outline-offset: 3px;
@@ -193,31 +86,13 @@ footer {
 :where(button, a) {
   touch-action: manipulation;
 }
-.trilha img {
-  height: auto;
-}
-.trilha a:before {
-  box-shadow: 0 6px 10px #5400161f;
-}
-.trilha span {
-  position: relative;
-}
 .wa,
 .btn {
   min-height: var(--toque);
 }
-@media (max-width: 767px) {
-  .categorias {
-    padding-top: 6vw;
-  }
-  .trilha a {
-    padding-bottom: 4vw;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .btn,
   .wa,
-  .trilha a,
   .pedido button {
     transition:
       transform var(--tempo) ease,
@@ -225,7 +100,6 @@ footer {
   }
   .btn:active,
   .wa:active,
-  .trilha a:active,
   .pedido button:active {
     transform: scale(0.97);
   }
@@ -358,10 +232,6 @@ html:has(.pedido[open]) {
   height: var(--icone);
   flex: none;
 }
-.trilha span .icone-rc {
-  width: 100%;
-  height: 100%;
-}
 .marca-rc {
   font: var(--peso-forte) clamp(23px, 2.4vw, 36px)/1.1 var(--fonte-marca);
   white-space: nowrap;
@@ -403,11 +273,6 @@ footer a {
 }
 .pedido .voltar {
   background: transparent;
-}
-@media (max-width: 767px) {
-  .categorias .btn {
-    font-size: 15px;
-  }
 }
 
 html {

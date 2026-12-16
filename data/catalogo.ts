@@ -1,11 +1,3 @@
-export const categorias = [
-  "Todos",
-  "Hambúrgueres",
-  "Salgados",
-  "Doces",
-  "Combos",
-  "Bebidas",
-];
 export const produtos = [
   {
     nome: "Duplo Artesanal Bacon",
@@ -65,3 +57,28 @@ export const moeda = (valor: number) =>
   (valor / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export type Pedir = { pedir: (produto?: Produto) => void };
 export type Filtrar = { filtrar: (categoria: number) => void };
+
+type Categoria = {
+  id: number;
+  nome: string;
+  arte?: "burger" | "salgados" | "doces";
+};
+const grupos: Categoria[] = [
+  { id: 1, nome: "Hambúrgueres", arte: "burger" },
+  { id: 2, nome: "Salgados", arte: "salgados" },
+  { id: 3, nome: "Doces", arte: "doces" },
+  { id: 4, nome: "Combos" },
+  { id: 5, nome: "Bebidas" },
+];
+
+export function montarCategorias(
+  grupos: Categoria[],
+  itens: Pick<Produto, "categoria">[],
+): Categoria[] {
+  const presentes = new Set(itens.map((item) => item.categoria));
+  return [
+    { id: 0, nome: "Todos" },
+    ...grupos.filter((grupo) => presentes.has(grupo.id)),
+  ];
+}
+export const categorias = montarCategorias(grupos, produtos);

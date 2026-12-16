@@ -35,22 +35,28 @@ export default function Cardapio({
           role="group"
           aria-label="Filtrar por categoria"
         >
-          {categorias.map((c, i) => (
+          {categorias.map(({ nome, id }) => (
             <button
               type="button"
-              key={c}
-              aria-pressed={categoria === i}
+              key={id}
+              aria-pressed={categoria === id}
               onClick={() => {
-                if (!i) expandir(true);
-                filtrar(i);
+                if (!id) expandir(true);
+                filtrar(id);
               }}
             >
-              {c}
+              {nome}
             </button>
           ))}
         </div>
+        {itens.length === 0 && (
+          <p>
+            O cardápio está sendo atualizado. Consulte a disponibilidade com a
+            equipe.
+          </p>
+        )}
         <span className="sr-only" role="status">
-          {categorias[categoria]} — {itens.length}{" "}
+          {categorias.find((c) => c.id === categoria)?.nome} — {itens.length}{" "}
           {itens.length === 1 ? "produto" : "produtos"}
         </span>
         <div
