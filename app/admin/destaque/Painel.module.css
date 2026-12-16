@@ -1,0 +1,92 @@
+.painel {
+  max-width: 660px;
+  margin: auto;
+  padding: 32px 5% 64px;
+  font-size: 17px;
+  color: #442526;
+}
+.painel h1 {
+  color: #75091c;
+  font-size: clamp(34px, 6vw, 46px);
+  margin: 20px 0 28px;
+}
+.painel a,
+.painel button[type="button"] {
+  color: #820719;
+  text-decoration: underline;
+  min-height: 44px;
+}
+.painel fieldset,
+.painel label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.painel label {
+  font-weight: bold;
+  margin-top: 12px;
+}
+.painel .check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff2e0;
+  padding: 14px;
+  border-radius: 10px;
+}
+.check input {
+  height: 24px;
+  width: 24px;
+  accent-color: #980c25;
+}
+.painel input:not([type="checkbox"]),
+.painel select {
+  border: 1px solid #88685d;
+  border-radius: 8px;
+  padding: 11px;
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+  background: white;
+}
+.painel input[type="file"]::file-selector-button {
+  color: #88051c;
+  font-weight: 700;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.foto,
+.datas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.foto {
+  grid-template-columns: 30% minmax(0, 1fr);
+}
+.foto img {
+  width: 100%;
+  max-height: 135px;
+  object-fit: contain;
+}
+.painel [role="status"] {
+  font-weight: bold;
+  color: #7e0b20;
+  padding: 6px 0;
+}
+.painel :focus-visible {
+  outline: 3px solid #9c0a21;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .datas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .foto {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 16px;
+  }
+}

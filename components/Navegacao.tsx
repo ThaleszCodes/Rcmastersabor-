@@ -4,7 +4,7 @@ import Marca from "./Marca";
 import Icone from "./Icone";
 import s from "./Navegacao.module.css";
 
-const links = [
+const todos = [
   ["inicio", "Início"],
   ["categorias", "Categorias"],
   ["como-pedir", "Como pedir"],
@@ -14,7 +14,12 @@ const links = [
   ["contato", "Contato"],
 ];
 
-export default function Navegacao({ filtrar, pedir }: Filtrar & Pedir) {
+export default function Navegacao({
+  filtrar,
+  pedir,
+  comDestaque,
+}: Filtrar & Pedir & { comDestaque: boolean }) {
+  const links = todos.filter(([id]) => comDestaque || id !== "destaque");
   const [aberto, abrir] = useState(false);
   const [compacto, compactar] = useState(false);
   const [atual, ativar] = useState("inicio");
@@ -53,7 +58,7 @@ export default function Navegacao({ filtrar, pedir }: Filtrar & Pedir) {
       window.removeEventListener("scroll", agendar);
       window.removeEventListener("resize", agendar);
     };
-  }, []);
+  }, [comDestaque]);
   useEffect(() => {
     if (!aberto) return;
     function fora(e: Event) {

@@ -4,10 +4,14 @@ import Icone from "./Icone";
 import { Filtrar, Pedir } from "../data/catalogo";
 import s from "./Hero.module.css";
 
-export default function Hero({ filtrar, pedir }: Filtrar & Pedir) {
+export default function Hero({
+  filtrar,
+  pedir,
+  comDestaque,
+}: Filtrar & Pedir & { comDestaque: boolean }) {
   return (
     <header id="inicio" tabIndex={-1} className={s.hero}>
-      <Navegacao {...{ filtrar, pedir }} />
+      <Navegacao {...{ filtrar, pedir, comDestaque }} />
       <div className={s.capa}>
         <p>Hambúrgueres, salgados e doces</p>
         <h1>

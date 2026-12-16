@@ -1,4 +1,4 @@
-export const produtos = [
+const itens = [
   {
     nome: "Duplo Artesanal Bacon",
     resumo: "Dois burgers artesanais, cheddar, bacon crocante e molho da casa.",
@@ -6,6 +6,8 @@ export const produtos = [
       "Pão brioche, dois burgers artesanais, queijo cheddar, bacon crocante e molho especial da casa.",
     centavos: 2990,
     categoria: 1,
+    id: "duplo",
+    disponivel: true,
     foto: "/p0.webp",
   },
   {
@@ -14,6 +16,8 @@ export const produtos = [
       "Pão brioche, burger artesanal, queijo, alface, tomate e molho especial.",
     centavos: 2490,
     categoria: 1,
+    id: "salada",
+    disponivel: true,
     foto: "/p1.webp",
   },
   {
@@ -21,6 +25,8 @@ export const produtos = [
     descricao: "Massa macia, recheio de frango temperado e Catupiry cremoso.",
     centavos: 990,
     categoria: 2,
+    id: "coxinha",
+    disponivel: true,
     foto: "/p2.webp",
   },
   {
@@ -28,6 +34,8 @@ export const produtos = [
     descricao: "Pastel crocante recheado com carne temperada.",
     centavos: 1290,
     categoria: 2,
+    id: "pastel",
+    disponivel: true,
     foto: "/p3.webp",
   },
   {
@@ -35,6 +43,8 @@ export const produtos = [
     descricao: "Creme especial, calda de morango e chantilly.",
     centavos: 1490,
     categoria: 3,
+    id: "morango",
+    disponivel: true,
     foto: "/p4.webp",
   },
   {
@@ -42,6 +52,8 @@ export const produtos = [
     descricao: "X-Salada, batata frita média e refrigerante em lata.",
     centavos: 3490,
     categoria: 4,
+    id: "combo",
+    disponivel: true,
     foto: "/p5.webp",
   },
   {
@@ -49,9 +61,12 @@ export const produtos = [
     descricao: "Lata de 350 ml.",
     centavos: 690,
     categoria: 5,
+    id: "refri",
+    disponivel: true,
     foto: "/p6.webp",
   },
 ];
+export const produtos = itens.filter((p) => p.disponivel);
 export type Produto = (typeof produtos)[number];
 export const moeda = (valor: number) =>
   (valor / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

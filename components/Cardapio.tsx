@@ -1,15 +1,22 @@
 import { useState, useRef, useEffect } from "react";
-import { Filtrar, Pedir, categorias, produtos, moeda } from "../data/catalogo";
+import { Filtrar, Pedir, categorias, Produto, moeda } from "../data/catalogo";
 import s from "./Cardapio.module.css";
 
 export default function Cardapio({
   categoria,
+  produtos,
+  destaque: principal,
   filtrar,
   pedir,
-}: Filtrar & Pedir & { categoria: number }) {
+}: Filtrar &
+  Pedir & { categoria: number; produtos: Produto[]; destaque?: Produto }) {
   const [expandido, expandir] = useState(false);
   const opcoes = useRef<HTMLDivElement>(null);
-  const itens = produtos.filter((p) => !categoria || p.categoria === categoria);
+  const itens = (
+    principal
+      ? [principal, ...produtos.filter((p) => p.id !== principal.id)]
+      : produtos
+  ).filter((p) => !categoria || p.categoria === categoria);
   useEffect(() => {
     const grupo = opcoes.current;
     const ativo = grupo?.querySelector<HTMLButtonElement>(
@@ -66,12 +73,9 @@ export default function Cardapio({
           data-resumo={!categoria && !expandido}
         >
           {itens.map((p) => {
-            const destaque = p === produtos[0];
+            const destaque = p.id === principal?.id;
             return (
-              <article
-                key={p.nome}
-                className={destaque ? s.destaque : undefined}
-              >
+              <article key={p.id} className={destaque ? s.destaque : undefined}>
                 <div className={s.foto}>
                   <img src={p.foto} alt="" loading="lazy" decoding="async" />
                 </div>

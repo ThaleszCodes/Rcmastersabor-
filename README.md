@@ -20,3 +20,9 @@ Edite os grupos e produtos em `data/catalogo.ts`. Reserve o ID 0 para Todos. Use
 Os grupos com produtos aparecem nos filtros. Para as três placas da faixa, mantenha cada arte vinculada a um único grupo. Sem produtos, o grupo sai da faixa e dos filtros. Os recortes em `components/Categorias.tsx` correspondem às fotos originais. Ao substituir uma foto, revise seu contorno.
 
 Execute `node --experimental-strip-types --test tests/*.mjs` com Node 22.6 ou superior. Para publicar as alterações, gere um novo build.
+
+## Destaque da semana
+
+Em /admin/destaque, entre com a senha definida em RC_ADMIN_KEY no ambiente Production da Vercel. Mantenha essa variável e BLOB_READ_WRITE_TOKEN apenas no servidor. Para trocar a senha, altere RC_ADMIN_KEY e faça novo deploy. O projeto usa um Vercel Blob privado para a configuração e a imagem. Salvar no painel dispensa novo deploy.
+
+Use IDs estáveis nos produtos. Marque disponivel como false para retirar um produto do catálogo e do destaque. Sem preço promocional, vale o preço do catálogo. A troca de produto limpa foto e desconto. Os horários são de Brasília (UTC−3), com início inclusivo e término exclusivo. A seção e o selo desaparecem ao término. Páginas abertas consultam alterações a cada minuto e ao voltar à aba.

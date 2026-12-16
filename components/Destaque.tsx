@@ -1,9 +1,13 @@
-import { Pedir, produtos, moeda } from "../data/catalogo";
+import { Pedir, Produto, moeda } from "../data/catalogo";
 import styles from "./Destaque.module.css";
 import Duplo from "./Duplo";
 
-export default function Destaque({ pedir }: Pedir) {
-  const p = produtos[0];
+export default function Destaque({
+  pedir,
+  p,
+  anterior,
+  imagem,
+}: Pedir & { p: Produto; anterior: number | null; imagem: string }) {
   return (
     <section
       tabIndex={-1}
@@ -19,11 +23,11 @@ export default function Destaque({ pedir }: Pedir) {
       >
         <path
           fill="#c4112c"
-          d="M0 34 C355 103 510 -19 880 46 V381 C560 222 399 575 0 425Z"
+          d="M0 22 C325 100 560 -38 880 42 V370 C552 308 322 540 0 445Z"
         />
         <path
           fill="url(#luz-desktop)"
-          d="M0 57 C354 111 523 -16 880 73 V338 C551 196 360 598 0 388Z"
+          d="M0 42 C325 112 560 -24 880 63 V342 C552 277 322 525 0 420Z"
         />
         <defs>
           <radialGradient id="luz-desktop" cx="69%" cy="45%" r="72%">
@@ -41,11 +45,11 @@ export default function Destaque({ pedir }: Pedir) {
       >
         <path
           fill="#bf1029"
-          d="M0 35 C147 94 235 -13 400 43 V576 C283 494 175 659 0 600Z"
+          d="M0 20 C146 91 242 -21 400 39 V585 C272 529 144 671 0 603Z"
         />
         <path
           fill="url(#luz-mobile)"
-          d="M0 55 C156 103 239 -19 400 66 V550 C280 482 136 656 0 577Z"
+          d="M0 39 C145 104 240 -9 400 62 V560 C270 500 140 656 0 579Z"
         />
         <defs>
           <radialGradient id="luz-mobile" cx="49%" cy="72%" r="74%">
@@ -60,12 +64,19 @@ export default function Destaque({ pedir }: Pedir) {
           <span className={styles.selo}>Destaque da semana</span>
           <h2 id="nome-destaque">{p.nome}</h2>
           <p>{p.descricao}</p>
-          <strong>{moeda(p.centavos)}</strong>
+          <strong>
+            {anterior && <del>{moeda(anterior)}</del>}
+            {moeda(p.centavos)}
+          </strong>
           <button className="wa" onClick={() => pedir(p)}>
-            Pedir no WhatsApp
+            Pedir
           </button>
         </div>
-        <Duplo />
+        {!imagem && p.id === "duplo" ? (
+          <Duplo />
+        ) : (
+          <img className={styles.foto} src={imagem || p.foto} alt={p.nome} />
+        )}
       </div>
     </section>
   );
