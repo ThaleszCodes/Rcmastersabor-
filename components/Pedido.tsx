@@ -1,3 +1,4 @@
+import { telefone } from "../data/whatsapp";
 import Icone from "./Icone";
 import { useState, useRef, useEffect } from "react";
 import { Produto, moeda } from "../data/catalogo";
@@ -15,7 +16,6 @@ export default function Pedido({
     ref.current?.showModal();
   }, []);
   const [n, set] = useState(1);
-  const telefone = process.env.NEXT_PUBLIC_WHATSAPP;
   const subtotal = moeda((produto?.centavos || 0) * n);
   const texto = produto
     ? "Olá! Quero pedir " +
@@ -26,7 +26,6 @@ export default function Pedido({
       subtotal +
       ". Pode confirmar a disponibilidade?"
     : (mensagem ?? "Olá! Gostaria de informações sobre o cardápio.");
-  const envio = telefone && /^\d{12,13}$/.test(telefone);
   return (
     <dialog
       className="pedido"
@@ -73,7 +72,7 @@ export default function Pedido({
         )}
         <small>Mensagem para a RC</small>
         <p className="mensagem">{texto}</p>
-        {envio ? (
+        {telefone ? (
           <a
             className="wa"
             href={

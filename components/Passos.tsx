@@ -1,55 +1,115 @@
+import { useEffect, useRef } from "react";
 import { Filtrar } from "../data/catalogo";
-import styles from "./Passos.module.css";
+import { telefone } from "../data/whatsapp";
+import Icone from "./Icone";
+import s from "./Passos.module.css";
 
 const etapas = [
-  [
-    "Escolha seu favorito",
-    "Navegue pelo cardápio e escolha o que deu vontade.",
-    "cardapio",
-  ],
-  [
-    "Chame no WhatsApp",
-    "Envie seu pedido direto para a nossa equipe.",
-    "conversa",
-  ],
-  [
-    "Pronto, agora é só aproveitar",
-    "Preparamos tudo fresquinho para você saborear.",
-    "lanche",
-  ],
+  {
+    titulo: "Escolha um item",
+    texto: (
+      <>
+        No cardápio, toque em <strong>Pedir</strong> no item que você quer.
+      </>
+    ),
+    icone: "cardapio",
+  },
+  {
+    titulo: "Confira a quantidade",
+    texto: (
+      <>
+        Use <strong>+</strong> ou <strong>−</strong> para mudar a quantidade.
+        Confira o subtotal.
+      </>
+    ),
+    icone: "quantidade",
+  },
+  telefone
+    ? {
+        titulo: "Envie pelo WhatsApp",
+        texto: (
+          <>
+            Toque em <strong>Enviar pelo WhatsApp</strong>. Envie a mensagem no
+            aplicativo e aguarde a confirmação da equipe.
+          </>
+        ),
+        icone: "conversa",
+      }
+    : {
+        titulo: "Veja a prévia",
+        texto: (
+          <>
+            Leia a mensagem do pedido.{" "}
+            <strong>O envio pelo WhatsApp ainda está indisponível.</strong>
+          </>
+        ),
+        icone: "conversa",
+      },
 ];
 
 export default function Passos({ filtrar }: Filtrar) {
+  const lista = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = lista.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) {
+          el.dataset.visivel = "true";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section
-      tabIndex={-1}
       id="como-pedir"
-      className={styles.passos}
+      tabIndex={-1}
+      className={s.passos}
       aria-labelledby="titulo-passos"
     >
       <h2 id="titulo-passos">
-        Pedir é fácil. <span>Aproveitar é melhor ainda.</span>
+        Como pedir em <span>3 passos</span>
       </h2>
-      <ol role="list">
-        {etapas.map(([titulo, texto, icone], i) => (
+      <ol ref={lista} role="list">
+        {etapas.map(({ titulo, texto, icone }, i) => (
           <li key={icone}>
-            <div aria-hidden="true" className={styles.arte}>
+            <div className={s.arte} aria-hidden="true">
               <span>0{i + 1}</span>
               <img
                 src={`/passos/${icone}.svg`}
                 alt=""
-                width="100"
-                height="100"
+                width="104"
+                height="104"
               />
             </div>
-            <h3>{titulo}</h3>
-            <p>{texto}</p>
-            {i < 2 && <span className={styles.seta} aria-hidden="true" />}
+            <div>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+            </div>
+            {i < etapas.length - 1 && (
+              <svg
+                aria-hidden="true"
+                className={s.seta}
+                viewBox="0 0 120 32"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 25Q57 -8 111 23" strokeDasharray="1 8" />
+                <path d="m106 11 8 14-16 2" />
+              </svg>
+            )}
           </li>
         ))}
       </ol>
-      <a className="wa" href="#menu" onClick={() => filtrar(0)}>
-        Fazer meu pedido
+      <a className={s.acao + " btn"} href="#menu" onClick={() => filtrar(0)}>
+        Ver cardápio <Icone nome="direita" />
       </a>
     </section>
   );

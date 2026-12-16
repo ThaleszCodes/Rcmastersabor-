@@ -1,3 +1,4 @@
+import { telefone } from "../data/whatsapp";
 import Icone from "./Icone";
 import { useState } from "react";
 import type { Filtrar } from "../data/catalogo";
@@ -6,7 +7,9 @@ import s from "./Duvidas.module.css";
 const perguntas = [
   [
     "Como faço meu pedido?",
-    "Escolha um item no cardápio, toque em “Pedir” e ajuste a quantidade. Confira o subtotal e envie a mensagem pelo WhatsApp. O pedido só vale após a confirmação da equipe.",
+    telefone
+      ? "Escolha um item no cardápio, toque em “Pedir” e ajuste a quantidade. Confira o subtotal e envie a mensagem pelo WhatsApp. O pedido só vale após a confirmação da equipe."
+      : "Toque em “Pedir” para ajustar a quantidade e ver o subtotal. O site ainda não envia pedidos pelo WhatsApp.",
     "Quero fazer um pedido. Podem me ajudar?",
   ],
   [
