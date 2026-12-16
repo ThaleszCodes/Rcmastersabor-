@@ -70,25 +70,6 @@ dialog button {
 .btn:hover {
   filter: brightness(0.89);
 }
-header {
-  background: url(/desktop.svg) center top/100% 87% no-repeat;
-  color: white;
-  text-align: center;
-  padding: calc(84px + env(safe-area-inset-top)) 5% 0;
-}
-
-h1 {
-  margin: 10px auto 0;
-  font-size: clamp(40px, 4.6vw, 86px);
-}
-header img {
-  margin: 0 auto;
-  width: min(96%, 800px, 85vh);
-}
-header > a {
-  font-weight: var(--peso-forte);
-  color: #790720;
-}
 .categorias {
   padding: 5vw 0;
 }
@@ -167,18 +148,6 @@ footer {
 }
 
 @media (max-width: 767px) {
-  header {
-    background-image: url(/mobile.svg);
-    background-size: 100% 85%;
-  }
-  header p {
-    font-size: var(--texto-apoio);
-  }
-  header img {
-    width: 108%;
-    max-width: none;
-    margin: 25px -4%;
-  }
   .categorias {
     padding: 9vw 0;
   }
@@ -224,21 +193,8 @@ footer {
 :where(button, a) {
   touch-action: manipulation;
 }
-header h1 {
-  text-wrap: balance;
-  text-shadow: 0 3px 12px #54001633;
-}
-header img,
 .trilha img {
   height: auto;
-}
-header > a {
-  display: inline-flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 5px;
-  padding: 7px 14px;
-  font-size: 17px;
 }
 .trilha a:before {
   box-shadow: 0 6px 10px #5400161f;
@@ -251,19 +207,6 @@ header > a {
   min-height: var(--toque);
 }
 @media (max-width: 767px) {
-  header {
-    padding-top: calc(72px + env(safe-area-inset-top));
-  }
-  header h1 {
-    font-size: clamp(34px, 10.4vw, 55px);
-    line-height: 1.13;
-  }
-  header p {
-    margin-top: clamp(28px, 10vw, 48px);
-  }
-  header img {
-    margin: 16px -4%;
-  }
   .categorias {
     padding-top: 6vw;
   }
@@ -462,9 +405,6 @@ footer a {
   background: transparent;
 }
 @media (max-width: 767px) {
-  header {
-    padding-inline: 4%;
-  }
   .categorias .btn {
     font-size: 15px;
   }
