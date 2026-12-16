@@ -22,6 +22,7 @@ const etapas = [
 export default function Passos({ filtrar }: Filtrar) {
   return (
     <section
+      tabIndex={-1}
       id="como-pedir"
       className={styles.passos}
       aria-labelledby="titulo-passos"

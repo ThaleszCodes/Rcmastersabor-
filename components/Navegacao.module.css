@@ -1,0 +1,227 @@
+.barra {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  padding: calc(env(safe-area-inset-top) + 20px) 4% 0;
+  text-align: left;
+  color: white;
+}
+.interior {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: auto;
+  max-width: var(--largura);
+  padding: 9px 12px 9px 24px;
+  border: 1px solid #ffffff40;
+  border-radius: 52px;
+  background: #580419b8;
+}
+.barra[data-compacto="true"] {
+  padding: env(safe-area-inset-top) 4% 0;
+  background: #740419fa;
+  box-shadow: 0 5px 22px #4c00182e;
+}
+.barra[data-compacto="true"] .interior {
+  padding: 6px 0;
+  background: transparent;
+  border-color: transparent;
+}
+.marca,
+.links a,
+.toggle,
+.cardapio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  font-weight: var(--peso-forte);
+  border-radius: 9px;
+}
+.marca {
+  flex: none;
+}
+.links,
+.atalhos {
+  display: flex;
+  align-items: center;
+}
+.links {
+  gap: clamp(9px, 1.3vw, 24px);
+}
+.links a {
+  position: relative;
+  font-size: 15px;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+.links a:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ffb522;
+  border-radius: 4px;
+  transform: scaleX(0);
+}
+.links a[aria-current],
+.links a:hover {
+  color: #ffcf75;
+}
+.links a[aria-current]:after,
+.links a:hover:after {
+  transform: scaleX(1);
+}
+.barra .whats {
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 28px;
+  white-space: nowrap;
+}
+.atalhos {
+  gap: 4px;
+}
+.cardapio,
+.toggle,
+.links svg {
+  display: none;
+}
+@media (min-width: 1060px) {
+  .atalhos {
+    display: none;
+  }
+}
+@media (max-width: 1059px) {
+  .desktop {
+    display: none;
+  }
+  .barra {
+    padding: calc(env(safe-area-inset-top) + 14px) 4% 0;
+  }
+  .interior {
+    padding: 6px 6px 6px 15px;
+    gap: 4px;
+  }
+  .barra[data-compacto="true"] .interior {
+    padding: 5px 0;
+  }
+  .toggle,
+  .cardapio {
+    display: flex;
+  }
+  .toggle,
+  .barra .whats {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .toggle[aria-expanded="true"] {
+    background: #ffffff1c;
+    border-radius: 50%;
+  }
+  .cardapio {
+    font-size: 14px;
+    padding: 0 7px;
+  }
+  .barra .whats span,
+  .links a:after {
+    display: none;
+  }
+  .links {
+    display: none;
+  }
+  .links[data-aberto="true"] {
+    display: grid;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    padding: 10px;
+    background: #fffaf1;
+    border-radius: var(--raio-painel);
+    box-shadow: var(--sombra-painel);
+    gap: 2px;
+    max-height: calc(100dvh - 104px - env(safe-area-inset-top));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .links a {
+    justify-content: space-between;
+    padding: 0 14px;
+    color: #790720;
+    font-size: 16px;
+    min-height: 48px;
+  }
+  .links svg {
+    display: block;
+    width: 17px;
+  }
+  .links a[aria-current],
+  .links a:hover {
+    color: #85091b;
+    background: #f9e6d8;
+  }
+  .links a[aria-current] {
+    box-shadow: inset 4px 0 #ffb522;
+  }
+  .links a:focus-visible {
+    outline-offset: -3px;
+  }
+}
+@media (max-width: 420px) {
+  .barra,
+  .barra[data-compacto="true"] {
+    padding-inline: 3%;
+  }
+  .interior {
+    padding-left: 11px;
+  }
+  .marca span {
+    font-size: clamp(18px, 5.55vw, 23px);
+  }
+  .cardapio {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .atalhos {
+    gap: 1px;
+  }
+}
+@media (max-width: 350px) {
+  .marca span {
+    font-size: 17px;
+  }
+  .interior {
+    gap: 1px;
+    padding-left: 8px;
+  }
+  .cardapio {
+    padding: 0 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .barra,
+  .interior,
+  .links a,
+  .links a:after {
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s,
+      padding 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .links[data-aberto="true"] {
+    animation: mostrar 0.18s ease-out;
+  }
+  @keyframes mostrar {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}

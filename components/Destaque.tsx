@@ -6,6 +6,7 @@ export default function Destaque({ pedir }: Pedir) {
   const p = produtos[0];
   return (
     <section
+      tabIndex={-1}
       id="destaque"
       className={styles.destaque}
       aria-labelledby="nome-destaque"

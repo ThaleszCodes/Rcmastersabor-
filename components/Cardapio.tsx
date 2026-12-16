@@ -20,7 +20,12 @@ export default function Cardapio({
         ativo.offsetLeft - (grupo.clientWidth - ativo.offsetWidth) / 2;
   }, [categoria]);
   return (
-    <section id="menu" className={s.menu} aria-labelledby="titulo-menu">
+    <section
+      tabIndex={-1}
+      id="menu"
+      className={s.menu}
+      aria-labelledby="titulo-menu"
+    >
       <div className={s.conteudo}>
         <h2 id="titulo-menu">Cardápio para matar a fome</h2>
         <p className={s.sub}>Escolha seu favorito e peça pelo WhatsApp.</p>

@@ -2,7 +2,7 @@ import Icone from "./Icone";
 import { categorias, Filtrar } from "../data/catalogo";
 export default function Categorias({ filtrar }: Filtrar) {
   return (
-    <section id="categorias" className="categorias">
+    <section tabIndex={-1} id="categorias" className="categorias">
       <h2>
         O que vai <span>pedir hoje?</span>
       </h2>

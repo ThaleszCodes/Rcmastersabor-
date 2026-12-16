@@ -46,7 +46,12 @@ export default function Duvidas({
       ? "Tenho uma dúvida sobre o cardápio."
       : perguntas[aberta][2];
   return (
-    <section id="contato" className={s.faq} aria-labelledby="titulo-faq">
+    <section
+      tabIndex={-1}
+      id="contato"
+      className={s.faq}
+      aria-labelledby="titulo-faq"
+    >
       <div className={s.conteudo} id="faq">
         <div className={s.chamada}>
           <p className={s.rotulo}>Dúvidas frequentes</p>

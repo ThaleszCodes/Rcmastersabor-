@@ -2,7 +2,12 @@ import s from "./Chef.module.css";
 
 export default function Chef() {
   return (
-    <section id="chef" className={s.chef} aria-labelledby="titulo-chef">
+    <section
+      tabIndex={-1}
+      id="chef"
+      className={s.chef}
+      aria-labelledby="titulo-chef"
+    >
       <div className={s.composicao}>
         <div className={s.retrato}>
           <div className={s.foto}>
