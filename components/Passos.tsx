@@ -28,8 +28,9 @@ const etapas = [
         titulo: "Envie pelo WhatsApp",
         texto: (
           <>
-            Revise o pedido e toque em <strong>Enviar pelo WhatsApp</strong>.
-            Envie a mensagem no aplicativo e aguarde a confirmação da equipe.
+            Revise o pedido, prepare a mensagem e toque em{" "}
+            <strong>Abrir WhatsApp</strong>. Envie a mensagem no aplicativo e
+            aguarde a confirmação da equipe.
           </>
         ),
         icone: "conversa",
@@ -38,7 +39,7 @@ const etapas = [
         titulo: "Veja a prévia",
         texto: (
           <>
-            Toque em <strong>Revisar pedido</strong> para conferir os itens.{" "}
+            Revise os itens e copie o pedido.{" "}
             <strong>O envio pelo WhatsApp ainda está indisponível.</strong>
           </>
         ),

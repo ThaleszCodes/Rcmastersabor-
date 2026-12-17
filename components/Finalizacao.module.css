@@ -1,0 +1,117 @@
+.form {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 14px;
+  border-bottom: 1px solid #ebded4;
+  padding-bottom: 18px;
+}
+.form legend,
+.form > label {
+  font-weight: 700;
+  color: #73091d;
+}
+.form legend {
+  margin-bottom: 10px;
+}
+.modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.modos label,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 46px;
+}
+.modos label {
+  border-radius: 10px;
+  background: white;
+  padding: 10px;
+  border: 1px solid #ccb5a9;
+}
+.modos label:has(:checked) {
+  background: #fff1e7;
+  border-color: #920b22;
+  color: #83051b;
+  font-weight: 700;
+}
+.form input:not([type="text"]) {
+  width: 19px;
+  height: 19px;
+  accent-color: #990a21;
+}
+.form select,
+.form textarea,
+.form input[type="text"],
+.copia textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #bba094;
+  background: #fff;
+  border-radius: 8px;
+  color: #412521;
+  font: 400 16px/1.4 var(--fonte-texto);
+  margin-top: 6px;
+}
+.form :focus-visible,
+.copia textarea:focus {
+  outline: 3px solid #99091d;
+  outline-offset: 2px;
+}
+.form p,
+.pronto p,
+.copia p {
+  color: #67423c;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pronto {
+  padding: 22px 0 8px;
+}
+.pronto h3 {
+  margin-bottom: 8px;
+}
+.texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.48;
+  padding: 16px;
+  background: #f1f5eb;
+  border-radius: 6px 16px 16px;
+  margin: 16px auto;
+}
+.pronto a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 12px 0;
+  font-weight: 700;
+}
+.web {
+  color: #78091c;
+  text-decoration: underline;
+}
+.copia button[type="button"] {
+  margin: 12px auto 4px;
+  border: 1px solid #a34b50;
+  width: 100%;
+  color: #800a1c;
+  background: transparent;
+}
+.etapas {
+  margin-top: 18px;
+  padding: 14px;
+  background: #fff0d9;
+  border-radius: 12px;
+}
+.etapas button {
+  width: 100%;
+  text-decoration: underline;
+}

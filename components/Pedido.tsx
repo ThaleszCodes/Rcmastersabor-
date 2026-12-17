@@ -1,4 +1,5 @@
-import { telefone } from "../data/whatsapp";
+import { Copia } from "./Finalizacao";
+import { telefone, linkWhatsApp } from "../data/whatsapp";
 import { criarItem, type Item } from "../data/carrinho";
 import Opcoes from "./Opcoes";
 import { calcular, type Escolhas } from "../data/menu";
@@ -138,20 +139,18 @@ export default function Pedido({
             {telefone ? (
               <a
                 className="wa"
-                href={
-                  "https://wa.me/" +
-                  telefone +
-                  "?text=" +
-                  encodeURIComponent(texto)
-                }
+                href={linkWhatsApp(telefone, texto)}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                Enviar pelo WhatsApp
+                Abrir WhatsApp
               </a>
             ) : (
               <p className="aviso">
-                Prévia sem envio. WhatsApp ainda não configurado.
+                O número da loja ainda não está configurado.
               </p>
             )}
+            <Copia texto={texto} rotulo="Copiar mensagem" />
           </>
         )}{" "}
         <button className="voltar" onClick={() => ref.current?.close()}>

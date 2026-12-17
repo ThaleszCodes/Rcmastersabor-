@@ -35,6 +35,12 @@ A prévia usa imagens geradas, preços e opções de exemplo. Antes de liberar v
 
 ## Carrinho
 
-As escolhas ficam no navegador por 24 horas a partir da última alteração. A restauração ignora dados expirados. A rota POST /api/carrinho consulta a disponibilidade cadastrada e a oferta em vigor antes da revisão e novamente antes de abrir o WhatsApp. As observações permanecem no dispositivo até a abertura do WhatsApp. A revisão não reserva estoque nem confirma a compra.
+As escolhas ficam no navegador por 24 horas a partir da última alteração. A restauração ignora dados expirados. A rota POST /api/carrinho consulta a disponibilidade cadastrada e a oferta em vigor antes da revisão e novamente antes de preparar a mensagem. As observações permanecem no dispositivo até a abertura do WhatsApp. A revisão não reserva estoque nem confirma a compra.
 
 Se houver uma taxa fixa de entrega, configure TAXA_ENTREGA_CENTAVOS no servidor e publique novamente. Use um inteiro em centavos, inclusive 0 se a entrega for gratuita. Sem valor, o site informa que a taxa será confirmada e mostra o total sem entrega.
+
+### Finalização por WhatsApp
+
+O número brasileiro em NEXT_PUBLIC_WHATSAPP é validado no build. Sem um destino válido, o cliente ainda pode copiar o pedido. A retirada zera o frete. Se a taxa de entrega for desconhecida, o resumo informa o total sem entrega e deixa o troco a confirmar. Endereço e pagamento ficam apenas na memória da página até o compartilhamento. Os links abrem uma conversa com texto preenchido. O cliente envia pelo WhatsApp e pode marcar o envio e a confirmação localmente. Essas marcações não registram pedidos na loja. Os avisos sobre o catálogo ilustrativo permanecem até a aprovação comercial.
+
+Execute `node --test tests/*.mjs` com Node 24.

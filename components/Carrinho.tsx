@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { cotacao, type Item } from "../data/carrinho";
 import { moeda, type Produto } from "../data/catalogo";
-import { telefone } from "../data/whatsapp";
+import { mensagem, verificar, opcoesIniciais } from "../data/finalizacao";
+import { Preferencias, Compartilhar } from "./Finalizacao";
 import Icone from "./Icone";
 import s from "./Carrinho.module.css";
 
@@ -22,21 +23,6 @@ type Consulta = {
   disponivel: boolean;
 };
 type Resumo = ReturnType<typeof cotacao>;
-function mensagem(r: Resumo) {
-  return [
-    "Olá, RC Master Sabor! Quero pedir:",
-    ...r.linhas.map(({ item, p, detalhes, total }, i) =>
-      [
-        i + 1 + ". " + item.n + " × " + p.nome + " — " + moeda(total),
-        ...detalhes,
-      ].join("\n"),
-    ),
-    "Subtotal: " + moeda(r.subtotal),
-    r.taxa === null ? "Entrega a confirmar." : "Entrega: " + moeda(r.taxa),
-    (r.taxa === null ? "Total sem entrega: " : "Total: ") + moeda(r.total),
-    "Pode confirmar a disponibilidade e o valor final?",
-  ].join("\n\n");
-}
 function assinatura(r: Resumo) {
   return JSON.stringify([
     r.taxa,
@@ -84,13 +70,16 @@ function Painel({
   const [limpar, confirmar] = useState(false);
   const [consulta, registrar] = useState<Consulta | null>(null);
   const [revisao, revisar] = useState(false);
+  const [f, alterar] = useState(opcoesIniciais);
+  const [pronto, preparar] = useState("");
+  const retirada = f.modo === "Retirada";
   const [ocupado, aguardar] = useState(false);
   const [aviso, avisar] = useState("");
   const controle = useRef<AbortController | null>(null);
   const resumo = cotacao(
     itens,
     consulta?.lista ?? lista,
-    consulta ? consulta.taxa : frete,
+    retirada ? 0 : consulta ? consulta.taxa : frete,
   );
   const {
     linhas,
@@ -111,6 +100,7 @@ function Painel({
     const timer = setTimeout(
       () => {
         registrar(null);
+        preparar("");
         revisar(false);
         avisar("A promoção terminou. Confira os preços novamente.");
       },
@@ -134,6 +124,16 @@ function Painel({
   }
   async function conferir() {
     if (ocupado || !valida) return;
+    if (revisao) {
+      const erro = verificar(f, resumo);
+      if (erro) {
+        avisar(erro);
+        ref.current
+          ?.querySelector("fieldset")
+          ?.scrollIntoView({ block: "center" });
+        return;
+      }
+    }
     aguardar(true);
     avisar("");
     const abort = new AbortController();
@@ -150,7 +150,7 @@ function Painel({
       });
       if (!resposta.ok) throw Error();
       const atual: Consulta = await resposta.json();
-      const novo = cotacao(itens, atual.lista, atual.taxa);
+      const novo = cotacao(itens, atual.lista, retirada ? 0 : atual.taxa);
       registrar(atual);
       if (!atual.disponivel || !novo.valida) {
         revisar(false);
@@ -164,15 +164,7 @@ function Painel({
         );
         return;
       }
-      if (revisao && telefone) {
-        window.location.assign(
-          "https://wa.me/" +
-            telefone +
-            "?text=" +
-            encodeURIComponent(mensagem(novo)),
-        );
-        return;
-      }
+      if (revisao) preparar(mensagem(novo, f));
       revisar(true);
       ref.current?.scrollTo(0, 0);
     } catch {
@@ -194,7 +186,11 @@ function Painel({
     >
       <div className={s.cabecalho}>
         <h2 id="titulo-carrinho">
-          {revisao ? "Revise seu pedido" : "Seu carrinho"}
+          {pronto
+            ? "Resumo do pedido"
+            : revisao
+              ? "Revise seu pedido"
+              : "Seu carrinho"}
         </h2>
         <button
           aria-label="Fechar carrinho"
@@ -209,7 +205,23 @@ function Painel({
           ao recarregar.
         </p>
       )}
-      {!itens.length ? (
+      {pronto ? (
+        <>
+          <div className={s.corpo}>
+            <Compartilhar texto={pronto} />
+          </div>
+          <div className={s.rodape}>
+            <button
+              onClick={() => {
+                preparar("");
+                ref.current?.scrollTo(0, 0);
+              }}
+            >
+              Voltar à revisão
+            </button>
+          </div>
+        </>
+      ) : !itens.length ? (
         <div className={s.vazio}>
           <Icone nome="cesta" />
           <h3>Seu carrinho está vazio</h3>
@@ -317,6 +329,18 @@ function Painel({
                 );
               })}
             </ol>
+            {revisao && valida && (
+              <Preferencias
+                f={f}
+                alterar={(valor) => {
+                  alterar(valor);
+                  avisar("");
+                }}
+                total={total}
+                frete={taxa}
+                ocupado={ocupado}
+              />
+            )}
             {valida && (
               <dl className={s.valores}>
                 <div>
@@ -332,30 +356,24 @@ function Painel({
                   <dd>{moeda(subtotal)}</dd>
                 </div>
                 <div>
-                  <dt>Entrega</dt>
+                  <dt>{retirada ? "Retirada" : "Entrega"}</dt>
                   <dd>
-                    {taxa === null
-                      ? "A confirmar"
-                      : taxa === 0
-                        ? "Grátis"
-                        : moeda(taxa)}
+                    {retirada
+                      ? "Sem taxa"
+                      : taxa === null
+                        ? "A confirmar"
+                        : taxa === 0
+                          ? "Grátis"
+                          : moeda(taxa)}
                   </dd>
                 </div>
               </dl>
             )}
             {revisao && valida && (
-              <>
-                <p className={s.nota}>
-                  Prévia com valores ilustrativos.{" "}
-                  {telefone
-                    ? "Aguarde a confirmação da equipe."
-                    : "O envio pelo WhatsApp ainda está indisponível."}
-                </p>
-                <details>
-                  <summary>Mensagem para a RC</summary>
-                  <p>{mensagem(resumo)}</p>
-                </details>
-              </>
+              <p className={s.nota}>
+                Confira os valores ilustrativos. Preparar a mensagem não envia o
+                pedido.
+              </p>
             )}
           </div>
           <div className={s.rodape}>
@@ -366,19 +384,19 @@ function Painel({
                 <strong>{moeda(total)}</strong>
               </div>
             )}
-            {(!revisao || telefone) && (
+            {
               <button
-                className={revisao ? "wa" : "btn"}
+                className="btn"
                 disabled={!valida || ocupado || limpar}
                 onClick={conferir}
               >
                 {ocupado
                   ? "Conferindo…"
                   : revisao
-                    ? "Enviar pelo WhatsApp"
+                    ? "Preparar mensagem"
                     : "Revisar pedido"}
               </button>
-            )}
+            }
             {revisao ? (
               <button onClick={() => revisar(false)} disabled={ocupado}>
                 Voltar ao carrinho
