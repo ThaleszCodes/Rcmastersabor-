@@ -16,7 +16,7 @@ export const inicial: Oferta = {
   fim: null,
 };
 export function validar(o: Oferta, lista: Produto[]) {
-  const item = lista.find((p) => p.id === o?.id && p.disponivel);
+  const item = lista.find((p) => p.id === o?.id && p.disponivel && !p.esgotado);
   if (!item || typeof o.ativa !== "boolean")
     return "Escolha um produto disponível.";
   if (

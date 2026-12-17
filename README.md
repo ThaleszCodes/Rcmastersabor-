@@ -26,3 +26,9 @@ Execute `node --experimental-strip-types --test tests/*.mjs` com Node 22.6 ou su
 Em /admin/destaque, entre com a senha definida em RC_ADMIN_KEY no ambiente Production da Vercel. Mantenha essa variável e BLOB_READ_WRITE_TOKEN apenas no servidor. Para trocar a senha, altere RC_ADMIN_KEY e faça novo deploy. O projeto usa um Vercel Blob privado para a configuração e a imagem. Salvar no painel dispensa novo deploy.
 
 Use IDs estáveis nos produtos. Marque disponivel como false para retirar um produto do catálogo e do destaque. Sem preço promocional, vale o preço do catálogo. A troca de produto limpa foto e desconto. Os horários são de Brasília (UTC−3), com início inclusivo e término exclusivo. A seção e o selo desaparecem ao término. Páginas abertas consultam alterações a cada minuto e ao voltar à aba.
+
+## Cardápio e personalização
+
+Em `data/catalogo.ts`, use centavos inteiros para preço e adicional. A primeira opção de tamanho ou sabor é a padrão, sem acréscimo. O desconto do destaque altera a base. Cada complemento é cobrado por unidade. Os itens com `esgotado: true` continuam visíveis, com o pedido bloqueado. Use `novidade: true` somente para lançamentos confirmados. O selo de mais vendido depende de `vendas` de todos os itens no mesmo período e de um líder único.
+
+A prévia usa imagens geradas, preços e opções de exemplo. Antes de liberar vendas, valide com a loja o nome, a foto, a descrição, as porções, os sabores, os ingredientes removíveis, os preços, o estoque e os alergênicos de cada combinação. Em `alergenicos`, informe somente dados confirmados. Mantenha os avisos até a validação.

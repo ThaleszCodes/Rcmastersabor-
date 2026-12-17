@@ -1,4 +1,33 @@
-const itens = [
+export type Opcao = { nome: string; adicional: number };
+export type Produto = {
+  id: string;
+  nome: string;
+  categoria: number;
+  subcategoria?: string;
+  descricao: string;
+  resumo?: string;
+  foto: string;
+  centavos: number;
+  disponivel: boolean;
+  esgotado?: boolean;
+  novidade?: boolean;
+  vendas?: number;
+  tamanhos?: Opcao[];
+  sabores?: Opcao[];
+  extras?: Opcao[];
+  removiveis?: string[];
+  alergenicos?: string[];
+};
+// Dados de demonstração. Confirmar com a loja antes da liberação comercial.
+const sabores = [
+  { nome: "Cola", adicional: 0 },
+  { nome: "Guaraná", adicional: 0 },
+];
+const extras = [
+  { nome: "Cheddar extra", adicional: 250 },
+  { nome: "Bacon extra", adicional: 400 },
+];
+const itens: Produto[] = [
   {
     nome: "Duplo Artesanal Bacon",
     resumo: "Dois burgers artesanais, cheddar, bacon crocante e molho da casa.",
@@ -7,6 +36,8 @@ const itens = [
     centavos: 2990,
     categoria: 1,
     id: "duplo",
+    extras,
+    removiveis: ["Molho da casa", "Bacon", "Cheddar"],
     disponivel: true,
     foto: "/p0.webp",
   },
@@ -17,15 +48,22 @@ const itens = [
     centavos: 2490,
     categoria: 1,
     id: "salada",
+    extras,
+    removiveis: ["Alface", "Tomate", "Molho especial", "Queijo"],
     disponivel: true,
     foto: "/p1.webp",
   },
   {
     nome: "Coxinha com Catupiry",
-    descricao: "Massa macia, recheio de frango temperado e Catupiry cremoso.",
+    descricao: "Massa macia com frango temperado e Catupiry.",
     centavos: 990,
     categoria: 2,
     id: "coxinha",
+    subcategoria: "Coxinhas",
+    tamanhos: [
+      { nome: "Tradicional", adicional: 0 },
+      { nome: "Grande", adicional: 400 },
+    ],
     disponivel: true,
     foto: "/p2.webp",
   },
@@ -35,15 +73,18 @@ const itens = [
     centavos: 1290,
     categoria: 2,
     id: "pastel",
+    subcategoria: "Pastéis",
+    extras: [{ nome: "Queijo extra", adicional: 250 }],
     disponivel: true,
     foto: "/p3.webp",
   },
   {
     nome: "Morango com Creme",
-    descricao: "Creme especial, calda de morango e chantilly.",
+    descricao: "Creme com calda de morango e chantilly.",
     centavos: 1490,
     categoria: 3,
     id: "morango",
+    removiveis: ["Chantilly"],
     disponivel: true,
     foto: "/p4.webp",
   },
@@ -53,21 +94,24 @@ const itens = [
     centavos: 3490,
     categoria: 4,
     id: "combo",
+    sabores,
+    removiveis: ["Alface", "Tomate"],
     disponivel: true,
     foto: "/p5.webp",
   },
   {
     nome: "Refrigerante",
-    descricao: "Lata de 350 ml.",
+    descricao: "Refrigerante em lata de 350 ml.",
     centavos: 690,
     categoria: 5,
     id: "refri",
+    sabores,
     disponivel: true,
     foto: "/p6.webp",
   },
 ];
 export const produtos = itens.filter((p) => p.disponivel);
-export type Produto = (typeof produtos)[number];
+
 export const moeda = (valor: number) =>
   (valor / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export type Pedir = { pedir: (produto?: Produto) => void };

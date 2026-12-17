@@ -1,4 +1,6 @@
 const formas = {
+  busca: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+  ampliar: "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
   menu: "M3 5h18M3 12h18M3 19h18",
   fechar: "M5 5l14 14M5 19L19 5",
   mais: "M5 12h14M12 5v14",

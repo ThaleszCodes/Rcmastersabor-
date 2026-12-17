@@ -286,3 +286,89 @@ html {
 :where(header, section)[tabindex="-1"]:focus {
   outline: none;
 }
+dialog.pedido {
+  width: min(94%, 480px);
+  overscroll-behavior: contain;
+}
+.pedido .fixo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 0;
+}
+.pedido .fechar {
+  box-shadow: 0 2px 12px #38040726;
+}
+.pedido .ampliar {
+  display: block;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  border-radius: 0;
+  background: #f7eadc;
+}
+.pedido .ampliar img {
+  object-fit: contain;
+  height: auto;
+  max-height: 36dvh;
+}
+.ampliar span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #350709da;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+.pedido .lupa {
+  margin: auto;
+  width: min(96vw, 940px);
+  background: transparent;
+  overflow: auto;
+}
+.pedido .lupa::backdrop {
+  background: #1a0708ed;
+}
+.pedido .lupa img {
+  height: auto;
+  object-fit: contain;
+  max-height: 88dvh;
+  min-width: min(537px, 155vw);
+}
+.pedido .lupa .fechar {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+}
+.resumo .mensagem {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.resumo p {
+  font-size: 16px;
+}
+.resumo .alergenicos,
+.resumo .previa {
+  font-size: 14px;
+  color: #745044;
+  margin-top: 8px;
+}
+.resumo .previa {
+  color: #85071b;
+  font-weight: bold;
+}
+.pedido .quantidade {
+  position: sticky;
+  bottom: 0;
+  background: #fffdf9;
+  padding: 10px 0;
+  box-shadow: 0 -5px 12px #fffdf9;
+  z-index: 1;
+}
+.pedido {
+  scroll-padding-block: 58px 88px;
+}

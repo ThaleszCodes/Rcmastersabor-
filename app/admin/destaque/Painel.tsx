@@ -26,7 +26,7 @@ export default function Painel() {
   const [aviso, mensagem] = useState("");
   const [ocupado, aguardar] = useState(false);
   const arquivo = useRef<HTMLInputElement>(null);
-  const item = produtos.find((p) => p.id === o.id);
+  const item = produtos.find((p) => p.id === o.id && !p.esgotado);
   function mudar(parte: Partial<Oferta>) {
     editar({ ...o, ...parte });
     mensagem("");
@@ -137,11 +137,13 @@ export default function Painel() {
                       Produto indisponível
                     </option>
                   )}
-                  {produtos.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nome} · {moeda(p.centavos)}
-                    </option>
-                  ))}
+                  {produtos
+                    .filter((p) => !p.esgotado)
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.nome} · {moeda(p.centavos)}
+                      </option>
+                    ))}
                 </select>
               </label>
               <div className={s.foto}>

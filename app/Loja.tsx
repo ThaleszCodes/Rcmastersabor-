@@ -59,12 +59,20 @@ export default function Loja({
       document.removeEventListener("visibilitychange", sincronizar);
     };
   }, [agora, oferta]);
-  const [categoria, filtrar] = useState(0);
+  const [categoria, selecionar] = useState(0);
+  const [visita, reiniciar] = useState(0);
+  function filtrar(id: number) {
+    selecionar(id);
+    reiniciar((n) => n + 1);
+  }
   const [pedido, abrir] = useState<{
     produto?: Produto;
     mensagem?: string;
   } | null>(null);
-  const pedir = (produto?: Produto) => abrir({ produto });
+  const pedir = (produto?: Produto) => {
+    if (!produto || (produto.disponivel && !produto.esgotado))
+      abrir({ produto });
+  };
   return (
     <>
       <Hero comDestaque={!!destaque} {...{ filtrar, pedir }} />
@@ -79,7 +87,17 @@ export default function Loja({
             imagem={oferta.imagem}
           />
         )}
-        <Cardapio {...{ categoria, filtrar, pedir, produtos, destaque }} />
+        <Cardapio
+          key={visita}
+          {...{
+            categoria,
+            filtrar: selecionar,
+            pedir,
+            produtos,
+            destaque,
+            anterior,
+          }}
+        />
         <Chef />
         <Duvidas falar={(mensagem) => abrir({ mensagem })} filtrar={filtrar} />
       </main>

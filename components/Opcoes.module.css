@@ -1,0 +1,48 @@
+.opcoes {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+.opcoes > label,
+.opcoes legend {
+  font-weight: bold;
+  color: #75091c;
+}
+.opcoes fieldset {
+  min-width: 0;
+}
+.opcoes fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0e5db;
+}
+.opcoes span {
+  margin-left: auto;
+  font-size: 15px;
+  color: #76101f;
+}
+.opcoes input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ad0922;
+}
+.opcoes textarea,
+.opcoes select {
+  font: 400 16px/1.4 var(--fonte-texto);
+  border: 1px solid #cdb8a9;
+  background: white;
+  color: #3b2520;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 6px;
+  padding: 10px;
+  resize: vertical;
+}
+.opcoes :focus-visible {
+  outline: 3px solid #970e29;
+  outline-offset: 2px;
+}

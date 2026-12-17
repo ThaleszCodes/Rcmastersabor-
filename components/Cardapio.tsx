@@ -1,139 +1,231 @@
 import { useState, useRef, useEffect } from "react";
 import { Filtrar, Pedir, categorias, Produto, moeda } from "../data/catalogo";
+import { listar, campeao } from "../data/menu";
+import Icone from "./Icone";
 import s from "./Cardapio.module.css";
 
 export default function Cardapio({
   categoria,
   produtos,
-  destaque: principal,
+  destaque,
+  anterior,
   filtrar,
   pedir,
 }: Filtrar &
-  Pedir & { categoria: number; produtos: Produto[]; destaque?: Produto }) {
-  const [expandido, expandir] = useState(false);
-  const opcoes = useRef<HTMLDivElement>(null);
-  const itens = (
-    principal
-      ? [principal, ...produtos.filter((p) => p.id !== principal.id)]
-      : produtos
-  ).filter((p) => !categoria || p.categoria === categoria);
+  Pedir & {
+    categoria: number;
+    produtos: Produto[];
+    destaque?: Produto;
+    anterior: number | null;
+  }) {
+  const [busca, buscar] = useState("");
+  const [ordem, ordenar] = useState("padrao");
+  const [sub, refinar] = useState("");
+  const [limite, limitar] = useState(6);
+  const filtros = useRef<HTMLDivElement>(null);
+  const subs = [
+    ...new Set(
+      produtos
+        .filter((p) => p.categoria === categoria)
+        .map((p) => p.subcategoria)
+        .filter(Boolean),
+    ),
+  ];
+  const lista = listar(produtos, categoria, sub, busca, ordem, destaque?.id);
+  const visiveis = lista.slice(0, limite);
+  const lider = campeao(produtos);
+  function selecionar(id: number) {
+    filtrar(id);
+    refinar("");
+    limitar(6);
+  }
   useEffect(() => {
-    const grupo = opcoes.current;
-    const ativo = grupo?.querySelector<HTMLButtonElement>(
-      "[aria-pressed=true]",
-    );
-    if (grupo && ativo)
+    const grupo = filtros.current;
+    const atual = grupo.querySelector<HTMLButtonElement>("[aria-pressed=true]");
+    if (atual)
       grupo.scrollLeft =
-        ativo.offsetLeft - (grupo.clientWidth - ativo.offsetWidth) / 2;
+        atual.offsetLeft - (grupo.clientWidth - atual.clientWidth) / 2;
   }, [categoria]);
   return (
     <section
-      tabIndex={-1}
       id="menu"
+      tabIndex={-1}
       className={s.menu}
       aria-labelledby="titulo-menu"
     >
       <div className={s.conteudo}>
-        <h2 id="titulo-menu">Cardápio para matar a fome</h2>
-        <p className={s.sub}>Escolha seu favorito e peça pelo WhatsApp.</p>
+        <div className={s.topo}>
+          <div>
+            <h2 id="titulo-menu">Cardápio para matar a fome</h2>
+            <p>Prévia ilustrativa. Toque na foto para ver os detalhes.</p>
+          </div>
+          <label className={s.busca}>
+            <Icone nome="busca" />
+            <input
+              type="search"
+              placeholder="Buscar por nome"
+              aria-label="Buscar por nome"
+              value={busca}
+              onChange={(e) => {
+                buscar(e.target.value);
+                limitar(6);
+              }}
+            />
+          </label>
+        </div>
         <div
           className={s.filtros}
-          ref={opcoes}
+          ref={filtros}
           role="group"
           aria-label="Filtrar por categoria"
         >
           {categorias.map(({ nome, id }) => (
             <button
-              type="button"
               key={id}
               aria-pressed={categoria === id}
-              onClick={() => {
-                if (!id) expandir(true);
-                filtrar(id);
-              }}
+              onClick={() => selecionar(id)}
             >
               {nome}
             </button>
           ))}
         </div>
-        {itens.length === 0 && (
-          <p>
-            O cardápio está sendo atualizado. Consulte a disponibilidade com a
-            equipe.
-          </p>
-        )}
-        <span className="sr-only" role="status">
-          {categorias.find((c) => c.id === categoria)?.nome} — {itens.length}{" "}
-          {itens.length === 1 ? "produto" : "produtos"}
-        </span>
-        <div
-          id="lista-produtos"
-          className={s.grade}
-          key={categoria}
-          data-resumo={!categoria && !expandido}
-        >
-          {itens.map((p) => {
-            const destaque = p.id === principal?.id;
+        <div className={s.linha}>
+          <span role="status">
+            {visiveis.length} de {lista.length}{" "}
+            {lista.length === 1 ? "produto" : "produtos"}
+          </span>
+          {subs.length > 1 && (
+            <select
+              aria-label="Subcategoria"
+              value={sub}
+              onChange={(e) => {
+                refinar(e.target.value);
+                limitar(6);
+              }}
+            >
+              <option value="">Todos os tipos</option>
+              {subs.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          )}
+          <select
+            aria-label="Ordenar produtos"
+            value={ordem}
+            onChange={(e) => {
+              ordenar(e.target.value);
+              limitar(6);
+            }}
+          >
+            <option value="padrao">Destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome A–Z</option>
+          </select>
+        </div>
+        <div className={s.grade} id="lista-produtos">
+          {visiveis.map((p) => {
+            const principal = p.id === destaque?.id;
+            const desconto = principal && anterior;
+            const selo = p.esgotado
+              ? "Esgotado"
+              : desconto
+                ? "Promoção"
+                : p.novidade
+                  ? "Novidade"
+                  : p.id === lider
+                    ? "Mais vendido"
+                    : principal
+                      ? "Destaque da semana"
+                      : "";
             return (
-              <article key={p.id} className={destaque ? s.destaque : undefined}>
-                <div className={s.foto}>
-                  <img src={p.foto} alt="" loading="lazy" decoding="async" />
-                </div>
-                <div className={s.dados}>
-                  {destaque && (
-                    <span className={s.selo}>Destaque da semana</span>
-                  )}
-                  <h3>{p.nome}</h3>
-                  <p>{p.resumo ?? p.descricao}</p>
-                  <div className={s.acao}>
-                    <strong>{moeda(p.centavos)}</strong>
-                    <button
-                      className="wa"
-                      aria-label={"Pedir " + p.nome}
-                      onClick={() => pedir(p)}
-                    >
-                      Pedir
-                    </button>
-                  </div>
+              <article key={p.id} data-esgotado={!!p.esgotado}>
+                <button
+                  className={s.foto}
+                  disabled={p.esgotado}
+                  aria-label={
+                    "Ver detalhes de " + p.nome + (selo ? ", " + selo : "")
+                  }
+                  onClick={() => pedir(p)}
+                >
+                  <img
+                    src={p.foto}
+                    alt=""
+                    loading="lazy"
+                    width="537"
+                    height="358"
+                  />
+                  {selo && <span data-tipo={selo}>{selo}</span>}
+                </button>
+                <h3>{p.nome}</h3>
+                <p>{p.resumo || p.descricao}</p>
+                <div className={s.acao}>
+                  <strong>
+                    {desconto ? <del>{moeda(anterior)}</del> : null}
+                    {moeda(p.centavos)}
+                  </strong>
+                  <button
+                    className="wa"
+                    disabled={p.esgotado}
+                    aria-label={(p.esgotado ? "Esgotado: " : "Pedir ") + p.nome}
+                    onClick={() => pedir(p)}
+                  >
+                    {p.esgotado ? "Esgotado" : "Pedir"}
+                  </button>
                 </div>
               </article>
             );
           })}
         </div>
-        {!categoria && !expandido && itens.length > 6 && (
+        {!lista.length && (
+          <div className={s.vazio}>
+            <h3>
+              {busca.trim()
+                ? "Nenhum produto encontrado"
+                : "Esta categoria está vazia"}
+            </h3>
+            <p>
+              {busca.trim()
+                ? "Tente outro nome ou limpe os filtros."
+                : "Veja as outras opções do cardápio."}
+            </p>
+            <button
+              className="btn"
+              onClick={() => {
+                buscar("");
+                selecionar(0);
+                ordenar("padrao");
+                filtros.current.querySelector("button")?.focus();
+              }}
+            >
+              Limpar filtros
+            </button>
+          </div>
+        )}
+        {visiveis.length < lista.length && (
           <button
-            className={s.mais + " btn"}
+            className={s.mais}
             aria-controls="lista-produtos"
             onClick={() => {
-              expandir(true);
+              limitar(limite + 6);
               requestAnimationFrame(() =>
                 document
                   .querySelector<HTMLButtonElement>(
-                    "#lista-produtos article:nth-child(7) button",
+                    "#lista-produtos article:nth-child(n+" +
+                      (limite + 1) +
+                      ") button:enabled",
                   )
                   ?.focus(),
               );
             }}
           >
-            Ver todos os produtos
+            Ver mais produtos <Icone nome="descer" />
           </button>
         )}
-        {categoria !== 0 && (
-          <button
-            className="btn"
-            onClick={() => {
-              expandir(true);
-              filtrar(0);
-              opcoes.current
-                ?.querySelector("button")
-                ?.focus({ preventScroll: true });
-              document.getElementById("menu")?.scrollIntoView();
-            }}
-          >
-            Ver todos os produtos
-          </button>
-        )}
-        <small>Prévia com produtos e preços ilustrativos</small>
+        <small>
+          Prévia com fotos, opções e preços ilustrativos. Confirme os
+          ingredientes e alergênicos com a equipe.
+        </small>
       </div>
     </section>
   );
