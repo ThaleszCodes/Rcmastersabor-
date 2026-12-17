@@ -1,3 +1,4 @@
+import { taxaEntrega } from "../data/entrega";
 import Loja from "./Loja";
 import { publico } from "../data/repositorio";
 import { inicial } from "../data/oferta";
@@ -7,5 +8,5 @@ export default async function Page() {
     oferta: { ...inicial, ativa: false },
     agora: Date.now(),
   }));
-  return <Loja dados={dados} />;
+  return <Loja dados={dados} frete={taxaEntrega()} />;
 }

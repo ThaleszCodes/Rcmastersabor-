@@ -372,3 +372,16 @@ dialog.pedido {
 .pedido {
   scroll-padding-block: 58px 88px;
 }
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+html {
+  scroll-padding-bottom: 90px;
+}
+footer {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+.pedido .adicionar {
+  width: 100%;
+  min-height: 50px;
+}

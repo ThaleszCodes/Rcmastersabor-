@@ -1,4 +1,5 @@
 import { telefone } from "../data/whatsapp";
+import { criarItem, type Item } from "../data/carrinho";
 import Opcoes from "./Opcoes";
 import { calcular, type Escolhas } from "../data/menu";
 import Icone from "./Icone";
@@ -8,33 +9,33 @@ export default function Pedido({
   produto,
   mensagem,
   fechar,
+  inicial,
+  salvar,
 }: {
   produto?: Produto;
   mensagem?: string;
   fechar: () => void;
+  inicial?: Item;
+  salvar: (item: Item) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     ref.current?.showModal();
   }, []);
-  const [n, set] = useState(1);
-  const [e, alterar] = useState<Escolhas>({
-    tamanho: 0,
-    sabor: 0,
-    extras: [],
-    sem: [],
-    obs: "",
-  });
+  const [n, set] = useState(inicial?.n ?? 1);
+  const [e, alterar] = useState<Escolhas>(
+    inicial?.e ?? {
+      tamanho: 0,
+      sabor: 0,
+      extras: [],
+      sem: [],
+      obs: "",
+    },
+  );
   const zoom = useRef<HTMLDialogElement>(null);
   const pedido = produto && calcular(produto, e, n);
   const subtotal = moeda(pedido?.total ?? 0);
-  const texto = pedido
-    ? [
-        "Olá! Quero pedir " + n + " × " + produto.nome,
-        ...pedido.detalhes,
-        "Subtotal de " + subtotal + ". Pode confirmar a disponibilidade?",
-      ].join("\n")
-    : (mensagem ?? "Olá! Gostaria de informações sobre o cardápio.");
+  const texto = mensagem ?? "Olá! Gostaria de informações sobre o cardápio.";
   return (
     <dialog
       className="pedido"
@@ -119,7 +120,15 @@ export default function Pedido({
             )}
           </>
         )}
-        {produto && !pedido ? (
+        {produto && pedido ? (
+          <button
+            className="btn adicionar"
+            onClick={() => salvar(criarItem(produto, n, e))}
+          >
+            {inicial ? "Salvar alterações" : "Adicionar ao carrinho"}{" "}
+            <Icone nome="cesta" />
+          </button>
+        ) : produto ? (
           <p role="alert">Produto esgotado.</p>
         ) : (
           <>
@@ -146,7 +155,7 @@ export default function Pedido({
           </>
         )}{" "}
         <button className="voltar" onClick={() => ref.current?.close()}>
-          Voltar
+          {inicial ? "Cancelar edição" : "Voltar"}
         </button>
       </div>
     </dialog>

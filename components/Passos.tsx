@@ -15,11 +15,10 @@ const etapas = [
     icone: "cardapio",
   },
   {
-    titulo: "Confira a quantidade",
+    titulo: "Monte seu carrinho",
     texto: (
       <>
-        Use <strong>+</strong> ou <strong>−</strong> para mudar a quantidade.
-        Confira o subtotal.
+        Escolha as opções e toque em <strong>Adicionar ao carrinho</strong>.
       </>
     ),
     icone: "quantidade",
@@ -29,8 +28,8 @@ const etapas = [
         titulo: "Envie pelo WhatsApp",
         texto: (
           <>
-            Toque em <strong>Enviar pelo WhatsApp</strong>. Envie a mensagem no
-            aplicativo e aguarde a confirmação da equipe.
+            Revise o pedido e toque em <strong>Enviar pelo WhatsApp</strong>.
+            Envie a mensagem no aplicativo e aguarde a confirmação da equipe.
           </>
         ),
         icone: "conversa",
@@ -39,7 +38,7 @@ const etapas = [
         titulo: "Veja a prévia",
         texto: (
           <>
-            Leia a mensagem do pedido.{" "}
+            Toque em <strong>Revisar pedido</strong> para conferir os itens.{" "}
             <strong>O envio pelo WhatsApp ainda está indisponível.</strong>
           </>
         ),

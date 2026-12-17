@@ -8,8 +8,8 @@ const perguntas = [
   [
     "Como faço meu pedido?",
     telefone
-      ? "Escolha um item no cardápio, toque em “Pedir” e ajuste a quantidade. Confira o subtotal e envie a mensagem pelo WhatsApp. O pedido só vale após a confirmação da equipe."
-      : "Toque em “Pedir” para ajustar a quantidade e ver o subtotal. O site ainda não envia pedidos pelo WhatsApp.",
+      ? "Toque em “Pedir”, escolha as opções e adicione os itens ao carrinho. Revise o pedido e envie a mensagem pelo WhatsApp. O pedido só vale após a confirmação da equipe."
+      : "Toque em “Pedir”, personalize os itens e adicione ao carrinho. Toque em “Revisar pedido” para conferir o total. O site ainda não envia pedidos pelo WhatsApp.",
     "Quero fazer um pedido. Podem me ajudar?",
   ],
   [

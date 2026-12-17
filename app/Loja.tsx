@@ -11,10 +11,14 @@ import Destaque from "../components/Destaque";
 import Cardapio from "../components/Cardapio";
 import Chef from "../components/Chef";
 import Duvidas from "../components/Duvidas";
+import Carrinho from "../components/Carrinho";
+import { duracao, recuperar, incluir, type Item } from "../data/carrinho";
 import Pedido from "../components/Pedido";
 export default function Loja({
   dados,
+  frete,
 }: {
+  frete: number | null;
   dados: { oferta: Oferta; agora: number };
 }) {
   const [{ oferta, agora }, atualizar] = useState(dados);
@@ -65,9 +69,39 @@ export default function Loja({
     selecionar(id);
     reiniciar((n) => n + 1);
   }
+  const [itens, definir] = useState<Item[]>([]);
+  const [cesta, mostrar] = useState(false);
+  const [falha, avisar] = useState(false);
+  const chave = "rc-carrinho-v1";
+  useEffect(() => {
+    try {
+      const salvo = localStorage.getItem(chave);
+      const linhas = recuperar(salvo, Date.now());
+      definir(linhas);
+      if (salvo && !linhas.length) localStorage.removeItem(chave);
+    } catch {
+      avisar(true);
+    }
+  }, []);
+  function guardar(novos: Item[]) {
+    definir(novos);
+    try {
+      if (novos.length)
+        localStorage.setItem(
+          chave,
+          JSON.stringify({ itens: novos, ate: Date.now() + duracao }),
+        );
+      else localStorage.removeItem(chave);
+      avisar(false);
+    } catch {
+      avisar(true);
+    }
+  }
   const [pedido, abrir] = useState<{
     produto?: Produto;
     mensagem?: string;
+    indice?: number;
+    inicial?: Item;
   } | null>(null);
   const pedir = (produto?: Produto) => {
     if (!produto || (produto.disponivel && !produto.esgotado))
@@ -110,11 +144,47 @@ export default function Loja({
           Cardápio <Icone nome="direita" />
         </a>
       </footer>
+      <Carrinho
+        frete={frete}
+        itens={itens}
+        lista={produtos}
+        guardar={guardar}
+        aberto={cesta}
+        mostrar={mostrar}
+        falha={falha}
+        editar={(indice, produto, resetar) => {
+          mostrar(false);
+          abrir({
+            produto,
+            indice,
+            inicial: resetar
+              ? {
+                  ...itens[indice],
+                  e: {
+                    tamanho: 0,
+                    sabor: 0,
+                    sem: [],
+                    extras: [],
+                    obs: itens[indice].e.obs,
+                  },
+                }
+              : itens[indice],
+          });
+        }}
+      />
       {pedido && (
         <Pedido
           {...pedido}
           produto={produtos.find((p) => p.id === pedido.produto?.id)}
-          fechar={() => abrir(null)}
+          salvar={(item) => {
+            guardar(incluir(itens, item, pedido.indice));
+            abrir(null);
+            mostrar(true);
+          }}
+          fechar={() => {
+            if (pedido.indice !== undefined) mostrar(true);
+            abrir(null);
+          }}
         />
       )}
     </>

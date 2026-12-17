@@ -32,3 +32,9 @@ Use IDs estáveis nos produtos. Marque disponivel como false para retirar um pro
 Em `data/catalogo.ts`, use centavos inteiros para preço e adicional. A primeira opção de tamanho ou sabor é a padrão, sem acréscimo. O desconto do destaque altera a base. Cada complemento é cobrado por unidade. Os itens com `esgotado: true` continuam visíveis, com o pedido bloqueado. Use `novidade: true` somente para lançamentos confirmados. O selo de mais vendido depende de `vendas` de todos os itens no mesmo período e de um líder único.
 
 A prévia usa imagens geradas, preços e opções de exemplo. Antes de liberar vendas, valide com a loja o nome, a foto, a descrição, as porções, os sabores, os ingredientes removíveis, os preços, o estoque e os alergênicos de cada combinação. Em `alergenicos`, informe somente dados confirmados. Mantenha os avisos até a validação.
+
+## Carrinho
+
+As escolhas ficam no navegador por 24 horas a partir da última alteração. A restauração ignora dados expirados. A rota POST /api/carrinho consulta a disponibilidade cadastrada e a oferta em vigor antes da revisão e novamente antes de abrir o WhatsApp. As observações permanecem no dispositivo até a abertura do WhatsApp. A revisão não reserva estoque nem confirma a compra.
+
+Se houver uma taxa fixa de entrega, configure TAXA_ENTREGA_CENTAVOS no servidor e publique novamente. Use um inteiro em centavos, inclusive 0 se a entrega for gratuita. Sem valor, o site informa que a taxa será confirmada e mostra o total sem entrega.
