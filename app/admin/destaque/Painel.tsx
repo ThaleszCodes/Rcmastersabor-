@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { produtos, moeda } from "../../../data/catalogo";
 import { inicial, validar, type Oferta } from "../../../data/oferta";
 import s from "./Painel.module.css";
@@ -19,7 +19,9 @@ async function reduzir(file: File) {
   return c.toDataURL("image/webp", 0.84);
 }
 export default function Painel() {
-  const [senha, chave] = useState("");
+  useEffect(() => {
+    enviar();
+  }, []);
   const [versao, versaoAtual] = useState<string | null>(null);
   const [o, editar] = useState<Oferta>(inicial);
   const [preco, valor] = useState("");
@@ -53,7 +55,6 @@ export default function Painel() {
       const r = await fetch("/api/destaque", {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + senha.trim(),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -63,6 +64,10 @@ export default function Painel() {
         }),
       });
       const json = await r.json();
+      if (r.status === 401) {
+        location.replace("/admin");
+        return;
+      }
       if (!r.ok) {
         mensagem(json.erro);
         return;
@@ -92,7 +97,7 @@ export default function Painel() {
   }
   return (
     <main className={s.painel}>
-      <a href="/">← RC Master Sabor</a>
+      <a href="/admin">← Voltar ao painel</a>
       <h1>Destaque da semana</h1>
       <form
         onSubmit={(e) => {
@@ -102,16 +107,7 @@ export default function Painel() {
       >
         <fieldset disabled={ocupado}>
           {versao === null ? (
-            <label>
-              Senha do painel
-              <input
-                type="password"
-                required
-                autoComplete="current-password"
-                value={senha}
-                onChange={(e) => chave(e.target.value)}
-              />
-            </label>
+            <p>Abra o destaque para editar.</p>
           ) : (
             <>
               <label className={s.check}>
@@ -232,22 +228,9 @@ export default function Painel() {
             {ocupado
               ? "Aguarde…"
               : versao === null
-                ? "Entrar"
+                ? "Abrir destaque"
                 : "Salvar alterações"}
           </button>
-          {versao !== null && (
-            <button
-              type="button"
-              onClick={() => {
-                chave("");
-                versaoAtual(null);
-                mensagem("");
-                editar(inicial);
-              }}
-            >
-              Sair
-            </button>
-          )}
         </fieldset>
       </form>
     </main>

@@ -1,0 +1,120 @@
+.fundo {
+  min-height: 100svh;
+  background: linear-gradient(#fff4df, #fffaf5);
+  padding-bottom: 48px;
+  color: #442526;
+  font:
+    18px/1.5 Arial,
+    sans-serif;
+}
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #75091c;
+  color: white;
+  padding: 12px 6%;
+  gap: 12px;
+  min-height: 72px;
+}
+.barra a {
+  font: 700 30px var(--fonte-marca);
+}
+.barra button {
+  border: 1px solid #ffffffad;
+  padding: 9px 20px;
+  border-radius: 10px;
+  min-height: 46px;
+  font-weight: bold;
+}
+.caixa {
+  background: white;
+  width: min(94%, 490px);
+  margin: clamp(20px, 6vh, 76px) auto 0;
+  padding: clamp(20px, 5vw, 40px);
+  box-shadow: 0 8px 34px #68051210;
+  border-radius: 20px;
+  border: 1px solid #eeded0;
+}
+.caixa,
+.caixa fieldset,
+.caixa label {
+  display: grid;
+  min-width: 0;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.caixa label {
+  gap: 6px;
+  font-weight: bold;
+}
+.caixa small {
+  font-weight: 400;
+  font-size: 16px;
+}
+.caixa h1 {
+  color: #75091c;
+  font: 700 clamp(32px, 7vw, 42px)/1.15 var(--fonte-titulo);
+  margin-bottom: 10px;
+}
+.rotulo {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: bold;
+  font-size: 14px;
+  color: #83152a;
+}
+.caixa input,
+.caixa select {
+  border: 1px solid #977c70;
+  padding: 12px;
+  background: white;
+  min-width: 0;
+  width: 100%;
+  border-radius: 9px;
+  font-weight: 400;
+}
+.caixa .ver {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 400;
+}
+.ver input {
+  width: 23px;
+  height: 23px;
+  accent-color: #8a0719;
+}
+.caixa button,
+.caixa a {
+  color: #85091f;
+  background: #fff6ee;
+  padding: 13px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  min-height: 50px;
+}
+.caixa .principal {
+  background: #ae0b24;
+  color: white;
+}
+.caixa button:hover,
+.caixa a:hover {
+  filter: brightness(0.94);
+}
+.caixa [role="status"] {
+  color: #980521;
+  font-weight: bold;
+}
+.caixa [role="status"]:empty {
+  display: none;
+}
+.codigo {
+  font: 700 21px/1.6 monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+  background: #fff4df;
+  padding: 14px;
+}

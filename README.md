@@ -23,7 +23,13 @@ Execute `node --experimental-strip-types --test tests/*.mjs` com Node 22.6 ou su
 
 ## Destaque da semana
 
-Em /admin/destaque, entre com a senha definida em RC_ADMIN_KEY no ambiente Production da Vercel. Mantenha essa variável e BLOB_READ_WRITE_TOKEN apenas no servidor. Para trocar a senha, altere RC_ADMIN_KEY e faça novo deploy. O projeto usa um Vercel Blob privado para a configuração e a imagem. Salvar no painel dispensa novo deploy.
+Abra /admin. No primeiro acesso, a proprietária usa a antiga senha do painel (RC_ADMIN_KEY) para criar a senha pessoal. Guarde o código de recuperação fora do dispositivo. Depois da ativação, a chave antiga não autentica e pode ser removida da Vercel. A conta da loja é única. Um novo login encerra a sessão anterior. A sessão expira em 8 horas. Use Sair em aparelhos compartilhados.
+
+Em Esqueci minha senha, informe o código e escolha outra senha. A troca e a recuperação invalidam o código anterior e geram outro. Se ainda souber a senha, é possível gerar outro código no painel. Sem os dois, é necessário suporte com verificação de identidade.
+
+A proprietária pode convidar uma pessoa em Gerenciar acesso da equipe. Entregue o código em particular. A pessoa seleciona Equipe e Usar convite em até 24 horas. Bloquear remove tanto o convite quanto a conta da equipe, sem apagar o destaque.
+
+O acesso usa RC_DATABASE_URL (Neon Postgres, tabelas de db/acesso.sql). Aplique o script uma vez em um banco novo antes do primeiro deploy. Não reutilize o banco de produção nos testes. Mantenha as variáveis de acesso e BLOB_READ_WRITE_TOKEN apenas no servidor. A configuração e a imagem do destaque continuam no Vercel Blob privado.
 
 Use IDs estáveis nos produtos. Marque disponivel como false para retirar um produto do catálogo e do destaque. Sem preço promocional, vale o preço do catálogo. A troca de produto limpa foto e desconto. Os horários são de Brasília (UTC−3), com início inclusivo e término exclusivo. A seção e o selo desaparecem ao término. Páginas abertas consultam alterações a cada minuto e ao voltar à aba.
 

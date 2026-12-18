@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "node:crypto";
+import { sessao, origem } from "../../../data/acesso";
 import { carregar, salvar, publico } from "../../../data/repositorio";
 import { validar } from "../../../data/oferta";
 import { produtos } from "../../../data/catalogo";
@@ -16,16 +16,11 @@ export async function GET() {
   }
 }
 export async function POST(req: Request) {
-  const chave = process.env.RC_ADMIN_KEY;
-  const entrada = Buffer.from(req.headers.get("authorization") || "");
-  const correta = Buffer.from("Bearer " + chave);
-  if (
-    !chave ||
-    entrada.length !== correta.length ||
-    !timingSafeEqual(entrada, correta)
-  )
-    return resposta({ erro: "Confira a senha de acesso." }, 401);
+  if (!origem(req)) return resposta({ erro: "Origem inválida." }, 403);
   try {
+    const acesso = await sessao();
+    if (!acesso || !["loja", "editor"].includes(acesso.perfil))
+      return resposta({ erro: "Entre novamente no painel." }, 401);
     const body = await req.json();
     const atual = await carregar();
     if (body.acao === "abrir") return resposta(atual);
