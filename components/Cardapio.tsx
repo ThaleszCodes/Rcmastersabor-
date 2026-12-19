@@ -149,15 +149,14 @@ export default function Cardapio({
         style={{ animationDelay: Math.min(i, 5) * 45 + "ms" }}
         data-esgotado={!!p.esgotado}
       >
-        <div className={s.foto}>
+        <div className={s.foto} data-png={!!p.recorte}>
           <img
-            src={p.foto}
+            src={p.recorte || p.foto}
             alt=""
-            width="537"
-            height="358"
+            width="340"
+            height="340"
             loading={i < 3 ? "eager" : "lazy"}
           />
-          {selo && <span>{selo}</span>}
         </div>
         <button
           className={s.salvar}
@@ -170,6 +169,7 @@ export default function Cardapio({
           <Icone nome="coracao" />
         </button>
         <div className={s.info}>
+          {selo && <span className={s.selo}>{selo}</span>}
           <h3>{p.nome}</h3>
           <p>{p.resumo || p.descricao}</p>
           {qtd > 0 && (
@@ -238,7 +238,8 @@ export default function Cardapio({
             aria-label="Filtrar por categoria"
           >
             {categorias.map(({ nome, id }) => {
-              const foto = produtos.find((p) => p.categoria === id)?.foto;
+              const item = produtos.find((p) => p.categoria === id);
+              const foto = item?.recorte || item?.foto;
               return (
                 <button
                   key={id}

@@ -7,6 +7,7 @@ export type Produto = {
   descricao: string;
   resumo?: string;
   foto: string;
+  recorte?: string;
   centavos: number;
   disponivel: boolean;
   esgotado?: boolean;
@@ -40,6 +41,7 @@ const itens: Produto[] = [
     removiveis: ["Molho da casa", "Bacon", "Cheddar"],
     disponivel: true,
     foto: "/p0.webp",
+    recorte: "/produtos/p0.png",
   },
   {
     nome: "X-Salada",
@@ -52,6 +54,7 @@ const itens: Produto[] = [
     removiveis: ["Alface", "Tomate", "Molho especial", "Queijo"],
     disponivel: true,
     foto: "/p1.webp",
+    recorte: "/produtos/p1.png",
   },
   {
     nome: "Coxinha com Catupiry",
@@ -66,6 +69,7 @@ const itens: Produto[] = [
     ],
     disponivel: true,
     foto: "/p2.webp",
+    recorte: "/produtos/p2.png",
   },
   {
     nome: "Pastel de Carne",
@@ -77,6 +81,7 @@ const itens: Produto[] = [
     extras: [{ nome: "Queijo extra", adicional: 250 }],
     disponivel: true,
     foto: "/p3.webp",
+    recorte: "/produtos/p3.png",
   },
   {
     nome: "Morango com Creme",
@@ -87,6 +92,7 @@ const itens: Produto[] = [
     removiveis: ["Chantilly"],
     disponivel: true,
     foto: "/p4.webp",
+    recorte: "/produtos/p4.png",
   },
   {
     nome: "Combo RC",
@@ -98,6 +104,7 @@ const itens: Produto[] = [
     removiveis: ["Alface", "Tomate"],
     disponivel: true,
     foto: "/p5.webp",
+    recorte: "/produtos/p5.png",
   },
   {
     nome: "Refrigerante",
@@ -108,6 +115,7 @@ const itens: Produto[] = [
     sabores,
     disponivel: true,
     foto: "/p6.webp",
+    recorte: "/produtos/p6.png",
   },
 ];
 export const produtos = itens.filter((p) => p.disponivel);
