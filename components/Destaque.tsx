@@ -1,3 +1,4 @@
+import Icone from "./Icone";
 import { Pedir, Produto, moeda } from "../data/catalogo";
 import styles from "./Destaque.module.css";
 import Duplo from "./Duplo";
@@ -68,8 +69,8 @@ export default function Destaque({
             {anterior && <del>{moeda(anterior)}</del>}
             {moeda(p.centavos)}
           </strong>
-          <button className="wa" onClick={() => pedir(p)}>
-            Pedir
+          <button className="btn" onClick={() => pedir(p)}>
+            <Icone nome="mais" /> Pedir
           </button>
         </div>
         {!imagem && p.id === "duplo" ? (

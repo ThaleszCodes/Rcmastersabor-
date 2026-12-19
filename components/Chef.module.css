@@ -1,7 +1,7 @@
 .chef {
   position: relative;
   overflow: clip;
-  padding: var(--respiro) var(--margem) clamp(78px, 9vw, 150px);
+  padding: var(--respiro) var(--margem) calc(var(--respiro) + 36px);
   background:
     radial-gradient(ellipse at 23% 50%, #ffe5bc88, transparent 58%),
     linear-gradient(#faf7f1, #fff3e3);
@@ -130,7 +130,7 @@
 }
 @media (max-width: 767px) {
   .chef {
-    padding: 32px 6% 74px;
+    padding: 28px 6% 64px;
   }
   .composicao {
     display: flex;

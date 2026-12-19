@@ -21,7 +21,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: var(--largura);
-  margin: clamp(40px, 4vw, 64px) auto clamp(28px, 3vw, 48px);
+  margin: clamp(32px, 3vw, 46px) auto clamp(28px, 3vw, 48px);
 }
 .passos li {
   position: relative;
@@ -45,7 +45,7 @@
   filter: drop-shadow(0 4px 2px #68001516);
 }
 .passos h3 {
-  font-size: clamp(23px, 2.1vw, 31px);
+  font-size: clamp(20px, 1.7vw, 25px);
   line-height: 1.2;
   letter-spacing: -0.022em;
 }
@@ -69,17 +69,8 @@
   top: clamp(38px, 4vw, 60px);
 }
 .passos .acao {
-  min-height: 56px;
-  padding: 14px 32px;
-  gap: 16px;
-  font-size: 18px;
-  box-shadow:
-    inset 0 1px 1px #ffffff3b,
-    0 4px 0 #860c20,
-    0 8px 18px #70051c22;
-}
-.passos .acao:active {
-  box-shadow: inset 0 2px 5px #55071f66;
+  min-height: 50px;
+  padding-inline: 28px;
 }
 @media (max-width: 819px) {
   .passos ol {
@@ -143,7 +134,7 @@
     }
   }
   .acao svg {
-    transition: transform 0.2s;
+    transition: transform var(--tempo) var(--curva);
   }
   .acao:hover svg {
     transform: translateX(4px);

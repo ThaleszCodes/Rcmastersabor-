@@ -12,6 +12,7 @@
   min-width: 0;
 }
 .opcoes fieldset label {
+  padding-inline: 10px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -45,4 +46,19 @@
 .opcoes :focus-visible {
   outline: 3px solid #970e29;
   outline-offset: 2px;
+}
+.opcoes fieldset label:has(input:checked) {
+  background: #fff1da;
+  box-shadow: inset 3px 0 var(--ouro);
+  padding-inline: 10px;
+  border-radius: 8px;
+  color: var(--vinho);
+  font-weight: 750;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opcoes fieldset label {
+    transition:
+      background-color var(--tempo) var(--curva),
+      box-shadow var(--tempo) var(--curva);
+  }
 }

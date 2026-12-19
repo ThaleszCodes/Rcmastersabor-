@@ -209,11 +209,11 @@
   .links a,
   .links a:after {
     transition:
-      background-color 0.2s,
-      box-shadow 0.2s,
-      padding 0.2s,
-      color 0.2s,
-      transform 0.2s;
+      background-color var(--tempo),
+      box-shadow var(--tempo),
+      padding var(--tempo),
+      color var(--tempo),
+      transform var(--tempo);
   }
   .links[data-aberto="true"] {
     animation: mostrar 0.18s ease-out;

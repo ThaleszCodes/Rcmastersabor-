@@ -37,6 +37,7 @@ export default function Carrinho(props: Props) {
       <button
         type="button"
         className={s.flutuante}
+        hidden={!r.quantidade}
         onClick={() => mostrar(true)}
         aria-label={
           "Abrir carrinho, " +
@@ -49,6 +50,7 @@ export default function Carrinho(props: Props) {
         {r.quantidade > 0 && (
           <>
             <span>{r.quantidade}</span>
+            <b className={s.ver}>Ver carrinho</b>
             {r.valida && <b>{moeda(r.subtotal)}</b>}
           </>
         )}

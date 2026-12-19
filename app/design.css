@@ -1,6 +1,6 @@
 /* Escalas compartilhadas. As ilustrações mantêm suas proporções locais. */
 :root {
-  --fonte-texto: Arial, sans-serif;
+  --fonte-texto: "Nunito Sans Variable", Arial, sans-serif;
   --fonte-titulo: Oswald, "Arial Narrow", sans-serif;
   --fonte-marca: Caveat, cursive;
   --peso-forte: 700;
@@ -19,8 +19,8 @@
   --espaco-6: 24px;
   --largura: 1180px;
   --margem: clamp(16px, 6vw, 112px);
-  --respiro: clamp(48px, 6vw, 96px);
-  --raio-acao: 10px;
+  --respiro: clamp(44px, 4.5vw, 68px);
+  --raio-acao: 12px;
   --raio-card: clamp(12px, 1.2vw, 16px);
   --raio-painel: 20px;
   --raio-selo: 6px;
@@ -30,12 +30,18 @@
   --sombra-painel: 0 24px 80px #3506114d;
   --toque: 44px;
   --icone: 21px;
-  --tempo: 0.18s;
+  --tempo: 180ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --vinho: #75091c;
+  --acao: #b40e24;
+  --contato: #08733e;
+  --ouro: #ffbd39;
+  --sombra-fixa: 0 -5px 18px #53021c0d;
 }
 @media (max-width: 767px) {
   :root {
     --titulo-secao: clamp(28px, 8.4vw, 48px);
     --titulo-item: clamp(18px, 4.8vw, 23px);
-    --respiro: 40px;
+    --respiro: 34px;
   }
 }

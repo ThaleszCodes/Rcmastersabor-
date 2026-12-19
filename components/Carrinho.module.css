@@ -13,9 +13,7 @@
   padding: 0 17px;
   color: white;
   background: #9e091d;
-  box-shadow:
-    0 4px 16px #43051738,
-    inset 0 1px 1px #fff4;
+  box-shadow: var(--sombra-elevada);
   border: 2px solid #fff9ef;
 }
 .flutuante svg,
@@ -82,7 +80,7 @@
 }
 .cabecalho h2,
 .vazio h3 {
-  font-size: clamp(27px, 6vw, 34px);
+  font-size: clamp(23px, 5vw, 28px);
 }
 .cabecalho button {
   border-radius: 50%;
@@ -191,7 +189,7 @@
   position: sticky;
   bottom: 0;
   background: #fffdf9;
-  box-shadow: 0 -4px 16px #53021c0a;
+  box-shadow: var(--sombra-fixa);
   border-top: 1px solid #e9d9cf;
 }
 .rodape button {
@@ -202,7 +200,7 @@
   margin-bottom: 12px;
 }
 .total strong {
-  font: 700 26px/1.25 var(--fonte-titulo);
+  font: 850 24px/1.25 var(--fonte-texto);
 }
 .vazio {
   display: grid;
@@ -260,5 +258,28 @@
   }
   .painel {
     scroll-padding-bottom: 12px;
+  }
+}
+.flutuante[hidden],
+.ver {
+  display: none;
+}
+@media (max-width: 640px) {
+  .flutuante {
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    background: var(--vinho);
+    border-radius: 16px 16px 0 0;
+    border: 0;
+    box-shadow: var(--sombra-fixa);
+  }
+  .flutuante .ver {
+    display: block;
+    margin-right: auto;
+  }
+  .flutuante svg {
+    --icone: 22px;
   }
 }

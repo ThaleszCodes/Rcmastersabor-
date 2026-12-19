@@ -218,3 +218,9 @@
     font-size: clamp(16px, 3.6vw, 19px);
   }
 }
+.info button {
+  background: var(--ouro);
+  color: #590719;
+  box-shadow: var(--sombra-acao);
+  border-radius: var(--raio-acao);
+}

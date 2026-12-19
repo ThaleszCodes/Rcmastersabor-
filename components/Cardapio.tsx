@@ -155,7 +155,11 @@ export default function Cardapio({
                     width="537"
                     height="358"
                   />
-                  {selo && <span data-tipo={selo}>{selo}</span>}
+                  {selo && (
+                    <span data-tipo={selo}>
+                      {selo === "Destaque da semana" ? "Destaque" : selo}
+                    </span>
+                  )}
                 </button>
                 <h3>{p.nome}</h3>
                 <p>{p.resumo || p.descricao}</p>
@@ -165,11 +169,12 @@ export default function Cardapio({
                     {moeda(p.centavos)}
                   </strong>
                   <button
-                    className="wa"
+                    className="btn"
                     disabled={p.esgotado}
                     aria-label={(p.esgotado ? "Esgotado: " : "Pedir ") + p.nome}
                     onClick={() => pedir(p)}
                   >
+                    {!p.esgotado && <Icone nome="mais" />}
                     {p.esgotado ? "Esgotado" : "Pedir"}
                   </button>
                 </div>

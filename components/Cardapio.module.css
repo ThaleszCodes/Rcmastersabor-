@@ -115,9 +115,7 @@
   background: white;
   border: 1px solid #ecdfd8;
   border-radius: var(--raio-card);
-  box-shadow:
-    0 2px 3px #59230008,
-    0 9px 28px -10px #5c17051a;
+  box-shadow: var(--sombra-card);
   --recuo: clamp(14px, 1.55vw, 22px);
 }
 .foto {
@@ -142,7 +140,7 @@
   color: #651009;
   padding: 5px 11px;
   border-radius: var(--raio-selo);
-  font: 700 15px/1.25 var(--fonte-titulo);
+  font: 800 14px/1.25 var(--fonte-texto);
   box-shadow: 0 2px 6px #39001625;
 }
 .foto span[data-tipo="Promoção"] {
@@ -173,7 +171,7 @@
 }
 .grade h3 {
   margin-top: var(--recuo);
-  font-size: clamp(23px, 2vw, 30px);
+  font-size: clamp(21px, 1.7vw, 25px);
   line-height: 1.18;
   overflow-wrap: anywhere;
 }
@@ -190,7 +188,7 @@
   align-self: end;
 }
 .acao strong {
-  font: 700 clamp(24px, 2vw, 30px)/1.2 var(--fonte-titulo);
+  font: 850 clamp(21px, 1.8vw, 26px)/1.2 var(--fonte-texto);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: #ad0a20;
@@ -230,7 +228,7 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .foto img {
-    transition: transform 0.3s;
+    transition: transform var(--tempo) var(--curva);
   }
   .foto:hover img {
     transform: scale(1.04);
@@ -284,13 +282,13 @@
     border-radius: 10px;
   }
   .grade h3 {
-    font-size: 21px;
+    font-size: 19px;
     grid-column: 1;
     grid-row: 1;
   }
   .grade p {
     margin-top: 0;
-    font-size: 14.5px;
+    font-size: 15px;
     grid-column: 1;
     grid-row: 2;
   }
@@ -301,6 +299,7 @@
   }
   .acao button {
     padding: 9px 15px;
+    min-height: 44px;
   }
   .foto span {
     inset: auto 0 0;
@@ -344,5 +343,24 @@
     overflow-wrap: anywhere;
     min-width: 0;
     line-height: 1.2;
+  }
+}
+.grade article {
+  border-color: #eddfd2;
+}
+.acao strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .grade article:has(.foto:hover, .acao button:hover) {
+    box-shadow: var(--sombra-elevada);
+    border-color: #dabeaa;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grade article {
+    transition:
+      box-shadow var(--tempo) var(--curva),
+      border-color var(--tempo) var(--curva);
   }
 }

@@ -66,9 +66,7 @@
 }
 .acoes a:first-child {
   padding-inline: clamp(20px, 2.2vw, 36px);
-  box-shadow:
-    var(--sombra-acao),
-    0 6px 16px #85091d21;
+  box-shadow: var(--sombra-acao);
 }
 .acoes a:last-child {
   color: #790720;

@@ -1,5 +1,5 @@
 .faq {
-  padding: var(--respiro) var(--margem) clamp(62px, 8vw, 125px);
+  padding: var(--respiro) var(--margem) var(--respiro);
   background: linear-gradient(#fff, #fff9f0 49%, #fff6e9);
   text-align: left;
   color: #800619;
@@ -202,7 +202,7 @@
   .whats {
     display: flex;
     justify-content: center;
-    background: #07793e;
+    background: var(--contato);
     color: white;
     padding: var(--espaco-3);
     width: 100%;

@@ -95,40 +95,40 @@ export default function Pedido({
               Prévia com foto, opções e preços ilustrativos.
             </p>
             {pedido && <Opcoes p={produto} e={e} alterar={alterar} />}
-            {pedido && (
-              <div className="quantidade">
-                <div role="group" aria-label="Quantidade">
-                  <button
-                    aria-label="Diminuir"
-                    disabled={n === 1}
-                    onClick={() => set(n - 1)}
-                  >
-                    <Icone nome="menos" />
-                  </button>
-                  <b>{n}</b>
-                  <button
-                    aria-label="Aumentar"
-                    disabled={n === 99}
-                    onClick={() => set(n + 1)}
-                  >
-                    <Icone nome="mais" />
-                  </button>
-                </div>
-                <div>
-                  Subtotal<output aria-live="polite">{subtotal}</output>
-                </div>
-              </div>
-            )}
           </>
         )}
         {produto && pedido ? (
-          <button
-            className="btn adicionar"
-            onClick={() => salvar(criarItem(produto, n, e))}
-          >
-            {inicial ? "Salvar alterações" : "Adicionar ao carrinho"}{" "}
-            <Icone nome="cesta" />
-          </button>
+          <div className="compra">
+            <div className="quantidade">
+              <div role="group" aria-label="Quantidade">
+                <button
+                  aria-label="Diminuir"
+                  disabled={n === 1}
+                  onClick={() => set(n - 1)}
+                >
+                  <Icone nome="menos" />
+                </button>
+                <b>{n}</b>
+                <button
+                  aria-label="Aumentar"
+                  disabled={n === 99}
+                  onClick={() => set(n + 1)}
+                >
+                  <Icone nome="mais" />
+                </button>
+              </div>
+              <div>
+                Subtotal<output aria-live="polite">{subtotal}</output>
+              </div>
+            </div>
+            <button
+              className="btn adicionar"
+              onClick={() => salvar(criarItem(produto, n, e))}
+            >
+              {inicial ? "Salvar alterações" : "Adicionar ao carrinho"}{" "}
+              <Icone nome="cesta" />
+            </button>
+          </div>
         ) : produto ? (
           <p role="alert">Produto esgotado.</p>
         ) : (
