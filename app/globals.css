@@ -529,3 +529,27 @@ dialog h3 {
     }
   }
 }
+@media (max-width: 640px) {
+  .rodape-rc {
+    padding-top: 24px;
+    background: #660919;
+  }
+  .rodape-rc > div {
+    border: 0;
+    padding: 0;
+    grid-template-columns: 1fr auto;
+    gap: 16px 4px;
+  }
+  .rodape-rc nav {
+    border-top: 1px solid #ffddd540;
+    padding-top: 12px;
+  }
+  .rodape-rc nav a {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .rodape-rc .voltar-rc {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+}

@@ -353,6 +353,9 @@ export default function Cardapio({
                     >
                       <Icone nome="direita" />
                     </button>
+                    <span className={s.pagina} aria-live="polite">
+                      {posicao + 1} de {lanches.length}
+                    </span>
                     <button
                       aria-label="Próximo lanche"
                       disabled={posicao >= lanches.length - 1}

@@ -212,3 +212,54 @@
     margin: 8px auto 22px;
   }
 }
+@media (max-width: 640px) {
+  .chef {
+    background: linear-gradient(#fff8ed, #ffefd9);
+    padding: 36px 6% 56px;
+  }
+  .composicao {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 0 6%;
+    text-align: left;
+  }
+  .historia {
+    display: contents;
+    text-align: left;
+  }
+  .retrato {
+    grid-row: 1/3;
+    width: 100%;
+  }
+  .rotulo {
+    align-self: end;
+    justify-content: start;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+  }
+  .rotulo:before,
+  .rotulo:after {
+    display: none;
+  }
+  .chef .historia h2 {
+    align-self: start;
+    font-size: clamp(25px, 7.6vw, 41px);
+    margin: 8px 0 16px;
+  }
+  .historia h2 span {
+    display: block;
+  }
+  .texto,
+  .assinatura {
+    grid-column: 1/-1;
+  }
+  .texto {
+    margin-top: 24px;
+    text-wrap: pretty;
+    max-width: none;
+  }
+  .assinatura {
+    margin: 12px 0 0;
+    font-size: 30px;
+  }
+}

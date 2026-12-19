@@ -59,10 +59,13 @@ export default function Duvidas({
         <div className={s.chamada}>
           <p className={s.rotulo}>Dúvidas frequentes</p>
           <h2 id="titulo-faq">
-            Antes de pedir,
-            <br />
-            tire suas{" "}
-            <span>
+            <span className={s.intro}>
+              Antes de pedir,
+              <br />
+              tire suas{" "}
+            </span>
+            <span className={s.curto}>Dúvidas frequentes</span>
+            <span className={s.intro}>
               dúvidas.
               <svg
                 viewBox="0 0 180 14"
@@ -117,7 +120,7 @@ export default function Duvidas({
           })}
           <button className={s.whats} onClick={() => falar("Olá! " + assunto)}>
             <span className={s.marca} aria-hidden="true" />
-            Fale com a gente no WhatsApp
+            Falar no WhatsApp
             <Icone nome="externo" />
           </button>
         </div>

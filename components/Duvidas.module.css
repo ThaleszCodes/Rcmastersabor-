@@ -227,3 +227,56 @@
 .chamada h2 svg {
   display: none;
 }
+.chamada h2 .intro:first-child {
+  display: inline;
+  color: inherit;
+}
+.chamada h2 .curto {
+  display: none;
+}
+@media (max-width: 640px) {
+  .faq {
+    padding: 36px 6% 38px;
+    background: white;
+  }
+  .chamada h2 .intro:first-child,
+  .chamada h2 .intro,
+  .rotulo,
+  .apoio,
+  .numero {
+    display: none;
+  }
+  .chamada h2 .curto {
+    display: block;
+    color: var(--vinho);
+  }
+  .chamada h2 {
+    margin: 0;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+  .lista {
+    border: 0;
+    margin-top: 15px;
+  }
+  .item {
+    border-bottom: 1px solid #e8dcd2;
+  }
+  .item button {
+    grid-template-columns: 1fr 30px;
+    padding: 13px 0;
+    min-height: 58px;
+    color: #452128;
+    font-weight: 800;
+  }
+  .icone {
+    background: #fbefe7;
+    color: var(--vinho);
+  }
+  .resposta {
+    padding: 0 8px 18px 0;
+  }
+  .whats {
+    margin-top: 26px;
+    min-height: 50px;
+  }
+}
