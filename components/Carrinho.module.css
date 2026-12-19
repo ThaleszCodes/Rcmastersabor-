@@ -283,3 +283,22 @@
     --icone: 22px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .flutuante:not([hidden]) {
+    animation: subir 0.28s var(--curva);
+  }
+  .flutuante span {
+    animation: contar 0.35s var(--curva);
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+  @keyframes contar {
+    50% {
+      transform: scale(1.25);
+    }
+  }
+}

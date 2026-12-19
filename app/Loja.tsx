@@ -71,6 +71,7 @@ export default function Loja({
   }
   const [itens, definir] = useState<Item[]>([]);
   const [cesta, mostrar] = useState(false);
+  const [adicao, registrarAdicao] = useState(0);
   const [falha, avisar] = useState(false);
   const chave = "rc-carrinho-v1";
   useEffect(() => {
@@ -102,6 +103,7 @@ export default function Loja({
     mensagem?: string;
     indice?: number;
     inicial?: Item;
+    doMenu?: boolean;
   } | null>(null);
   const pedir = (produto?: Produto) => {
     if (!produto || (produto.disponivel && !produto.esgotado))
@@ -123,10 +125,14 @@ export default function Loja({
         )}
         <Cardapio
           key={visita}
+          itens={itens}
           {...{
             categoria,
             filtrar: selecionar,
-            pedir,
+            pedir: (produto?: Produto) => {
+              if (produto?.disponivel && !produto.esgotado)
+                abrir({ produto, doMenu: true });
+            },
             produtos,
             destaque,
             anterior,
@@ -145,6 +151,7 @@ export default function Loja({
         </a>
       </footer>
       <Carrinho
+        adicao={adicao}
         frete={frete}
         itens={itens}
         lista={produtos}
@@ -179,7 +186,8 @@ export default function Loja({
           salvar={(item) => {
             guardar(incluir(itens, item, pedido.indice));
             abrir(null);
-            mostrar(true);
+            if (pedido.doMenu) registrarAdicao(n => n + 1);
+            else mostrar(true);
           }}
           fechar={() => {
             if (pedido.indice !== undefined) mostrar(true);

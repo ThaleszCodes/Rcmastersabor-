@@ -7,6 +7,7 @@ import Icone from "./Icone";
 import s from "./Carrinho.module.css";
 
 type Props = {
+  adicao: number;
   frete: number | null;
   itens: Item[];
   lista: Produto[];
@@ -32,6 +33,13 @@ function assinatura(r: Resumo) {
 export default function Carrinho(props: Props) {
   const { aberto, mostrar, itens, lista } = props;
   const r = cotacao(itens, lista, null);
+  const [adicionado, feedback] = useState(false);
+  useEffect(() => {
+    if (!props.adicao) return;
+    feedback(true);
+    const timer = setTimeout(() => feedback(false), 1800);
+    return () => clearTimeout(timer);
+  }, [props.adicao]);
   return (
     <>
       <button
@@ -49,12 +57,19 @@ export default function Carrinho(props: Props) {
         <Icone nome="cesta" />
         {r.quantidade > 0 && (
           <>
-            <span>{r.quantidade}</span>
-            <b className={s.ver}>Ver carrinho</b>
+            <span key={r.quantidade}>{r.quantidade}</span>
+            <b className={s.ver}>
+              {adicionado ? "Adicionado ✓" : "Ver carrinho"}
+            </b>
             {r.valida && <b>{moeda(r.subtotal)}</b>}
           </>
         )}
       </button>
+      <span role="status" className="sr-only">
+        {r.quantidade > 0
+          ? r.quantidade + " no carrinho, " + moeda(r.subtotal)
+          : ""}
+      </span>
       {aberto && <Painel {...props} />}
     </>
   );
@@ -121,7 +136,12 @@ function Painel({
     requestAnimationFrame(() => {
       const menu = document.getElementById("menu");
       menu?.focus({ preventScroll: true });
-      menu?.scrollIntoView();
+      if (
+        menu &&
+        (menu.getBoundingClientRect().top > innerHeight - 160 ||
+          menu.getBoundingClientRect().bottom < 240)
+      )
+        menu.scrollIntoView();
     });
   }
   async function conferir() {
