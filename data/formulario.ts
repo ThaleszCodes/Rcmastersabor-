@@ -28,7 +28,7 @@ export const partes: Parte[] = [
       ],
       [
         "marca",
-        "O nome, a logo e as cores estão certos?",
+        "O nome e as cores da RC estão certos?",
         "Se quiser mudar algo na apresentação ou na assinatura, conte aqui.",
       ],
     ],
