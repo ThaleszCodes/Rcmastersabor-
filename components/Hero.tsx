@@ -14,7 +14,7 @@ export default function Hero({
       <Navegacao {...{ filtrar, pedir, comDestaque }} />
       <div className={s.capa}>
         <aside className={s.aviso}>
-          <b>Site em desenvolvimento</b> Ainda estamos ajustando o visual e os pedidos. Confirme produtos e preços pelo WhatsApp.
+          <b>Site em desenvolvimento</b> Confirme itens e preços pelo WhatsApp.
         </aside>
         <p>Hambúrgueres, salgados e doces</p>
         <h1>

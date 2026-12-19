@@ -9,7 +9,7 @@ const etapas = [
     titulo: "Escolha um item",
     texto: (
       <>
-        No cardápio, toque em <strong>Pedir</strong> no item que você quer.
+        Toque em <strong>Pedir</strong> para ver as opções do produto.
       </>
     ),
     icone: "cardapio",
@@ -29,7 +29,7 @@ const etapas = [
         texto: (
           <>
             Revise o pedido, prepare a mensagem e toque em{" "}
-            <strong>Abrir WhatsApp</strong>. Envie a mensagem no aplicativo e
+            <strong>Abrir WhatsApp</strong>. Envie a mensagem e
             aguarde a confirmação da equipe.
           </>
         ),

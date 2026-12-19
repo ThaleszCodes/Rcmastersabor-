@@ -462,3 +462,70 @@ dialog h3 {
     padding-inline: 16px;
   }
 }
+
+.rodape-rc {
+  background: linear-gradient(115deg, #590817, #800e21);
+  padding: 38px var(--margem) calc(86px + env(safe-area-inset-bottom));
+}
+.rodape-rc > div,
+.rodape-rc nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.rodape-rc > div {
+  max-width: var(--largura);
+  margin: auto;
+  border-top: 1px solid #ffffff40;
+  padding-top: 26px;
+}
+.rodape-rc a:hover {
+  color: #ffdb92;
+}
+.voltar-rc {
+  color: #ffe2ad;
+}
+@media (max-width: 960px) {
+  .rodape-rc > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .rodape-rc nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+  .voltar-rc {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 359px) {
+  .rodape-rc > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > section h2,
+    #chef picture {
+      animation: chegada-rc linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+  @keyframes chegada-rc {
+    from {
+      opacity: 0.55;
+      translate: 0 15px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

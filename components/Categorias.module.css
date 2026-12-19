@@ -194,3 +194,26 @@
   width: 55%;
   left: 22%;
 }
+.secao {
+  background: linear-gradient(white 30%, #fff9ef);
+}
+.secao h2 span {
+  display: inline-block;
+  font: 700 1.23em/1 var(--fonte-marca);
+  color: var(--acao);
+  transform: rotate(-3deg);
+}
+@media (min-width: 641px) {
+  .secao h2 {
+    text-align: center;
+  }
+}
+.secao > a {
+  background: transparent;
+  color: var(--vinho);
+  box-shadow: none;
+  border: 1px solid #c99185;
+}
+.secao > a:hover {
+  background: #fff3e1;
+}

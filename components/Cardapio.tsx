@@ -206,7 +206,7 @@ export default function Cardapio({
       <div className={s.conteudo}>
         <div className={s.topo}>
           <h2 id="titulo-menu">
-            Cardápio para <span>matar a fome</span>
+            Nosso <span>cardápio</span>
           </h2>
           <div className={s.busca}>
             <Icone nome="busca" />

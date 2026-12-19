@@ -141,14 +141,23 @@ export default function Loja({
         <Chef />
         <Duvidas falar={(mensagem) => abrir({ mensagem })} filtrar={filtrar} />
       </main>
-      <footer className="flex justify-around py-8">
-        <a href="#inicio" aria-label="RC Master Sabor, voltar ao início">
-          <Marca compacta />
-          <Icone nome="topo" />
-        </a>
-        <a href="#menu" onClick={() => filtrar(0)}>
-          Cardápio <Icone nome="direita" />
-        </a>
+      <footer className="rodape-rc">
+        <div>
+          <a href="#inicio" aria-label="RC Master Sabor, voltar ao início">
+            <Marca />
+          </a>
+          <nav aria-label="Rodapé">
+            <a href="#menu" onClick={() => filtrar(0)}>
+              Cardápio
+            </a>
+            <a href="#como-pedir">Como pedir</a>
+            <a href="#chef">Nossa cozinha</a>
+            <a href="#contato">Dúvidas</a>
+          </nav>
+          <a className="voltar-rc" href="#inicio">
+            Voltar ao topo <Icone nome="topo" />
+          </a>
+        </div>
       </footer>
       <Carrinho
         adicao={adicao}
@@ -186,7 +195,7 @@ export default function Loja({
           salvar={(item) => {
             guardar(incluir(itens, item, pedido.indice));
             abrir(null);
-            if (pedido.doMenu) registrarAdicao(n => n + 1);
+            if (pedido.doMenu) registrarAdicao((n) => n + 1);
             else mostrar(true);
           }}
           fechar={() => {
