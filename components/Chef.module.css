@@ -91,7 +91,7 @@
 }
 .chef .historia h2 {
   color: #830517;
-  font-size: clamp(49px, 6.3vw, 86px);
+  font-size: clamp(45px, 5.65vw, 78px);
   line-height: 1.05;
   margin: 0.22em 0 0.68em;
   letter-spacing: -0.045em;
@@ -130,7 +130,7 @@
 }
 @media (max-width: 767px) {
   .chef {
-    padding: 28px 6% 64px;
+    padding: var(--respiro) 6% calc(var(--respiro) + 26px);
   }
   .composicao {
     display: flex;
@@ -138,7 +138,7 @@
     gap: 38px;
   }
   .retrato {
-    width: min(69vw, 326px);
+    width: min(62vw, 300px);
   }
   .historia {
     text-align: center;
@@ -159,7 +159,7 @@
     height: 1px;
   }
   .chef .historia h2 {
-    font-size: clamp(28px, 8.2vw, 50px);
+    font-size: clamp(27px, 7.6vw, 45px);
     margin: 12px auto 30px;
   }
   .historia h2 span {
@@ -188,7 +188,7 @@
 }
 @media (max-width: 767px) {
   .selo {
-    width: clamp(96px, 26vw, 118px);
+    width: clamp(88px, 24vw, 110px);
     left: -5%;
   }
   .texto {

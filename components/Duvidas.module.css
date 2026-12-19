@@ -29,7 +29,7 @@
   border-radius: 4px;
 }
 .chamada h2 {
-  font-size: clamp(38px, 4.3vw, 59px);
+  font-size: clamp(35px, 3.9vw, 54px);
   line-height: 1.12;
   color: inherit;
   margin: 20px 0 28px;
@@ -173,14 +173,14 @@
 }
 @media (max-width: 800px) {
   .faq {
-    padding: 36px 6% 52px;
+    padding: var(--respiro) 6% calc(var(--respiro) + 10px);
   }
   .conteudo {
     display: block;
     max-width: 570px;
   }
   .chamada h2 {
-    font-size: clamp(37px, 10vw, 49px);
+    font-size: clamp(33px, 9vw, 45px);
     margin: 13px 0 23px;
   }
   .apoio {

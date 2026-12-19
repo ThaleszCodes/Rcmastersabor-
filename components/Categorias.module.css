@@ -11,7 +11,7 @@
   position: relative;
   justify-content: center;
   gap: 3%;
-  max-width: 1380px;
+  max-width: 1250px;
   margin: clamp(20px, 2.5vw, 40px) auto clamp(24px, 3vw, 44px);
   isolation: isolate;
 }
@@ -27,7 +27,7 @@
   --topo: #592311;
   position: relative;
   isolation: isolate;
-  width: 27%;
+  width: 25%;
   align-self: flex-start;
   padding-bottom: 2.8%;
   border-radius: 16%;
@@ -147,7 +147,7 @@
 }
 @media (min-width: 641px) and (max-width: 1024px) {
   .trilha a {
-    width: 30%;
+    width: 28%;
     padding-bottom: 3.5%;
   }
   .trilha {
@@ -156,10 +156,10 @@
 }
 @media (max-width: 640px) {
   .secao {
-    padding: clamp(30px, 7vw, 44px) 0 40px;
+    padding: var(--respiro) 0;
   }
   .secao h2 {
-    font-size: clamp(32px, 9.5vw, 49px);
+    font-size: clamp(30px, 8.6vw, 44px);
   }
   .secao h2 span {
     display: block;
@@ -172,18 +172,18 @@
     background-image: url(/diagonal.svg);
   }
   .trilha a {
-    width: 40%;
+    width: 37%;
     padding-bottom: 5%;
-    margin-left: 8%;
+    margin-left: 9.5%;
   }
   .trilha[data-total="3"] a:nth-child(2) {
-    margin: 0 0 0 30%;
+    margin: 0 0 0 31.5%;
   }
   .trilha a:last-child {
-    margin-left: 52%;
+    margin-left: 53.5%;
   }
   .trilha[data-total="1"] a {
-    margin-left: 30%;
+    margin-left: 31.5%;
   }
   .secao > a {
     font-size: 15px;

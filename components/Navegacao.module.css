@@ -13,7 +13,7 @@
   justify-content: space-between;
   gap: 16px;
   margin: auto;
-  max-width: var(--largura);
+  max-width: 1180px;
   padding: 9px 12px 9px 24px;
   border: 1px solid #ffffff40;
   border-radius: 52px;

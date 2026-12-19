@@ -32,7 +32,7 @@
   justify-content: center;
   align-items: center;
   color: #b35a48;
-  font: 700 clamp(70px, 7.6vw, 106px)/1 var(--fonte-titulo);
+  font: 700 clamp(64px, 7vw, 96px)/1 var(--fonte-titulo);
   letter-spacing: -0.055em;
   font-variant-numeric: tabular-nums;
   margin-bottom: 24px;
@@ -89,7 +89,7 @@
   }
   .arte {
     flex-direction: column;
-    font-size: clamp(32px, 8.8vw, 40px);
+    font-size: clamp(30px, 8vw, 37px);
     margin: 0;
     letter-spacing: -0.03em;
   }
@@ -99,7 +99,7 @@
     transform: none;
   }
   .passos h2 {
-    font-size: clamp(29px, 8.4vw, 46px);
+    font-size: clamp(27px, 7.6vw, 42px);
   }
   .passos p {
     margin: 6px 0 0;

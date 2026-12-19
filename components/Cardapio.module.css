@@ -1,6 +1,6 @@
 .menu {
   background: linear-gradient(white, #fcf8f3 25%, #faf7f1);
-  padding: clamp(36px, 4vw, 64px) var(--margem) var(--respiro);
+  padding: var(--respiro) var(--margem);
   color: #38201c;
 }
 .conteudo {
@@ -26,7 +26,7 @@
 }
 .topo h2 {
   margin-bottom: 10px;
-  font-size: clamp(33px, 4.1vw, 56px);
+  font-size: clamp(31px, 3.75vw, 52px);
 }
 .topo p {
   font-size: var(--texto);
@@ -254,7 +254,7 @@
     font-size: 15px;
   }
   .topo h2 {
-    font-size: clamp(27px, 7.9vw, 41px);
+    font-size: clamp(26px, 7.3vw, 38px);
   }
   .filtros {
     margin-top: 10px;
