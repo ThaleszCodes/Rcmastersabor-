@@ -152,6 +152,9 @@ export default function Acesso({
             <a className={s.principal} href="/admin/destaque">
               Editar destaque da semana
             </a>
+            {perfil === "loja" && (
+              <a href="/admin/respostas">Respostas do formulário</a>
+            )}
             {botao("trocar", "Alterar minha senha")}
             {botao("codigo", "Gerar novo código de recuperação")}
             {perfil === "loja" && botao("equipe", "Gerenciar acesso da equipe")}
