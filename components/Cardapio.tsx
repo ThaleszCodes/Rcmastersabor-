@@ -67,6 +67,38 @@ export default function Cardapio({
     ordem,
     destaque?.id,
   );
+  const lanches = lista
+    .filter((p) => p.categoria === 1 || p.categoria === 4)
+    .sort(
+      (a, b) =>
+        Number(!!a.esgotado) - Number(!!b.esgotado) ||
+        Number(a.id === destaque?.id) - Number(b.id === destaque?.id),
+    );
+  const outros = lista.filter((p) => !lanches.includes(p));
+  const vitrine =
+    !categoria &&
+    !compacto &&
+    !favoritos &&
+    !busca.trim() &&
+    ordem === "padrao" &&
+    lanches.length > 0 &&
+    outros.length > 0;
+  const trilho = useRef<HTMLDivElement>(null);
+  const [posicao, mover] = useState(0);
+  useEffect(() => {
+    mover(0);
+  }, [vitrine]);
+  function avancar(delta: number) {
+    const t = trilho.current;
+    const destino = t?.children[posicao + delta] as HTMLElement;
+    if (t && destino)
+      t.scrollTo({
+        left: destino.offsetLeft,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  }
   const toque = useRef<{ x: number; y: number } | null>(null);
   const lider = campeao(produtos);
   function inicio() {
@@ -95,6 +127,75 @@ export default function Cardapio({
           : "smooth",
       });
   }, [categoria, favoritos]);
+  function card(p: Produto, i: number) {
+    const principal = p.id === destaque?.id;
+    const desconto = principal && anterior;
+    const selo = p.esgotado
+      ? "Esgotado"
+      : desconto
+        ? "Promoção"
+        : p.novidade
+          ? "Novidade"
+          : p.id === lider
+            ? "Mais vendido"
+            : principal
+              ? "Destaque"
+              : "";
+    const qtd = itens.filter((x) => x.id === p.id).reduce((n, x) => n + x.n, 0);
+    const salvo = salvos.includes(p.id);
+    return (
+      <article
+        key={[categoria, favoritos, sub, ordem, compacto, p.id].join("-")}
+        style={{ animationDelay: Math.min(i, 5) * 45 + "ms" }}
+        data-esgotado={!!p.esgotado}
+      >
+        <div className={s.foto}>
+          <img
+            src={p.foto}
+            alt=""
+            width="537"
+            height="358"
+            loading={i < 3 ? "eager" : "lazy"}
+          />
+          {selo && <span>{selo}</span>}
+        </div>
+        <button
+          className={s.salvar}
+          aria-pressed={salvo}
+          aria-label={
+            (salvo ? "Remover dos favoritos: " : "Favoritar ") + p.nome
+          }
+          onClick={() => marcar(p)}
+        >
+          <Icone nome="coracao" />
+        </button>
+        <div className={s.info}>
+          <h3>{p.nome}</h3>
+          <p>{p.resumo || p.descricao}</p>
+          {qtd > 0 && (
+            <small key={qtd}>
+              <Icone nome="cesta" />
+              {qtd} no carrinho
+            </small>
+          )}
+          <div className={s.acao}>
+            <strong>
+              {desconto ? <del>{moeda(anterior)}</del> : null}
+              {moeda(p.centavos)}
+            </strong>
+            <button
+              disabled={p.esgotado}
+              aria-label={(p.esgotado ? "Esgotado: " : "Pedir ") + p.nome}
+              onClick={() => pedir(p)}
+            >
+              {!p.esgotado && <Icone nome="mais" />}
+              {p.esgotado ? "Esgotado" : "Pedir"}
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  }
   return (
     <section
       id="menu"
@@ -189,7 +290,7 @@ export default function Cardapio({
             value={ordem}
             onChange={(e) => ordenar(e.target.value)}
           >
-            <option value="padrao">Destaques</option>
+            <option value="padrao">Sugestões</option>
             <option value="menor">Menor preço</option>
             <option value="maior">Maior preço</option>
             <option value="nome">Nome A–Z</option>
@@ -209,7 +310,7 @@ export default function Cardapio({
         </div>
         <div
           ref={grade}
-          className={s.grade}
+          className={vitrine ? s.vitrine : s.grade}
           id="lista-produtos"
           data-lista={compacto}
           onTouchStart={(e) => {
@@ -227,7 +328,7 @@ export default function Cardapio({
           onTouchEnd={(e) => {
             const de = toque.current;
             toque.current = null;
-            if (!de || favoritos || busca.trim()) return;
+            if (vitrine || !de || favoritos || busca.trim()) return;
             const dx = e.changedTouches[0].clientX - de.x;
             const dy = e.changedTouches[0].clientY - de.y;
             if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
@@ -239,81 +340,57 @@ export default function Cardapio({
             if (proxima) selecionar(proxima.id);
           }}
         >
-          {lista.map((p, i) => {
-            const principal = p.id === destaque?.id;
-            const desconto = principal && anterior;
-            const selo = p.esgotado
-              ? "Esgotado"
-              : desconto
-                ? "Promoção"
-                : p.novidade
-                  ? "Novidade"
-                  : p.id === lider
-                    ? "Mais vendido"
-                    : principal
-                      ? "Destaque"
-                      : "";
-            const qtd = itens
-              .filter((x) => x.id === p.id)
-              .reduce((n, x) => n + x.n, 0);
-            const salvo = salvos.includes(p.id);
-            return (
-              <article
-                key={[categoria, favoritos, sub, ordem, compacto, p.id].join(
-                  "-",
-                )}
-                style={{ animationDelay: Math.min(i, 5) * 45 + "ms" }}
-                data-esgotado={!!p.esgotado}
-              >
-                <div className={s.foto}>
-                  <img
-                    src={p.foto}
-                    alt=""
-                    width="537"
-                    height="358"
-                    loading={i < 3 ? "eager" : "lazy"}
-                  />
-                  {selo && <span>{selo}</span>}
-                </div>
-                <button
-                  className={s.salvar}
-                  aria-pressed={salvo}
-                  aria-label={
-                    (salvo ? "Remover dos favoritos: " : "Favoritar ") + p.nome
-                  }
-                  onClick={() => marcar(p)}
-                >
-                  <Icone nome="coracao" />
-                </button>
-                <div className={s.info}>
-                  <h3>{p.nome}</h3>
-                  <p>{p.resumo || p.descricao}</p>
-                  {qtd > 0 && (
-                    <small key={qtd}>
-                      <Icone nome="cesta" />
-                      {qtd} no carrinho
-                    </small>
-                  )}
-                  <div className={s.acao}>
-                    <strong>
-                      {desconto ? <del>{moeda(anterior)}</del> : null}
-                      {moeda(p.centavos)}
-                    </strong>
+          {vitrine ? (
+            <>
+              <div className={s.cab}>
+                <h3>Da chapa</h3>
+                {lanches.length > 1 && (
+                  <div className={s.setas}>
                     <button
-                      disabled={p.esgotado}
-                      aria-label={
-                        (p.esgotado ? "Esgotado: " : "Pedir ") + p.nome
-                      }
-                      onClick={() => pedir(p)}
+                      aria-label="Lanche anterior"
+                      disabled={!posicao}
+                      onClick={() => avancar(-1)}
                     >
-                      {!p.esgotado && <Icone nome="mais" />}
-                      {p.esgotado ? "Esgotado" : "Pedir"}
+                      <Icone nome="direita" />
+                    </button>
+                    <button
+                      aria-label="Próximo lanche"
+                      disabled={posicao >= lanches.length - 1}
+                      onClick={() => avancar(1)}
+                    >
+                      <Icone nome="direita" />
                     </button>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                )}
+              </div>
+              <div
+                className={s.grade + " " + s.trilho}
+                ref={trilho}
+                onScroll={(e) => {
+                  const t = e.currentTarget;
+                  const passo = (t.children[1] as HTMLElement)?.offsetLeft;
+                  if (passo)
+                    mover(
+                      Math.max(
+                        0,
+                        Math.min(
+                          lanches.length - 1,
+                          Math.round(t.scrollLeft / passo),
+                        ),
+                      ),
+                    );
+                }}
+              >
+                {lanches.map(card)}
+              </div>
+              <h3 className={s.outros}>Para acompanhar</h3>
+              <div className={s.grade} data-lista="true">
+                {outros.map(card)}
+              </div>
+            </>
+          ) : (
+            lista.map(card)
+          )}
         </div>
         {!lista.length && (
           <div className={s.vazio}>
