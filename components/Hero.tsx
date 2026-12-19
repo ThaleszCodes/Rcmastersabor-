@@ -13,6 +13,9 @@ export default function Hero({
     <header id="inicio" tabIndex={-1} className={s.hero}>
       <Navegacao {...{ filtrar, pedir, comDestaque }} />
       <div className={s.capa}>
+        <aside className={s.aviso}>
+          <b>Site em desenvolvimento</b> Ainda estamos ajustando o visual e os pedidos. Confirme produtos e preços pelo WhatsApp.
+        </aside>
         <p>Hambúrgueres, salgados e doces</p>
         <h1>
           Sabor que dá{" "}

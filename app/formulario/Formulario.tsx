@@ -173,10 +173,12 @@ export default function Formulario() {
               height="1355"
               alt="Chef da RC Master Sabor"
             />
-            <h1>Seu site já está quase pronto!</h1>
+            <h1>Seu site está em desenvolvimento</h1>
             <p>
-              Falta um toque seu. Queremos contar como a RC começou e deixar
-              tudo certinho para quem for fazer o primeiro pedido.
+              Você está vendo uma prévia. Ainda temos várias correções e melhorias pela frente, do visual das páginas ao funcionamento dos pedidos.
+            </p>
+            <p>
+              Suas respostas vão nos ajudar a contar a história da RC, revisar o cardápio e acertar os detalhes do atendimento.
             </p>
             <p>
               Separe o cardápio, os preços e os horários. São seis partes
