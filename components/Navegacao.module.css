@@ -2,7 +2,8 @@
   position: fixed;
   z-index: 30;
   inset: 0 0 auto;
-  padding: calc(env(safe-area-inset-top) + 20px) 4% 0;
+  padding: env(safe-area-inset-top) 4% 0;
+  background: linear-gradient(#53051955, transparent);
   text-align: left;
   color: white;
 }
@@ -13,16 +14,14 @@
   justify-content: space-between;
   gap: 16px;
   margin: auto;
-  max-width: 1180px;
-  padding: 9px 12px 9px 24px;
-  border: 1px solid #ffffff40;
-  border-radius: 52px;
-  background: #580419b8;
+  max-width: 1160px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ffdfae44;
 }
 .barra[data-compacto="true"] {
   padding: env(safe-area-inset-top) 4% 0;
-  background: #740419fa;
-  box-shadow: 0 5px 22px #4c00182e;
+  background: #70091cf7;
+  box-shadow: 0 4px 12px #4c00181c;
 }
 .barra[data-compacto="true"] .interior {
   padding: 6px 0;
@@ -60,10 +59,10 @@
 .links a:after {
   content: "";
   position: absolute;
-  bottom: 3px;
+  bottom: 1px;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   background: #ffb522;
   border-radius: 4px;
   transform: scaleX(0);
@@ -79,11 +78,12 @@
 .barra .whats {
   padding: 10px 16px;
   font-size: 15px;
-  border-radius: 28px;
+  border-radius: 14px;
+  min-height: 44px;
   white-space: nowrap;
 }
 .atalhos {
-  gap: 4px;
+  gap: 8px;
 }
 .cardapio,
 .toggle,
@@ -99,15 +99,13 @@
   .desktop {
     display: none;
   }
-  .barra {
-    padding: calc(env(safe-area-inset-top) + 14px) 4% 0;
-  }
+
   .interior {
-    padding: 6px 6px 6px 15px;
-    gap: 4px;
+    padding: 11px 0;
+    gap: 8px;
   }
   .barra[data-compacto="true"] .interior {
-    padding: 5px 0;
+    padding: 5.5px 0;
   }
   .toggle,
   .cardapio {
@@ -119,13 +117,31 @@
     height: 44px;
     padding: 0;
   }
+  .toggle {
+    --icone: 24px;
+    background: #ffffff12;
+    border-radius: 50%;
+  }
+  .barra .whats {
+    border-radius: 50%;
+    --icone: 22px;
+  }
+  .fundo {
+    position: fixed;
+    inset: 0;
+    background: #29041080;
+    backdrop-filter: blur(4px);
+    touch-action: none;
+  }
   .toggle[aria-expanded="true"] {
     background: #ffffff1c;
     border-radius: 50%;
   }
   .cardapio {
     font-size: 14px;
-    padding: 0 7px;
+    padding: 0 5px;
+    color: #ffe1a4;
+    font-weight: 800;
   }
   .barra .whats span,
   .links a:after {
@@ -137,11 +153,11 @@
   .links[data-aberto="true"] {
     display: grid;
     position: absolute;
-    left: 0;
     right: 0;
+    width: min(100%, 380px);
     top: calc(100% + 10px);
     padding: 10px;
-    background: #fffaf1;
+    background: #fffdf8;
     border-radius: var(--raio-painel);
     box-shadow: var(--sombra-painel);
     gap: 2px;
@@ -163,10 +179,10 @@
   .links a[aria-current],
   .links a:hover {
     color: #85091b;
-    background: #f9e6d8;
+    background: #fff1d8;
   }
   .links a[aria-current] {
-    box-shadow: inset 4px 0 #ffb522;
+    font-weight: 850;
   }
   .links a:focus-visible {
     outline-offset: -3px;
@@ -177,27 +193,24 @@
   .barra[data-compacto="true"] {
     padding-inline: 3%;
   }
-  .interior {
-    padding-left: 11px;
-  }
+
   .marca span {
-    font-size: clamp(18px, 5.55vw, 23px);
+    font-size: clamp(20px, 6.25vw, 26px);
   }
   .cardapio {
     padding: 0 4px;
     font-size: 13px;
   }
   .atalhos {
-    gap: 1px;
+    gap: 4px;
   }
 }
 @media (max-width: 350px) {
   .marca span {
-    font-size: 17px;
+    font-size: 19px;
   }
   .interior {
-    gap: 1px;
-    padding-left: 8px;
+    gap: 4px;
   }
   .cardapio {
     padding: 0 2px;

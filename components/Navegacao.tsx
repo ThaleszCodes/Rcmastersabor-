@@ -27,7 +27,11 @@ export default function Navegacao({
   const botao = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const secoes = links.map(([id]) => document.getElementById(id)!);
+    const secoes = () =>
+      links.flatMap(([id]) => {
+        const el = document.getElementById(id);
+        return el ? [el] : [];
+      });
     let quadro = 0;
     function atualizar() {
       quadro = 0;
@@ -35,7 +39,7 @@ export default function Navegacao({
       const limite = Math.max(96, Math.min(innerHeight * 0.28, 220));
       const fim =
         scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const visivel = secoes
+      const visivel = secoes()
         .filter((el) => el.getBoundingClientRect().top <= limite)
         .pop();
       ativar(fim ? "contato" : (visivel?.id ?? "inicio"));
@@ -47,7 +51,9 @@ export default function Navegacao({
     const fechar = () => abrir(false);
     largura.addEventListener("change", fechar);
     const observer = new ResizeObserver(agendar);
-    secoes.forEach((el) => observer.observe(el));
+    secoes().forEach((el) => observer.observe(el));
+    const principal = document.querySelector("main");
+    if (principal) observer.observe(principal);
     window.addEventListener("scroll", agendar, { passive: true });
     window.addEventListener("resize", agendar);
     atualizar();
@@ -104,6 +110,13 @@ export default function Navegacao({
       ref={nav}
       data-compacto={compacto}
     >
+      {aberto && (
+        <div
+          className={s.fundo}
+          aria-hidden="true"
+          onClick={() => abrir(false)}
+        />
+      )}
       <div className={s.interior}>
         <a
           className={s.marca}
@@ -116,6 +129,7 @@ export default function Navegacao({
         <div className={s.atalhos}>
           <a
             className={s.cardapio}
+            aria-current={atual === "menu" ? "location" : undefined}
             href="#menu"
             onClick={() => navegar("menu")}
           >
