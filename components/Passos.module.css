@@ -1,6 +1,6 @@
 .passos {
   background: radial-gradient(ellipse at center, #fffef9, #fbf6eb);
-  padding: var(--respiro) 5%;
+  padding: calc(var(--respiro) + clamp(32px, 4vw, 60px)) 5%;
   color: #412425;
 }
 .passos h2 span {
