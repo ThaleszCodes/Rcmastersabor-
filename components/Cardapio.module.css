@@ -3,6 +3,9 @@
   padding: var(--respiro) var(--margem);
   color: #38201c;
 }
+:global(#destaque) + .menu {
+  margin-top: clamp(32px, 4vw, 60px);
+}
 .conteudo {
   max-width: var(--largura);
   margin: auto;
