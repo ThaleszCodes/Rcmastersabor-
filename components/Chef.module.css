@@ -198,3 +198,17 @@
     text-wrap: balance;
   }
 }
+@media (max-width: 640px) {
+  .retrato {
+    width: min(49vw, 222px);
+  }
+  .selo {
+    width: 39%;
+  }
+  .composicao {
+    gap: 23px;
+  }
+  .chef .historia h2 {
+    margin: 8px auto 22px;
+  }
+}

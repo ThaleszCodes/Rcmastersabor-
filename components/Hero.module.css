@@ -166,3 +166,23 @@
     margin: 0;
   }
 }
+@media (max-width: 640px) {
+  .capa {
+    padding-top: calc(84px + env(safe-area-inset-top));
+  }
+  .aviso {
+    margin-bottom: 17px;
+    font-size: 13px;
+    padding: 6px 11px;
+  }
+  .capa img {
+    width: min(84%, 390px);
+    margin-top: 2px;
+  }
+  .acoes {
+    margin-top: 26px;
+  }
+  .capa h1 {
+    font-size: clamp(32px, 9.4vw, 46px);
+  }
+}

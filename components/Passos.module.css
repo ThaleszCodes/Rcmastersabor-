@@ -147,3 +147,32 @@
 .passos h2 span::after {
   display: none;
 }
+@media (max-width: 640px) {
+  .passos ol {
+    gap: 25px;
+    margin: 29px auto 24px;
+  }
+  .passos li {
+    grid-template-columns: clamp(50px, 15vw, 72px) 1fr;
+    gap: 16px;
+  }
+  .passos h3 {
+    font-size: 18px;
+  }
+  .passos p {
+    font-size: 16px;
+    line-height: 1.37;
+    margin-top: 4px;
+  }
+  .arte {
+    font-size: 25px;
+  }
+  .seta,
+  .passos li:nth-child(2) .seta {
+    display: none;
+  }
+  .passos .acao {
+    width: auto;
+    min-height: 46px;
+  }
+}

@@ -621,3 +621,71 @@
 .grade .salvar {
   background: #fffcf4eb;
 }
+@media (max-width: 640px) {
+  .barra {
+    gap: 9px;
+    padding: 6px 0;
+  }
+  .filtros {
+    display: grid;
+    grid-template-columns: .83fr 1.52fr 1.1fr;
+    gap: 0;
+    overflow: visible;
+  }
+  .filtros button,
+  .filtros button:first-child,
+  .filtros button[aria-pressed="true"] {
+    padding: 0 2px;
+    font-size: clamp(14px, 3.6vw, 16px);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .filtros button[aria-pressed="true"] {
+    background: var(--vinho);
+    color: white;
+  }
+  .filtros img,
+  .filtros svg {
+    display: none;
+  }
+  .linha {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .linha select {
+    max-width: 42%;
+  }
+  .linha:has(select + select) > span {
+    flex-basis: 100%;
+  }
+  .linha:has(select + select) select {
+    flex: 1;
+    min-width: 0;
+  }
+  .grade,
+  .vitrine,
+  .grade article {
+    scroll-margin-top: 112px;
+  }
+  .topo {
+    gap: 12px;
+  }
+  .trilho.grade article {
+    flex-basis: 87%;
+  }
+  .trilho.grade article:last-child {
+    margin-right: 13%;
+  }
+  .grade[data-lista="true"] .foto {
+    width: 33%;
+  }
+  .grade[data-lista="true"] h3 {
+    font-size: 17px;
+  }
+  .grade[data-lista="true"] .acao button {
+    min-width: 66px;
+  }
+  .grade[data-lista="true"] .acao strong {
+    font-size: 17px;
+  }
+}

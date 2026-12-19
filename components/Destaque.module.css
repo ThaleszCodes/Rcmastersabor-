@@ -224,3 +224,38 @@
   box-shadow: var(--sombra-acao);
   border-radius: var(--raio-acao);
 }
+@media (max-width: 640px) {
+  .frame {
+    padding: clamp(64px, 17vw, 92px) 0 3vw;
+  }
+  .info {
+    margin: 0 6%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+  .info h2,
+  .info p {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+  .info h2 {
+    font-size: clamp(27px, 8vw, 40px);
+    text-wrap: balance;
+  }
+  .info strong {
+    font-size: 28px;
+    margin: 0;
+  }
+  .info button {
+    min-width: 122px;
+    min-height: 46px;
+  }
+  .produto,
+  .foto {
+    width: min(72%, 340px);
+    margin: 10px auto 0;
+  }
+}
