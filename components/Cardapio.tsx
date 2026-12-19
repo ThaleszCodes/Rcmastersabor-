@@ -102,7 +102,7 @@ export default function Cardapio({
   const toque = useRef<{ x: number; y: number } | null>(null);
   const lider = campeao(produtos);
   function inicio() {
-    const y = filtros.current.getBoundingClientRect().top;
+    const y = filtros.current.parentElement.getBoundingClientRect().top;
     if (y < 90)
       grade.current.scrollIntoView({ block: "start", behavior: "instant" });
   }
@@ -237,25 +237,29 @@ export default function Cardapio({
             role="group"
             aria-label="Filtrar por categoria"
           >
-            {categorias.map(({ nome, id }) => {
-              const item = produtos.find((p) => p.categoria === id);
-              const foto = item?.recorte || item?.foto;
-              return (
-                <button
-                  key={id}
-                  aria-pressed={!favoritos && categoria === id}
-                  onClick={() => selecionar(id)}
-                >
-                  {foto ? (
-                    <img src={foto} alt="" width="34" height="34" />
-                  ) : (
-                    <Icone nome="grade" />
-                  )}
-                  {nome}
-                </button>
-              );
-            })}
+            {categorias.map(({ nome, id }) => (
+              <button
+                key={id}
+                aria-pressed={!favoritos && categoria === id}
+                onClick={() => selecionar(id)}
+              >
+                {nome}
+              </button>
+            ))}
           </div>
+          <select
+            className={s.categoria}
+            aria-label="Categoria do cardápio"
+            value={favoritos ? -1 : categoria}
+            onChange={(e) => selecionar(Number(e.target.value))}
+          >
+            {favoritos && <option value={-1}>Favoritos</option>}
+            {categorias.map(({ nome, id }) => (
+              <option key={id} value={id}>
+                {id ? nome : "Todas as categorias"}
+              </option>
+            ))}
+          </select>
           <button
             className={s.favoritos}
             aria-label="Favoritos"
