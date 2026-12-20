@@ -214,8 +214,9 @@
   background: transparent;
   color: var(--vinho);
   box-shadow: none;
-  border: 1px solid #c99185;
+  padding-inline: 12px;
 }
 .secao > a:hover {
-  background: #fff3e1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

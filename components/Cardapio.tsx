@@ -420,9 +420,10 @@ export default function Cardapio({
                 buscar("");
                 selecionar(0);
                 ordenar("padrao");
-                filtros.current
-                  .querySelector("button")
-                  ?.focus({ preventScroll: true });
+                (filtros.current.offsetWidth
+                  ? filtros.current.querySelector("button")
+                  : (filtros.current.nextElementSibling as HTMLSelectElement)
+                )?.focus({ preventScroll: true });
               }}
             >
               Ver todos os produtos

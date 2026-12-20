@@ -103,9 +103,8 @@ export default function Chef() {
             </span>
           </h2>
           <p className={s.texto}>
-            Quem prepara os lanches e salgados da RC também monta as nossas
-            taças, camada por camada. Em uma delas, a chef combina o azedinho do
-            abacaxi com a doçura do brigadeiro branco.
+            A chef da RC prepara os lanches e salgados e monta cada taça à mão.
+            Na de abacaxi, o azedinho da fruta equilibra o brigadeiro branco.
           </p>
           <p className={s.assinatura}>
             RC Master Sabor

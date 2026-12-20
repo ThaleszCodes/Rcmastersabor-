@@ -9,7 +9,7 @@ const etapas = [
     titulo: "Escolha um item",
     texto: (
       <>
-        Toque em <strong>Pedir</strong> para ver as opções do produto.
+        Toque em <strong>Pedir</strong> para ver as opções.
       </>
     ),
     icone: "cardapio",
@@ -18,19 +18,18 @@ const etapas = [
     titulo: "Monte seu carrinho",
     texto: (
       <>
-        Escolha as opções e toque em <strong>Adicionar ao carrinho</strong>.
+        Personalize seu item e toque em <strong>Adicionar ao carrinho</strong>.
       </>
     ),
     icone: "quantidade",
   },
   telefone
     ? {
-        titulo: "Envie pelo WhatsApp",
+        titulo: "Finalize o pedido",
         texto: (
           <>
-            Revise o pedido, prepare a mensagem e toque em{" "}
-            <strong>Abrir WhatsApp</strong>. Envie a mensagem e
-            aguarde a confirmação da equipe.
+            Revise o pedido e envie a mensagem no <strong>WhatsApp</strong>.
+            Aguarde a confirmação da RC.
           </>
         ),
         icone: "conversa",

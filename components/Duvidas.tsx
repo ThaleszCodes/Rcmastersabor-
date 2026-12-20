@@ -8,7 +8,7 @@ const perguntas = [
   [
     "Como faço meu pedido?",
     telefone
-      ? "Toque em “Pedir”, escolha as opções e adicione os itens ao carrinho. Escolha entrega ou retirada e o pagamento. Prepare a mensagem e envie pelo WhatsApp. O pedido só vale após a confirmação da equipe."
+      ? "Toque em “Pedir” e adicione os itens ao carrinho. Selecione entrega ou retirada e a forma de pagamento. Envie a mensagem pelo WhatsApp e aguarde a confirmação da equipe."
       : "Toque em “Pedir”, personalize os itens e adicione ao carrinho. Revise o pedido, escolha entrega ou retirada e copie a mensagem. O WhatsApp ainda está indisponível.",
     "Quero fazer um pedido. Podem me ajudar?",
   ],
@@ -19,7 +19,7 @@ const perguntas = [
   ],
   [
     "Como faço uma encomenda?",
-    "Diga o que gostaria de encomendar, a quantidade e a data. A equipe confere a disponibilidade e combina os detalhes com você.",
+    "Informe o produto, a quantidade e a data pelo WhatsApp. A equipe confirma a disponibilidade.",
     "Gostaria de consultar a disponibilidade para uma encomenda.",
   ],
   [
@@ -34,7 +34,7 @@ const perguntas = [
   ],
   [
     "Posso mudar os ingredientes?",
-    "Inclua o nome do item e a alteração desejada na mensagem. Aguarde a confirmação da equipe sobre a troca e uma possível diferença no preço.",
+    "Escolha as opções do produto ou escreva o que deseja nas observações. A equipe confirma se a troca é possível e se muda o preço.",
     "Queria alterar um ingrediente do meu pedido. É possível?",
   ],
 ];
@@ -57,28 +57,7 @@ export default function Duvidas({
     >
       <div className={s.conteudo} id="faq">
         <div className={s.chamada}>
-          <p className={s.rotulo}>Dúvidas frequentes</p>
-          <h2 id="titulo-faq">
-            <span className={s.intro}>
-              Antes de pedir,
-              <br />
-              tire suas{" "}
-            </span>
-            <span className={s.curto}>Dúvidas frequentes</span>
-            <span className={s.intro}>
-              dúvidas.
-              <svg
-                viewBox="0 0 180 14"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  fill="#ffb321"
-                  d="M2 9Q64 -2 147 4Q186 7 176 10Q85 7 3 14Z"
-                />
-              </svg>
-            </span>
-          </h2>
+          <h2 id="titulo-faq">Dúvidas frequentes</h2>
           <p className={s.apoio}>
             Não encontrou a resposta? Chama a gente no WhatsApp.
           </p>

@@ -13,37 +13,11 @@
   align-items: start;
   scroll-margin-top: 36px;
 }
-.rotulo {
-  font-size: clamp(12px, 1.1vw, 16px);
-  font-weight: var(--peso-forte);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.rotulo:before {
-  content: "";
-  display: block;
-  width: 78px;
-  height: 4px;
-  margin-bottom: 15px;
-  background: #ffa900;
-  border-radius: 4px;
-}
 .chamada h2 {
-  font-size: clamp(35px, 3.9vw, 54px);
-  line-height: 1.12;
-  color: inherit;
-  margin: 20px 0 28px;
-}
-.chamada h2 span {
-  position: relative;
-  display: inline-block;
-}
-.chamada h2 svg {
-  position: absolute;
-  width: 102%;
-  bottom: -0.23em;
-  left: 0;
-  height: 0.23em;
+  font: 850 clamp(29px, 3.1vw, 43px)/1.13 var(--fonte-texto);
+  letter-spacing: -0.045em;
+  margin-bottom: 18px;
+  color: var(--vinho);
 }
 .apoio {
   max-width: 28ch;
@@ -217,38 +191,14 @@
     background-color: transparent;
   }
 }
-.chamada h2 {
-  font: 850 clamp(29px, 3.1vw, 43px)/1.13 var(--fonte-texto);
-  letter-spacing: -0.045em;
-}
-.chamada h2 span {
-  color: var(--acao);
-}
-.chamada h2 svg {
-  display: none;
-}
-.chamada h2 .intro:first-child {
-  display: inline;
-  color: inherit;
-}
-.chamada h2 .curto {
-  display: none;
-}
 @media (max-width: 640px) {
   .faq {
     padding: 36px 6% 38px;
     background: white;
   }
-  .chamada h2 .intro:first-child,
-  .chamada h2 .intro,
-  .rotulo,
   .apoio,
   .numero {
     display: none;
-  }
-  .chamada h2 .curto {
-    display: block;
-    color: var(--vinho);
   }
   .chamada h2 {
     margin: 0;
