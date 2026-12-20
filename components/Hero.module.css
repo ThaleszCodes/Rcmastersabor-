@@ -1,4 +1,5 @@
 .hero {
+  padding-bottom: clamp(40px, 5vw, 64px);
   color: white;
   text-align: center;
 }
