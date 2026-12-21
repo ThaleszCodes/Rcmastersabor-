@@ -752,3 +752,16 @@ dialog h3 {
       background-color var(--tempo) var(--curva);
   }
 }
+
+/* Ações de apoio não disputam atenção com comprar ou finalizar. */
+.btn.btn-secundario {
+  background: transparent;
+  color: var(--vinho);
+  box-shadow: none;
+  font-size: var(--texto-acao);
+  font-weight: var(--peso-forte);
+}
+.btn.btn-secundario:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

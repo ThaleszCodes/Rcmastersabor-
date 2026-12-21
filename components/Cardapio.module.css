@@ -179,7 +179,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.info h3 {
+.info .nomeProduto {
   font-size: clamp(20px, 1.7vw, 24px);
 }
 .info p {
@@ -633,7 +633,7 @@
 .info {
   padding: 18px 16px 16px 0;
 }
-.info h3 {
+.info .nomeProduto {
   padding-right: 31px;
 }
 .grade[data-lista="true"] .foto {
@@ -675,7 +675,7 @@
     padding: 15px 12px 13px 0;
     gap: 5px;
   }
-  .info h3 {
+  .info .nomeProduto {
     font-size: 18px;
     letter-spacing: -0.03em;
   }
@@ -746,4 +746,96 @@
   )
   .barra {
   top: env(safe-area-inset-top);
+}
+
+/* Hierarquia do cardápio: título, categoria, grupo, produto e ação. */
+.topo h2 {
+  font-size: var(--titulo-secao);
+  line-height: 1.15;
+}
+.cab h3,
+.outros {
+  font: var(--peso-titulo-funcional) var(--titulo-grupo)/1.2 var(--fonte-texto);
+  letter-spacing: -0.035em;
+}
+.info .nomeProduto {
+  font: var(--peso-titulo-funcional) var(--titulo-produto)/1.2 var(--fonte-texto);
+  color: var(--texto-cor);
+  letter-spacing: -0.025em;
+}
+.info p {
+  font-size: var(--texto-card);
+  line-height: 1.42;
+}
+.acao {
+  gap: var(--espaco-2);
+}
+.acao strong {
+  color: var(--vinho);
+  font-size: var(--texto-preco);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.acao button {
+  font-weight: var(--peso-acao);
+}
+.info .selo {
+  font-weight: var(--peso-forte);
+  font-size: 12px;
+  padding: 2px 7px;
+}
+.filtros button[aria-pressed="true"] {
+  font-weight: var(--peso-acao);
+  color: var(--vinho);
+  box-shadow: inset 0 -3px var(--acao);
+}
+.filtros button:not([aria-pressed="true"]) {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.linha select,
+.linha button {
+  font-weight: 600;
+}
+.barra {
+  border-bottom: 1px solid var(--divisor);
+  box-shadow: none;
+}
+@container (max-width: 450px) {
+  .info .nomeProduto {
+    font-size: 18px;
+  }
+  .acao strong {
+    font-size: 20px;
+  }
+  .acao {
+    gap: var(--espaco-1);
+  }
+}
+@media (max-width: 760px) {
+  .categoria {
+    padding: 0 10px;
+    border: 1px solid var(--divisor);
+    border-radius: var(--raio-campo);
+    background: var(--superficie-painel);
+  }
+}
+@media (max-width: 640px) {
+  .topo h2 {
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+  .cab h3,
+  .outros {
+    font-size: 22px;
+  }
+  .linha {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+@media (min-width: 881px) {
+  .grade .info {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
 }

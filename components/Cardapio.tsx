@@ -128,6 +128,7 @@ export default function Cardapio({
       });
   }, [categoria, favoritos]);
   function card(p: Produto, i: number) {
+    const Titulo = vitrine ? "h4" : "h3";
     const principal = p.id === destaque?.id;
     const desconto = principal && anterior;
     const selo = p.esgotado
@@ -170,8 +171,8 @@ export default function Cardapio({
           <Icone nome="coracao" />
         </button>
         <div className={s.info}>
+          <Titulo className={s.nomeProduto}>{p.nome}</Titulo>
           {selo && <span className={s.selo}>{selo}</span>}
-          <h3>{p.nome}</h3>
           <p>{p.resumo || p.descricao}</p>
           {qtd > 0 && (
             <small key={qtd}>

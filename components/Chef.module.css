@@ -263,3 +263,9 @@
     font-size: 30px;
   }
 }
+
+@media (min-width: 768px) {
+  .chef .historia h2 {
+    font-size: clamp(40px, 4.3vw, 60px);
+  }
+}

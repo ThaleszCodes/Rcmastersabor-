@@ -107,7 +107,7 @@ export default function Passos({ filtrar }: Filtrar) {
           </li>
         ))}
       </ol>
-      <a className={s.acao + " btn"} href="#menu" onClick={() => filtrar(0)}>
+      <a className={s.acao + " btn btn-secundario"} href="#menu" onClick={() => filtrar(0)}>
         Ver cardápio <Icone nome="direita" />
       </a>
     </section>

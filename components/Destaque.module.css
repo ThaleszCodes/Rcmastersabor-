@@ -262,3 +262,12 @@
 .produto:not([data-entrou]) :is(.folha, .bacon, .erva, .lasca) {
   animation: none;
 }
+
+.info strong {
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-preco);
+  line-height: 1.15;
+}
+.selo {
+  font: var(--peso-forte) 14px/1.4 var(--fonte-texto);
+}

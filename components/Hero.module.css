@@ -70,7 +70,9 @@
   box-shadow: var(--sombra-acao);
 }
 .acoes a:last-child {
-  color: #790720;
+  color: var(--vinho);
+  font-weight: 650;
+  font-size: var(--texto-apoio);
 }
 .acoes a:last-child:hover {
   text-decoration: underline;

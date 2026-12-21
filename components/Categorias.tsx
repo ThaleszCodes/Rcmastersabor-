@@ -73,7 +73,7 @@ export default function Categorias({ filtrar }: Filtrar) {
           })}
         </div>
       )}
-      <a className="btn" href="#menu" onClick={() => filtrar(0)}>
+      <a className="btn btn-secundario" href="#menu" onClick={() => filtrar(0)}>
         Ver cardápio completo <Icone nome="direita" />
       </a>
     </section>

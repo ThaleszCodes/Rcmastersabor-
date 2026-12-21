@@ -230,3 +230,18 @@
     min-height: 50px;
   }
 }
+
+.chamada h2 {
+  font-size: var(--titulo-editorial);
+}
+.item button {
+  color: var(--texto-cor);
+  font-weight: var(--peso-forte);
+}
+.item button[aria-expanded="true"] {
+  color: var(--vinho);
+  font-weight: var(--peso-titulo-funcional);
+}
+.resposta {
+  color: var(--texto-suave);
+}

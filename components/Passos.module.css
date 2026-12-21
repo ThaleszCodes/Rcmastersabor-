@@ -176,3 +176,20 @@
     min-height: 46px;
   }
 }
+
+.passos h2 {
+  font-size: var(--titulo-editorial);
+}
+.passos h3 {
+  font: var(--peso-titulo-funcional) var(--titulo-produto)/1.25 var(--fonte-texto);
+  color: var(--texto-cor);
+}
+.passos p {
+  font-size: var(--texto);
+  color: var(--texto-suave);
+}
+@media (max-width: 640px) {
+  .passos h2 {
+    font-size: clamp(26px, 7.2vw, 32px);
+  }
+}

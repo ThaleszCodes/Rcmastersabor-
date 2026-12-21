@@ -25,3 +25,10 @@ A fonte de verdade é `app/design.css` (variáveis CSS). `app/globals.css` cont�
 - Não transforme cada informação em um card. Use divisores, espaçamento e agrupamento.
 
 Antes de publicar uma alteração visual, revise o mobile de 320 a 390 px e o desktop, confirme foco, estados vazios e indisponíveis, e confira a preferência de redução de movimento. Use os tokens existentes antes de criar novos.
+
+## Hierarquia visual
+
+- A abertura concentra a promessa, a fotografia principal e o botão de entrada no cardápio. Categorias e instruções usam ações de apoio sem preenchimento.
+- Títulos editoriais, grupos e nomes de produtos têm escalas próprias. Oswald permanece nas chamadas de marca; títulos funcionais usam Nunito Sans. Em listas agrupadas, nomes de produtos são H4 abaixo de H3; em filtros, são H3 abaixo do H2.
+- No cardápio, nome e preço são os pontos de leitura; descrição e metadados têm menor peso. Categoria ativa fica identificada pelo sublinhado e peso, com seletor visível no celular. Verde permanece reservado à compra e ao contato.
+- Total do carrinho domina os valores intermediários. A pergunta aberta no FAQ se distingue das demais pelo peso e cor.

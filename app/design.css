@@ -4,6 +4,11 @@
   --fonte-titulo: Oswald, "Arial Narrow", sans-serif;
   --fonte-marca: Caveat, cursive;
   --peso-forte: 700;
+  /* Escala editorial e funcional: seção > grupo > item > apoio. */
+  --titulo-editorial: clamp(29px, 3.3vw, 46px);
+  --titulo-grupo: clamp(20px, 1.85vw, 26px);
+  --titulo-produto: clamp(18px, 1.6vw, 22px);
+  --peso-titulo-funcional: 800;
   --titulo-secao: clamp(33px, 3.8vw, 56px);
   --titulo-item: clamp(22px, 1.95vw, 29px);
   --texto: clamp(16px, 1.18vw, 18px);

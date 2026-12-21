@@ -302,3 +302,12 @@
     }
   }
 }
+
+.titulo h3 {
+  font: var(--peso-titulo-funcional) var(--titulo-produto)/1.25 var(--fonte-texto);
+  color: var(--texto-cor);
+}
+.total strong {
+  font-size: 26px;
+  color: var(--vinho);
+}
