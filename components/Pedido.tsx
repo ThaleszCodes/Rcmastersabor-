@@ -108,7 +108,7 @@ export default function Pedido({
                 >
                   <Icone nome="menos" />
                 </button>
-                <b>{n}</b>
+                <b key={n}>{n}</b>
                 <button
                   aria-label="Aumentar"
                   disabled={n === 99}

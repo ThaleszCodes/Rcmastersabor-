@@ -509,26 +509,6 @@ dialog h3 {
     grid-template-columns: 1fr;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    main > section h2,
-    #chef picture {
-      animation: chegada-rc linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
-  @keyframes chegada-rc {
-    from {
-      opacity: 0.55;
-      translate: 0 15px;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-}
 @media (max-width: 640px) {
   .rodape-rc {
     padding-top: 24px;
@@ -552,4 +532,144 @@ dialog h3 {
     font-size: 13px;
     letter-spacing: -0.02em;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes surgirRC {
+    from {
+      opacity: 0.32;
+      translate: 0 12px;
+    }
+  }
+  @keyframes pousarRC {
+    from {
+      opacity: 0.45;
+      translate: 0 16px;
+      scale: 0.945;
+    }
+    72% {
+      translate: 0 -2px;
+      scale: 1.008;
+    }
+  }
+  @keyframes escreverRC {
+    from {
+      clip-path: inset(-30% 100% -30% -10%);
+    }
+    to {
+      clip-path: inset(-30% -10% -30% -10%);
+    }
+  }
+  @keyframes marcarRC {
+    from {
+      opacity: 0;
+      scale: 0.7;
+      rotate: -12deg;
+    }
+    70% {
+      scale: 1.06;
+      rotate: 2deg;
+    }
+  }
+  @keyframes toqueRC {
+    45% {
+      scale: 1.13;
+    }
+  }
+  #inicio h1 {
+    animation: surgirRC 0.48s var(--curva);
+  }
+  #inicio h1 em svg {
+    animation: escreverRC 0.48s 0.24s var(--curva) backwards;
+  }
+  #inicio img {
+    animation: pousarRC 0.66s var(--curva);
+  }
+  #inicio nav .marca-rc svg {
+    animation: escreverRC 0.42s var(--curva);
+  }
+  #inicio nav button[aria-expanded="true"] svg {
+    animation: marcarRC 0.23s var(--curva);
+  }
+  main section h2[data-entrou],
+  [data-entrada="filtros"][data-entrou] > *,
+  .rodape-rc[data-entrou] > div {
+    animation: surgirRC 0.42s var(--curva);
+  }
+  [data-entrada="placas"][data-entrou] > a,
+  [data-entrada="prato"][data-entrou],
+  [data-entrada="retrato"][data-entrou] {
+    animation: pousarRC 0.56s var(--curva) backwards;
+  }
+  [data-entrada="placas"] > a:nth-child(2) {
+    animation-delay: 75ms;
+  }
+  [data-entrada="placas"] > a:nth-child(3) {
+    animation-delay: 150ms;
+  }
+  [data-entrada="oferta"][data-entrou] > span,
+  [data-entrada="retrato"][data-entrou] > svg:last-child {
+    animation: marcarRC 0.43s 0.16s var(--curva) backwards;
+  }
+  [data-entrada="oferta"][data-entrou] > strong {
+    animation: surgirRC 0.42s 0.1s var(--curva) backwards;
+  }
+  [data-entrada="assinatura"][data-entrou],
+  #titulo-chef[data-entrou] svg {
+    animation: escreverRC 0.65s var(--curva);
+  }
+  [data-entrada="perguntas"][data-entrou] h3 {
+    animation: surgirRC 0.36s var(--curva) backwards;
+  }
+  [data-entrada="perguntas"] > :nth-child(2) h3 {
+    animation-delay: 40ms;
+  }
+  [data-entrada="perguntas"] > :nth-child(3) h3 {
+    animation-delay: 80ms;
+  }
+  [data-entrada="perguntas"] > :nth-child(n + 4) h3 {
+    animation-delay: 120ms;
+  }
+  .pedido input:checked,
+  .pedido .quantidade b,
+  #como-pedir [data-visivel] li img {
+    animation: toqueRC 0.32s var(--curva);
+  }
+  .pedido dialog[open] img {
+    animation: pousarRC 0.32s var(--curva);
+  }
+  dialog[open]::backdrop {
+    animation: escurecerRC 0.22s ease-out;
+  }
+  @keyframes escurecerRC {
+    from {
+      opacity: 0;
+    }
+  }
+  :is(#categorias, #menu, .rodape-rc, #contato) .icone-rc {
+    transition:
+      translate 0.2s var(--curva),
+      scale 0.2s var(--curva);
+  }
+  #menu button:active .icone-rc,
+  #categorias a:active .icone-rc {
+    scale: 0.86;
+  }
+  @media (hover: hover) {
+    #categorias a:hover .icone-rc,
+    #menu article button:enabled:hover .icone-rc {
+      translate: 2px 0;
+    }
+    .rodape-rc .voltar-rc:hover svg {
+      translate: 0 -3px;
+    }
+    #contato button:hover .icone-rc {
+      translate: 2px -2px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #como-pedir [data-visivel] li img {animation-delay:.2s}
+  #como-pedir [data-visivel] li:nth-child(2) img {animation-delay:.36s}
+  #como-pedir [data-visivel] li:nth-child(3) img {animation-delay:.52s}
 }

@@ -148,6 +148,7 @@ export default function Cardapio({
         key={[categoria, favoritos, sub, ordem, compacto, p.id].join("-")}
         style={{ animationDelay: Math.min(i, 5) * 45 + "ms" }}
         data-esgotado={!!p.esgotado}
+        data-ativo={vitrine && i === posicao && lanches.includes(p)}
       >
         <div className={s.foto} data-png={!!p.recorte}>
           <img
@@ -230,7 +231,7 @@ export default function Cardapio({
             )}
           </div>
         </div>
-        <div className={s.barra}>
+        <div data-entrada="filtros" className={s.barra}>
           <div
             className={s.filtros}
             ref={filtros}
@@ -317,6 +318,7 @@ export default function Cardapio({
           ref={grade}
           className={vitrine ? s.vitrine : s.grade}
           id="lista-produtos"
+          data-entrada="produtos"
           data-lista={compacto}
           onTouchStart={(e) => {
             const t = e.touches[0];

@@ -33,7 +33,11 @@ export default function Categorias({ filtrar }: Filtrar) {
         O que vai <span>pedir hoje?</span>
       </h2>
       {placas.length > 0 && (
-        <div className={s.trilha} data-total={placas.length}>
+        <div
+          data-entrada="placas"
+          className={s.trilha}
+          data-total={placas.length}
+        >
           {placas.map(({ nome, id, arte }) => {
             if (!arte) return null;
             const { foto, caminho } = recortes[arte];

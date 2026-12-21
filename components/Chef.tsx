@@ -9,7 +9,7 @@ export default function Chef() {
       aria-labelledby="titulo-chef"
     >
       <div className={s.composicao}>
-        <div className={s.retrato}>
+        <div data-entrada="retrato" className={s.retrato}>
           <div className={s.foto}>
             <img
               width="1057"
@@ -106,7 +106,7 @@ export default function Chef() {
             A chef da RC prepara os lanches e salgados e monta cada taça à mão.
             Na de abacaxi, o azedinho da fruta equilibra o brigadeiro branco.
           </p>
-          <p className={s.assinatura}>
+          <p data-entrada="assinatura" className={s.assinatura}>
             RC Master Sabor
             <svg
               aria-hidden="true"

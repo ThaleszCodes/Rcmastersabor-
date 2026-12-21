@@ -62,7 +62,7 @@ export default function Duvidas({
             Não encontrou a resposta? Chama a gente no WhatsApp.
           </p>
         </div>
-        <div className={s.lista}>
+        <div data-entrada="perguntas" className={s.lista}>
           {perguntas.map(([pergunta, resposta], i) => {
             const ativa = aberta === i;
             return (

@@ -298,7 +298,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .grade article {
-    animation: entrada 0.32s var(--curva) backwards;
     transition:
       box-shadow 0.2s,
       transform 0.2s;
@@ -312,6 +311,9 @@
   .salvar[aria-pressed="true"] svg,
   .info small {
     animation: pulso 0.35s var(--curva);
+  }
+  .grade[data-entrou] article, .vitrine[data-entrou] article {
+    animation: entrada .32s var(--curva) backwards;
   }
   @keyframes entrada {
     from {
@@ -721,5 +723,21 @@
     color: var(--vinho);
     cursor: pointer;
     background: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .busca:focus-within > svg {
+    animation: pulso 0.32s var(--curva);
+  }
+  .trilho article[data-ativo="true"] img {
+    animation: aproximar 0.42s var(--curva);
+  }
+  @keyframes aproximar {
+    from {
+      scale: 0.93;
+    }
+    70% {
+      scale: 1.02;
+    }
   }
 }

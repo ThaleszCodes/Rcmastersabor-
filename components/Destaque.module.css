@@ -82,18 +82,18 @@
   .folha,
   .bacon {
     transform-origin: center;
-    animation: flutuar 5s ease-in-out infinite alternate;
+    animation: flutuar 2.2s ease-in-out 2 alternate;
   }
   .bacon {
-    animation-delay: -3s;
-    animation-duration: 4s;
+    animation-delay: 0.15s;
+    animation-duration: 2s;
   }
   @keyframes flutuar {
     from {
-      transform: translateY(-6px) rotate(-2deg);
+      transform: translateY(0) rotate(0);
     }
     to {
-      transform: translateY(7px) rotate(2deg);
+      transform: translateY(-10px) rotate(3deg);
     }
   }
 }
@@ -196,11 +196,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .erva,
   .lasca {
-    animation: flutuar 4.6s ease-in-out -2s infinite alternate-reverse;
+    animation: flutuar 2s ease-in-out 2 alternate;
   }
   .lasca {
-    animation-duration: 5.4s;
-    animation-delay: -0.5s;
+    animation-duration: 2.25s;
+    animation-delay: 0.12s;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -258,4 +258,7 @@
     width: min(72%, 340px);
     margin: 10px auto 0;
   }
+}
+.produto:not([data-entrou]) :is(.folha, .bacon, .erva, .lasca) {
+  animation: none;
 }

@@ -61,7 +61,7 @@ export default function Destaque({
         </defs>
       </svg>
       <div className={styles.frame}>
-        <div className={styles.info}>
+        <div data-entrada="oferta" className={styles.info}>
           <span className={styles.selo}>Destaque da semana</span>
           <h2 id="nome-destaque">{p.nome}</h2>
           <p>{p.descricao}</p>
@@ -76,7 +76,12 @@ export default function Destaque({
         {!imagem && p.id === "duplo" ? (
           <Duplo />
         ) : (
-          <img className={styles.foto} src={imagem || p.foto} alt={p.nome} />
+          <img
+            data-entrada="prato"
+            className={styles.foto}
+            src={imagem || p.foto}
+            alt={p.nome}
+          />
         )}
       </div>
     </section>

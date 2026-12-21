@@ -14,7 +14,12 @@ const camadas = {
 };
 export default function Duplo() {
   return (
-    <svg viewBox="0 0 880 700" className={styles.produto} aria-hidden="true">
+    <svg
+      viewBox="0 0 880 700"
+      data-entrada="prato"
+      className={styles.produto}
+      aria-hidden="true"
+    >
       <defs>
         <image
           id="foto-duplo"

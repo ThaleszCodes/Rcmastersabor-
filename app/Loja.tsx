@@ -1,4 +1,5 @@
 "use client";
+import { useEntradas } from "./movimento";
 import Marca from "../components/Marca";
 import Icone from "../components/Icone";
 import { useEffect, useState } from "react";
@@ -65,6 +66,7 @@ export default function Loja({
   }, [agora, oferta]);
   const [categoria, selecionar] = useState(0);
   const [visita, reiniciar] = useState(0);
+  useEntradas(visita, destaque?.id);
   function filtrar(id: number) {
     selecionar(id);
     reiniciar((n) => n + 1);
