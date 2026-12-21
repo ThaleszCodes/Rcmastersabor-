@@ -58,7 +58,7 @@ export default function Passos({ filtrar }: Filtrar) {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px 96px 0px" },
+      { rootMargin: "0px 0px 200px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

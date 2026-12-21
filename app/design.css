@@ -30,8 +30,11 @@
   --sombra-painel: 0 24px 80px #3506114d;
   --toque: 44px;
   --icone: 21px;
-  --tempo: 180ms;
-  --curva: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --tempo: 260ms;
+  --tempo-entrada: 740ms;
+  --tempo-imagem: 880ms;
+  --curva-entrada: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --curva: cubic-bezier(0.25, 0.55, 0.35, 1);
   --vinho: #75091c;
   --acao: #b40e24;
   --contato: #08733e;

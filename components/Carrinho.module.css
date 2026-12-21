@@ -285,10 +285,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .flutuante:not([hidden]) {
-    animation: subir 0.28s var(--curva);
+    animation: subir 0.48s var(--curva);
   }
   .flutuante span {
-    animation: contar 0.35s var(--curva);
+    animation: contar 0.5s var(--curva);
   }
   @keyframes subir {
     from {
@@ -298,7 +298,7 @@
   }
   @keyframes contar {
     50% {
-      transform: scale(1.25);
+      transform: scale(1.08);
     }
   }
 }

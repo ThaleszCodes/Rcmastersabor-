@@ -104,7 +104,7 @@ footer {
     transform: scale(0.97);
   }
   .pedido[open] {
-    animation: entrada var(--tempo) var(--curva);
+    animation: entrada 0.46s var(--curva-entrada);
   }
   @keyframes entrada {
     from {
@@ -443,7 +443,7 @@ dialog h3 {
     transform: scale(0.98);
   }
   dialog[open] {
-    animation: entrada var(--tempo) var(--curva);
+    animation: entrada 0.46s var(--curva-entrada);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -537,19 +537,15 @@ dialog h3 {
 @media (prefers-reduced-motion: no-preference) {
   @keyframes surgirRC {
     from {
-      opacity: 0.32;
-      translate: 0 12px;
+      opacity: 0.72;
+      translate: 0 9px;
     }
   }
   @keyframes pousarRC {
     from {
-      opacity: 0.45;
-      translate: 0 16px;
-      scale: 0.945;
-    }
-    72% {
-      translate: 0 -2px;
-      scale: 1.008;
+      opacity: 0.72;
+      translate: 0 12px;
+      scale: 0.985;
     }
   }
   @keyframes escreverRC {
@@ -562,84 +558,81 @@ dialog h3 {
   }
   @keyframes marcarRC {
     from {
-      opacity: 0;
-      scale: 0.7;
-      rotate: -12deg;
-    }
-    70% {
-      scale: 1.06;
-      rotate: 2deg;
+      opacity: 0.65;
+      scale: 0.96;
+      rotate: -3deg;
     }
   }
   @keyframes toqueRC {
     45% {
-      scale: 1.13;
+      scale: 1.045;
     }
   }
   #inicio h1 {
-    animation: surgirRC 0.48s var(--curva);
+    animation: surgirRC var(--tempo-entrada) var(--curva-entrada);
   }
   #inicio h1 em svg {
-    animation: escreverRC 0.48s 0.24s var(--curva) backwards;
+    animation: escreverRC 0.8s var(--curva-entrada) backwards;
   }
   #inicio img {
-    animation: pousarRC 0.66s var(--curva);
+    animation: pousarRC var(--tempo-imagem) var(--curva-entrada);
   }
   #inicio nav .marca-rc svg {
-    animation: escreverRC 0.28s var(--curva);
+    animation: escreverRC 0.7s var(--curva-entrada);
   }
   #inicio nav button[aria-expanded="true"] svg {
-    animation: marcarRC 0.23s var(--curva);
+    animation: marcarRC 0.42s var(--curva);
   }
   main section h2[data-entrou],
   [data-entrada="filtros"][data-entrou] > *,
   .rodape-rc[data-entrou] > div {
-    animation: surgirRC 0.28s var(--curva);
+    animation: surgirRC var(--tempo-entrada) var(--curva-entrada);
   }
   [data-entrada="placas"][data-entrou] > a,
   [data-entrada="prato"][data-entrou],
   [data-entrada="retrato"][data-entrou] {
-    animation: pousarRC 0.34s var(--curva) backwards;
+    animation: pousarRC var(--tempo-imagem) var(--curva-entrada) backwards;
   }
   [data-entrada="placas"] > a:nth-child(2) {
-    animation-delay: 40ms;
+    animation-delay: 65ms;
   }
   [data-entrada="placas"] > a:nth-child(3) {
-    animation-delay: 80ms;
+    animation-delay: 130ms;
   }
   [data-entrada="oferta"][data-entrou] > span,
   [data-entrada="retrato"][data-entrou] > svg:last-child {
-    animation: marcarRC 0.3s 0.06s var(--curva) backwards;
+    animation: marcarRC 0.68s 0.08s var(--curva-entrada) backwards;
   }
   [data-entrada="oferta"][data-entrou] > strong {
-    animation: surgirRC 0.28s 0.04s var(--curva) backwards;
+    animation: surgirRC var(--tempo-entrada) 0.06s var(--curva-entrada)
+      backwards;
   }
   [data-entrada="assinatura"][data-entrou],
   #titulo-chef[data-entrou] svg {
-    animation: escreverRC 0.38s var(--curva);
+    animation: escreverRC 0.85s var(--curva-entrada);
   }
   [data-entrada="perguntas"][data-entrou] h3 {
-    animation: surgirRC 0.36s var(--curva) backwards;
+    animation: surgirRC 0.62s var(--curva-entrada) backwards;
   }
   [data-entrada="perguntas"] > :nth-child(2) h3 {
-    animation-delay: 40ms;
+    animation-delay: 65ms;
   }
   [data-entrada="perguntas"] > :nth-child(3) h3 {
-    animation-delay: 80ms;
+    animation-delay: 130ms;
   }
   [data-entrada="perguntas"] > :nth-child(n + 4) h3 {
-    animation-delay: 75ms;
+    animation-delay: 140ms;
   }
   .pedido input:checked,
   .pedido .quantidade b,
   #como-pedir [data-visivel] li img {
-    animation: toqueRC 0.32s var(--curva);
+    animation: toqueRC 0.54s var(--curva);
   }
   .pedido dialog[open] img {
-    animation: pousarRC 0.32s var(--curva);
+    animation: pousarRC 0.56s var(--curva-entrada);
   }
   dialog[open]::backdrop {
-    animation: escurecerRC 0.22s ease-out;
+    animation: escurecerRC 0.36s var(--curva);
   }
   @keyframes escurecerRC {
     from {
@@ -648,12 +641,12 @@ dialog h3 {
   }
   :is(#categorias, #menu, .rodape-rc, #contato) .icone-rc {
     transition:
-      translate 0.2s var(--curva),
-      scale 0.2s var(--curva);
+      translate 0.34s var(--curva),
+      scale 0.34s var(--curva);
   }
   #menu button:active .icone-rc,
   #categorias a:active .icone-rc {
-    scale: 0.86;
+    scale: 0.95;
   }
   @media (hover: hover) {
     #categorias a:hover .icone-rc,
@@ -724,5 +717,17 @@ dialog h3 {
       opacity: 0.5;
       translate: 0 6px;
     }
+  }
+}
+
+/* As entradas da capa acompanham a saída da abertura, sem prolongar o loading. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(:target)):not(:has(:focus-visible)) #inicio h1,
+  body:not(:has(:target)):not(:has(:focus-visible)) #inicio img {
+    animation-delay: 2s;
+    animation-fill-mode: backwards;
+  }
+  body:not(:has(:target)):not(:has(:focus-visible)) #inicio h1 em svg {
+    animation-delay: 2.18s;
   }
 }

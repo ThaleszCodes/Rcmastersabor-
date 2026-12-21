@@ -13,7 +13,7 @@ export function useEntradas(visita: number, destaque?: string) {
           observer.unobserve(target);
         }
       },
-      { rootMargin: "0px 0px 96px 0px" },
+      { rootMargin: "0px 0px 200px 0px" },
     );
     function observar() {
       observer.disconnect();

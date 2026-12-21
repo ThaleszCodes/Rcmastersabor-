@@ -299,32 +299,32 @@
 @media (prefers-reduced-motion: no-preference) {
   .grade article {
     transition:
-      box-shadow 0.2s,
-      transform 0.2s;
+      box-shadow 0.34s var(--curva),
+      transform 0.34s var(--curva);
   }
   .grade article:has(.acao button:enabled:active) {
     transform: scale(0.985);
   }
   .foto img {
-    transition: transform 0.45s var(--curva);
+    transition: transform 0.6s var(--curva);
   }
   .salvar[aria-pressed="true"] svg,
   .info small {
-    animation: pulso 0.35s var(--curva);
+    animation: pulso 0.52s var(--curva);
   }
   .grade[data-entrou] article,
   .vitrine[data-entrou] article {
-    animation: entrada 0.32s var(--curva) backwards;
+    animation: entrada 0.62s var(--curva-entrada) backwards;
   }
   @keyframes entrada {
     from {
-      opacity: 0;
-      transform: translate(var(--origem, 0px), 10px);
+      opacity: 0.72;
+      transform: translate(calc(var(--origem, 0px) / 3), 7px);
     }
   }
   @keyframes pulso {
     45% {
-      transform: scale(1.22);
+      transform: scale(1.07);
     }
   }
 }
@@ -728,17 +728,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .busca:focus-within > svg {
-    animation: pulso 0.32s var(--curva);
+    animation: pulso 0.52s var(--curva);
   }
   .trilho article[data-ativo="true"] img {
-    animation: aproximar 0.42s var(--curva);
+    animation: aproximar 0.62s var(--curva);
   }
   @keyframes aproximar {
     from {
-      scale: 0.93;
-    }
-    70% {
-      scale: 1.02;
+      scale: 0.975;
     }
   }
 }

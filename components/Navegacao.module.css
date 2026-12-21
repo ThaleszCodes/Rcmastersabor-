@@ -229,7 +229,7 @@
       transform var(--tempo);
   }
   .links[data-aberto="true"] {
-    animation: mostrar 0.18s ease-out;
+    animation: mostrar 0.45s var(--curva-entrada);
   }
   @keyframes mostrar {
     from {
@@ -245,11 +245,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .barra[data-oculto="true"] {
-    transition: transform 0.24s cubic-bezier(0.4, 0, 0.6, 1);
+    transition: transform 0.44s var(--curva);
   }
   .barra[data-oculto="false"] {
     transition:
-      transform 0.28s var(--curva),
+      transform 0.5s var(--curva-entrada),
       background-color 0.18s;
   }
 }

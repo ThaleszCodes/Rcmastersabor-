@@ -132,13 +132,13 @@
   .trilha a,
   .seta {
     transition:
-      transform 0.2s ease,
-      background-color 0.2s,
-      color 0.2s;
+      transform 0.4s var(--curva),
+      background-color 0.32s var(--curva),
+      color 0.32s var(--curva);
   }
   @media (hover: hover) {
     .trilha a:hover {
-      transform: translateY(-6px);
+      transform: translateY(-3px);
     }
   }
   .trilha a:active {
