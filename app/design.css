@@ -1,4 +1,4 @@
-/* Escalas compartilhadas. As ilustrações mantêm suas proporções locais. */
+/* RC Master Sabor — fundações compartilhadas por loja, checkout e painel. */
 :root {
   --fonte-texto: "Nunito Sans Variable", Arial, sans-serif;
   --fonte-titulo: Oswald, "Arial Narrow", sans-serif;
@@ -17,6 +17,16 @@
   --espaco-4: 16px;
   --espaco-5: 20px;
   --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-10: 40px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+  --espaco-24: 96px;
+  --texto-campo: 16px;
+  --texto-preco: 22px;
+  --texto-card: 15px;
+  --peso-acao: 800;
+  --peso-preco: 850;
   --largura: 1110px;
   --margem: clamp(16px, 6vw, 112px);
   --respiro: clamp(60px, 6.25vw, 96px);
@@ -24,6 +34,10 @@
   --raio-card: clamp(12px, 1.2vw, 16px);
   --raio-painel: 20px;
   --raio-selo: 6px;
+  --raio-campo: 10px;
+  --raio-circular: 50%;
+  --raio-pill: 999px;
+  --altura-acao: 48px;
   --sombra-card: 0 3px 8px #58240a06, 0 9px 28px #53220408;
   --sombra-elevada: 0 8px 24px #6d240c14;
   --sombra-acao: inset 0 1px 0 #ffffff21, 0 3px 7px #3e0a1017;
@@ -39,6 +53,28 @@
   --acao: #b40e24;
   --contato: #08733e;
   --ouro: #ffbd39;
+  /* Papéis semânticos. Verde da compra e do contato mantém suas funções. */
+  --pedido: #086344;
+  --pedido-hover: #00482d;
+  --texto-cor: #442526;
+  --texto-suave: #765349;
+  --on-acao: #fff;
+  --superficie: #fff;
+  --superficie-painel: #fffdf9;
+  --superficie-creme: #fff9ef;
+  --superficie-selecionada: #fff1e7;
+  --superficie-neutra: #faf8f5;
+  --divisor: #ebded4;
+  --borda-campo: #977c70;
+  --fundo-selo: #ffe4a4;
+  --texto-selo: #6b2307;
+  --fundo-indisponivel: #54423c;
+  --erro: #a90920;
+  --foco: #ffb42d;
+  --foco-contraste: #70031b;
+  --foco-campo: var(--vinho);
+  --overlay: #25040bb5;
+  --tempo-resposta: 480ms;
   --sombra-fixa: 0 -5px 18px #53021c0d;
 }
 @media (max-width: 767px) {

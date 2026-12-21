@@ -9,12 +9,12 @@
   gap: 10px;
   min-width: 56px;
   min-height: 56px;
-  border-radius: 32px;
+  border-radius: var(--raio-pill);
   padding: 0 17px;
-  color: white;
+  color: var(--on-acao);
   background: #9e091d;
   box-shadow: var(--sombra-elevada);
-  border: 2px solid #fff9ef;
+  border: 2px solid var(--superficie-creme);
 }
 .flutuante svg,
 .vazio svg {
@@ -37,20 +37,20 @@
   width: min(94vw, 520px);
   max-height: 90dvh;
   overscroll-behavior: contain;
-  color: #452620;
-  background: #fffdf9;
-  border-radius: 20px;
+  color: var(--texto-cor);
+  background: var(--superficie-painel);
+  border-radius: var(--raio-painel);
   box-shadow: var(--sombra-painel);
   scroll-padding: 80px 0 220px;
   --espaco: 24px;
 }
 .painel::backdrop {
-  background: #25040bb5;
+  background: var(--overlay);
   backdrop-filter: blur(4px);
 }
 .painel button {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--toque);
+  min-width: var(--toque);
   font-size: 16px;
 }
 .painel button:not(:global(.btn), :global(.wa)) {
@@ -68,22 +68,22 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: var(--espaco-2);
 }
 .cabecalho {
-  background: #fffdf9;
+  background: var(--superficie-painel);
   position: sticky;
   top: 0;
   padding: 14px var(--espaco);
   z-index: 1;
-  border-bottom: 1px solid #ebded4;
+  border-bottom: 1px solid var(--divisor);
 }
 .cabecalho h2,
 .vazio h3 {
   font-size: clamp(23px, 5vw, 28px);
 }
 .cabecalho button {
-  border-radius: 50%;
+  border-radius: var(--raio-circular);
   background: #faeee6 !important;
 }
 .corpo {
@@ -103,7 +103,7 @@
 .confirmar,
 .nota {
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--raio-campo);
   background: #fff0d9;
 }
 .confirmar button {
@@ -121,7 +121,7 @@
   width: 21%;
   aspect-ratio: 1.1;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--raio-acao);
 }
 .item {
   flex: 1;
@@ -150,12 +150,12 @@
 .controles {
   margin-top: 10px;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--espaco-1);
 }
 .controles div {
   background: #f8ebe2;
   gap: 2px;
-  border-radius: 12px;
+  border-radius: var(--raio-acao);
 }
 .controles b {
   min-width: 20px;
@@ -176,19 +176,19 @@
 }
 .painel details p {
   white-space: pre-line;
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-campo);
   background: #f7eee8;
 }
 .nota {
-  margin-top: 16px;
+  margin-top: var(--espaco-4);
   font-size: 15px;
 }
 .rodape {
   padding: 12px var(--espaco) 8px;
   position: sticky;
   bottom: 0;
-  background: #fffdf9;
+  background: var(--superficie-painel);
   box-shadow: var(--sombra-fixa);
   border-top: 1px solid #e9d9cf;
 }
@@ -197,7 +197,7 @@
 }
 .total {
   font-weight: bold;
-  margin-bottom: 12px;
+  margin-bottom: var(--espaco-3);
 }
 .total strong {
   font: 850 24px/1.25 var(--fonte-texto);
@@ -205,7 +205,7 @@
 .vazio {
   display: grid;
   justify-items: center;
-  gap: 16px;
+  gap: var(--espaco-4);
   text-align: center;
   padding: 40px 24px 52px;
 }
@@ -257,7 +257,7 @@
     position: static;
   }
   .painel {
-    scroll-padding-bottom: 12px;
+    scroll-padding-bottom: var(--espaco-3);
   }
 }
 .flutuante[hidden],
@@ -285,7 +285,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .flutuante:not([hidden]) {
-    animation: subir 0.48s var(--curva);
+    animation: subir var(--tempo-resposta) var(--curva);
   }
   .flutuante span {
     animation: contar 0.5s var(--curva);

@@ -74,7 +74,7 @@
 }
 .item button[aria-expanded="true"] .icone {
   background: #930b1f;
-  color: #fff;
+  color: var(--on-acao);
 }
 .item button[aria-expanded="true"] .icone:after {
   transform: rotate(0);
@@ -136,7 +136,7 @@
       color 0.36s var(--curva);
   }
   .resposta:not([hidden]) {
-    animation: abrir 0.48s var(--curva-entrada);
+    animation: abrir var(--tempo-resposta) var(--curva-entrada);
   }
   @keyframes abrir {
     from {
@@ -177,7 +177,7 @@
     display: flex;
     justify-content: center;
     background: var(--contato);
-    color: white;
+    color: var(--on-acao);
     padding: var(--espaco-3);
     width: 100%;
     font-size: clamp(14px, 3.85vw, 17px);
@@ -194,7 +194,7 @@
 @media (max-width: 640px) {
   .faq {
     padding: 36px 6% 38px;
-    background: white;
+    background: var(--superficie);
   }
   .apoio,
   .numero {
@@ -209,7 +209,7 @@
     margin-top: 15px;
   }
   .item {
-    border-bottom: 1px solid #e8dcd2;
+    border-bottom: 1px solid var(--divisor);
   }
   .item button {
     grid-template-columns: 1fr 30px;

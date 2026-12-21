@@ -1,9 +1,9 @@
 .form {
   min-width: 0;
   display: grid;
-  gap: 12px;
+  gap: var(--espaco-3);
   margin: 20px 0 14px;
-  border-bottom: 1px solid #ebded4;
+  border-bottom: 1px solid var(--divisor);
   padding-bottom: 18px;
 }
 .form legend,
@@ -28,21 +28,21 @@
   min-height: 46px;
 }
 .modos label {
-  border-radius: 10px;
-  background: white;
+  border-radius: var(--raio-campo);
+  background: var(--superficie);
   padding: 10px;
-  border: 1px solid #ccb5a9;
+  border: 1px solid var(--borda-campo);
 }
 .modos label:has(:checked) {
-  background: #fff1e7;
-  border-color: #920b22;
+  background: var(--superficie-selecionada);
+  border-color: var(--vinho);
   color: #83051b;
   font-weight: 700;
 }
 .form input:not([type="text"]) {
   width: 19px;
   height: 19px;
-  accent-color: #990a21;
+  accent-color: var(--acao);
 }
 .form select,
 .form textarea,
@@ -52,22 +52,22 @@
   width: 100%;
   min-width: 0;
   padding: 11px;
-  border: 1px solid #bba094;
-  background: #fff;
-  border-radius: 8px;
-  color: #412521;
-  font: 400 16px/1.4 var(--fonte-texto);
+  border: 1px solid var(--borda-campo);
+  background: var(--superficie);
+  border-radius: var(--raio-campo);
+  color: var(--texto-cor);
+  font: 400 var(--texto-campo)/1.4 var(--fonte-texto);
   margin-top: 6px;
 }
 .form :focus-visible,
 .copia textarea:focus {
-  outline: 3px solid #99091d;
+  outline: 3px solid var(--foco-campo);
   outline-offset: 2px;
 }
 .form p,
 .pronto p,
 .copia p {
-  color: #67423c;
+  color: var(--texto-suave);
   font-size: 15px;
   line-height: 1.45;
 }
@@ -75,13 +75,13 @@
   padding: 22px 0 8px;
 }
 .pronto h3 {
-  margin-bottom: 8px;
+  margin-bottom: var(--espaco-2);
 }
 .texto {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.48;
-  padding: 16px;
+  padding: var(--espaco-4);
   background: #f1f5eb;
   border-radius: 6px 16px 16px;
   margin: 16px auto;
@@ -90,7 +90,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--altura-acao);
   margin: 12px 0;
   font-weight: 700;
 }
@@ -109,7 +109,7 @@
   margin-top: 18px;
   padding: 14px;
   background: #fff0d9;
-  border-radius: 12px;
+  border-radius: var(--raio-acao);
 }
 .etapas button {
   width: 100%;

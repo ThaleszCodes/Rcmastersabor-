@@ -3,10 +3,10 @@
   margin: auto;
   padding: 32px 5% 64px;
   font-size: 17px;
-  color: #442526;
+  color: var(--texto-cor);
 }
 .painel h1 {
-  color: #75091c;
+  color: var(--vinho);
   font-size: clamp(34px, 6vw, 46px);
   margin: 20px 0 28px;
 }
@@ -14,40 +14,40 @@
 .painel button[type="button"] {
   color: #820719;
   text-decoration: underline;
-  min-height: 44px;
+  min-height: var(--toque);
 }
 .painel fieldset,
 .painel label {
   display: grid;
-  gap: 8px;
+  gap: var(--espaco-2);
   min-width: 0;
 }
 .painel label {
   font-weight: bold;
-  margin-top: 12px;
+  margin-top: var(--espaco-3);
 }
 .painel .check {
   display: flex;
-  gap: 12px;
+  gap: var(--espaco-3);
   align-items: center;
   background: #fff2e0;
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--raio-campo);
 }
 .check input {
   height: 24px;
   width: 24px;
-  accent-color: #980c25;
+  accent-color: var(--acao);
 }
 .painel input:not([type="checkbox"]),
 .painel select {
-  border: 1px solid #88685d;
-  border-radius: 8px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
   padding: 11px;
   min-width: 0;
   width: 100%;
   font-weight: 400;
-  background: white;
+  background: var(--superficie);
 }
 .painel input[type="file"]::file-selector-button {
   color: #88051c;
@@ -59,7 +59,7 @@
 .datas {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--espaco-4);
   align-items: center;
 }
 .foto {
@@ -76,7 +76,7 @@
   padding: 6px 0;
 }
 .painel :focus-visible {
-  outline: 3px solid #9c0a21;
+  outline: 3px solid var(--foco-campo);
   outline-offset: 3px;
 }
 @media (max-width: 560px) {
@@ -87,6 +87,6 @@
   .foto {
     grid-template-columns: 1fr;
     gap: 0;
-    margin-top: 16px;
+    margin-top: var(--espaco-4);
   }
 }

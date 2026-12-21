@@ -14,7 +14,7 @@
 }
 body {
   font-family: var(--fonte-texto);
-  color: #442526;
+  color: var(--texto-cor);
 }
 h1,
 h2,
@@ -26,7 +26,7 @@ h2,
 h3,
 strong,
 summary {
-  color: #75091c;
+  color: var(--vinho);
 }
 h3 {
   font-size: var(--titulo-item);
@@ -51,7 +51,7 @@ dialog button {
   justify-content: center;
   padding: var(--espaco-3) var(--espaco-5);
   border-radius: var(--raio-acao);
-  color: white;
+  color: var(--on-acao);
   font-weight: var(--peso-forte);
   background: var(--acao);
   gap: var(--espaco-2);
@@ -71,17 +71,17 @@ dialog button {
 }
 footer {
   background: radial-gradient(ellipse at center, #d30a24, #870013);
-  color: white;
+  color: var(--on-acao);
 }
 [aria-pressed="false"] {
-  background: #fff1eb;
-  color: #78051c;
+  background: var(--superficie-selecionada);
+  color: var(--vinho);
 }
 
-:where(button, a, summary):focus-visible {
-  outline: 3px solid #ffb42d;
+:where(button, a, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--foco);
   outline-offset: 3px;
-  box-shadow: 0 0 0 5px #70031b;
+  box-shadow: 0 0 0 5px var(--foco-contraste);
 }
 :where(button, a) {
   touch-action: manipulation;
@@ -121,8 +121,8 @@ html:has(.pedido[open]) {
   width: min(92%, 410px);
   max-height: 90dvh;
   border-radius: var(--raio-painel);
-  color: #3b2520;
-  background: #fffdf9;
+  color: var(--texto-cor);
+  background: var(--superficie-painel);
   box-shadow: var(--sombra-painel);
 }
 .pedido::backdrop {
@@ -200,7 +200,7 @@ html:has(.pedido[open]) {
   margin: 6px 0 14px;
 }
 .resumo .aviso {
-  color: #725b50;
+  color: var(--texto-suave);
   font-size: var(--legenda);
 }
 .resumo .voltar,
@@ -269,7 +269,7 @@ footer a {
 }
 .btn:focus-visible,
 .wa:focus-visible {
-  box-shadow: 0 0 0 5px #70031b;
+  box-shadow: 0 0 0 5px var(--foco-contraste);
 }
 .pedido .voltar {
   background: transparent;
@@ -354,7 +354,7 @@ dialog.pedido {
 .resumo .alergenicos,
 .resumo .previa {
   font-size: 14px;
-  color: #745044;
+  color: var(--texto-suave);
   margin-top: 8px;
 }
 .resumo .previa {
@@ -364,7 +364,7 @@ dialog.pedido {
 .pedido .quantidade {
   position: sticky;
   bottom: 0;
-  background: #fffdf9;
+  background: var(--superficie-painel);
   padding: 10px 0;
   box-shadow: 0 -5px 12px #fffdf9;
   z-index: 1;
@@ -397,8 +397,8 @@ dialog h3 {
 }
 .btn,
 .wa {
-  font-weight: 800;
-  min-height: 48px;
+  font-weight: var(--peso-acao);
+  min-height: var(--altura-acao);
 }
 .icone-rc {
   flex: none;
@@ -407,7 +407,7 @@ dialog h3 {
 .pedido .compra {
   position: sticky;
   bottom: 0;
-  background: #fffdf9;
+  background: var(--superficie-painel);
   z-index: 1;
   margin: 16px -22px -22px;
   padding: 10px 22px max(14px, env(safe-area-inset-bottom));
@@ -689,7 +689,7 @@ dialog h3 {
       var(--acao) 38%,
       var(--vinho)
     );
-    color: white;
+    color: var(--on-acao);
     pointer-events: auto;
     animation: subirRC 0.38s 2.12s cubic-bezier(0.72, 0, 0.22, 1) forwards;
   }
@@ -729,5 +729,26 @@ dialog h3 {
   }
   body:not(:has(:target)):not(:has(:focus-visible)) #inicio h1 em svg {
     animation-delay: 2.18s;
+  }
+}
+
+/* Campos compartilhados. Controles de escolha mantêm a apresentação nativa. */
+:where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+      [type="file"]
+    ),
+  select,
+  textarea
+) {
+  font-family: var(--fonte-texto);
+}
+:where(input[type="checkbox"], input[type="radio"], progress) {
+  accent-color: var(--acao);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(input, select, textarea) {
+    transition:
+      border-color var(--tempo) var(--curva),
+      background-color var(--tempo) var(--curva);
   }
 }

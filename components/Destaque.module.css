@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   padding: 0;
-  color: white;
+  color: var(--on-acao);
   text-align: left;
   background: linear-gradient(#f9f7f1, #fbfaf6 16%, white 17%);
 }
@@ -42,7 +42,7 @@
 }
 .info h2,
 .info strong {
-  color: white;
+  color: var(--on-acao);
   font: var(--peso-forte) 3.15em/1.1 var(--fonte-titulo);
   letter-spacing: -0.04em;
 }

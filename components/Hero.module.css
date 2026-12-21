@@ -1,6 +1,6 @@
 .hero {
   padding-bottom: clamp(40px, 5vw, 64px);
-  color: white;
+  color: var(--on-acao);
   text-align: center;
 }
 .capa {
@@ -154,7 +154,7 @@
   border: 1px solid #ffd89755;
   border-radius: var(--raio-acao);
   font-size: 14px;
-  color: #fff9ef;
+  color: var(--superficie-creme);
   line-height: 1.45;
 }
 .aviso b {

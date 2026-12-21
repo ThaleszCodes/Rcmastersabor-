@@ -96,7 +96,7 @@
   font: 700 11.2cqw/1.15 var(--fonte-titulo);
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: white;
+  color: var(--on-acao);
   text-shadow: 0 2px 4px #42001080;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -109,7 +109,7 @@
   margin: 3% auto 0;
   border-radius: 50%;
   border: 1.5px solid #ffebd5;
-  color: #fff;
+  color: var(--on-acao);
   background: #65041b66;
 }
 .seta svg {

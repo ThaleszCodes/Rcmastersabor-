@@ -1,20 +1,18 @@
 .fundo {
   min-height: 100svh;
   background: linear-gradient(#fff4df, #fffaf5);
-  padding-bottom: 48px;
-  color: #442526;
-  font:
-    18px/1.5 Arial,
-    sans-serif;
+  padding-bottom: var(--espaco-12);
+  color: var(--texto-cor);
+  font: 18px/var(--entrelinha) var(--fonte-texto);
 }
 .barra {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #75091c;
-  color: white;
+  background: var(--vinho);
+  color: var(--on-acao);
   padding: 12px 6%;
-  gap: 12px;
+  gap: var(--espaco-3);
   min-height: 72px;
 }
 .barra a {
@@ -23,18 +21,18 @@
 .barra button {
   border: 1px solid #ffffffad;
   padding: 9px 20px;
-  border-radius: 10px;
+  border-radius: var(--raio-campo);
   min-height: 46px;
   font-weight: bold;
 }
 .caixa {
-  background: white;
+  background: var(--superficie);
   width: min(94%, 490px);
   margin: clamp(20px, 6vh, 76px) auto 0;
   padding: clamp(20px, 5vw, 40px);
   box-shadow: 0 8px 34px #68051210;
-  border-radius: 20px;
-  border: 1px solid #eeded0;
+  border-radius: var(--raio-painel);
+  border: 1px solid var(--divisor);
 }
 .caixa,
 .caixa fieldset,
@@ -53,7 +51,7 @@
   font-size: 16px;
 }
 .caixa h1 {
-  color: #75091c;
+  color: var(--vinho);
   font: 700 clamp(32px, 7vw, 42px)/1.15 var(--fonte-titulo);
   margin-bottom: 10px;
 }
@@ -66,39 +64,39 @@
 }
 .caixa input,
 .caixa select {
-  border: 1px solid #977c70;
-  padding: 12px;
-  background: white;
+  border: 1px solid var(--borda-campo);
+  padding: var(--espaco-3);
+  background: var(--superficie);
   min-width: 0;
   width: 100%;
-  border-radius: 9px;
+  border-radius: var(--raio-campo);
   font-weight: 400;
 }
 .caixa .ver {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
+  gap: var(--espaco-3);
+  min-height: var(--toque);
   font-weight: 400;
 }
 .ver input {
   width: 23px;
   height: 23px;
-  accent-color: #8a0719;
+  accent-color: var(--acao);
 }
 .caixa button,
 .caixa a {
   color: #85091f;
   background: #fff6ee;
   padding: 13px;
-  border-radius: 10px;
+  border-radius: var(--raio-campo);
   text-align: center;
   font-weight: 700;
   min-height: 50px;
 }
 .caixa .principal {
-  background: #ae0b24;
-  color: white;
+  background: var(--acao);
+  color: var(--on-acao);
 }
 .caixa button:hover,
 .caixa a:hover {

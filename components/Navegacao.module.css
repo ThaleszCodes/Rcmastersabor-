@@ -5,7 +5,7 @@
   padding: env(safe-area-inset-top) 4% 0;
   background: linear-gradient(#53051955, transparent);
   text-align: left;
-  color: white;
+  color: var(--on-acao);
 }
 .interior {
   position: relative;

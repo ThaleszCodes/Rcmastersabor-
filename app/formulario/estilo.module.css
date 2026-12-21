@@ -5,7 +5,7 @@
 }
 .fundo header {
   background: #78081b;
-  color: white;
+  color: var(--on-acao);
   text-align: center;
   padding: 14px;
   font: 700 32px var(--fonte-marca);
@@ -16,11 +16,9 @@
   margin: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  color: #43231f;
-  font:
-    18px/1.5 Arial,
-    sans-serif;
+  gap: var(--espaco-5);
+  color: var(--texto-cor);
+  font: 18px/var(--entrelinha) var(--fonte-texto);
   overflow-wrap: anywhere;
 }
 .wrap img {
@@ -29,7 +27,7 @@
   background: radial-gradient(circle at center, #d82037, #80021a);
   object-fit: cover;
   object-position: bottom;
-  border-radius: 50%;
+  border-radius: var(--raio-circular);
   outline: 2px solid #efa91a;
   outline-offset: 4px;
   margin: 4px auto 8px;
@@ -50,16 +48,16 @@
 }
 .wrap h3 {
   font-size: 24px;
-  margin-top: 24px;
+  margin-top: var(--espaco-6);
 }
 .wrap a,
 .wrap button {
   font-weight: bold;
   color: #8a071b;
-  min-height: 48px;
+  min-height: var(--altura-acao);
   text-align: center;
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-acao);
 }
 .wrap a {
   text-decoration: underline;
@@ -69,10 +67,10 @@
   border: 1px solid #e7b8a7;
 }
 .wrap .acao {
-  background: #ac0c23;
-  color: white;
+  background: var(--acao);
+  color: var(--on-acao);
   border: none;
-  padding: 16px;
+  padding: var(--espaco-4);
 }
 .wrap button:disabled {
   opacity: 0.6;
@@ -80,7 +78,7 @@
 .wrap progress {
   width: 100%;
   height: 10px;
-  accent-color: #aa0924;
+  accent-color: var(--acao);
 }
 .wrap label,
 .wrap legend,
@@ -96,7 +94,7 @@
   display: block;
   font-weight: 400;
   font-size: 16px;
-  color: #63443a;
+  color: var(--texto-suave);
   margin: 4px 0;
 }
 .wrap textarea,
@@ -104,46 +102,46 @@
   padding: 13px;
   margin-top: 9px;
   font-size: 18px;
-  color: #382621;
-  background: white;
+  color: var(--texto-cor);
+  background: var(--superficie);
   width: 100%;
-  border: 1px solid #ab8c7b;
-  border-radius: 10px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
   font-weight: 400;
   display: block;
 }
 .wrap .op {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--espaco-3);
   cursor: pointer;
 }
 .op:has(:checked) {
-  border-color: #a90920;
+  border-color: var(--erro);
   box-shadow: inset 0 0 0 1px #a90920;
-  background: #fff3eb;
+  background: var(--superficie-selecionada);
 }
 .op input {
   flex: none;
   width: 22px;
   height: 22px;
-  accent-color: #a90920;
+  accent-color: var(--erro);
 }
 .wrap [role="alert"] {
   font-weight: bold;
-  color: #a90920;
+  color: var(--erro);
 }
 .prod,
 .resumo {
   border-top: 2px solid #e4a319;
   padding-top: 22px;
   display: grid;
-  gap: 16px;
+  gap: var(--espaco-4);
   margin-top: 15px;
 }
 .wrap dd {
   white-space: pre-wrap;
-  margin-bottom: 16px;
+  margin-bottom: var(--espaco-4);
 }
 @media print {
   .wrap button,
