@@ -113,6 +113,9 @@ export default function Loja({
   };
   return (
     <>
+      <div className="abertura-rc" aria-hidden="true">
+        <Marca />
+      </div>
       <Hero comDestaque={!!destaque} {...{ filtrar, pedir }} />
       <main>
         <Categorias filtrar={filtrar} />

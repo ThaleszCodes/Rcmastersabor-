@@ -312,8 +312,9 @@
   .info small {
     animation: pulso 0.35s var(--curva);
   }
-  .grade[data-entrou] article, .vitrine[data-entrou] article {
-    animation: entrada .32s var(--curva) backwards;
+  .grade[data-entrou] article,
+  .vitrine[data-entrou] article {
+    animation: entrada 0.32s var(--curva) backwards;
   }
   @keyframes entrada {
     from {
@@ -740,4 +741,12 @@
       scale: 1.02;
     }
   }
+}
+:global(
+    body:has(#inicio nav[data-oculto="true"]):not(
+        :has(#inicio nav :focus-visible)
+      )
+  )
+  .barra {
+  top: env(safe-area-inset-top);
 }

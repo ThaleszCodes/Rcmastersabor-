@@ -21,6 +21,7 @@ export default function Navegacao({
 }: Filtrar & Pedir & { comDestaque: boolean }) {
   const links = todos.filter(([id]) => comDestaque || id !== "destaque");
   const [aberto, abrir] = useState(false);
+  const [oculto, ocultar] = useState(false);
   const [compacto, compactar] = useState(false);
   const [atual, ativar] = useState("inicio");
   const nav = useRef<HTMLElement>(null);
@@ -33,9 +34,20 @@ export default function Navegacao({
         return el ? [el] : [];
       });
     let quadro = 0;
+    let anterior = 0;
+    const categorias = document.getElementById("categorias");
     function atualizar() {
       quadro = 0;
-      compactar(window.scrollY > 48);
+      const y = Math.max(0, window.scrollY);
+      compactar(y > 48);
+      if (y <= 8 || Math.abs(y - anterior) >= 5) {
+        const caixa = categorias?.getBoundingClientRect();
+        const acimaDoMeio = !caixa || caixa.top + caixa.height / 2 >= 0;
+        if (y <= 8) ocultar(false);
+        else if (y > anterior) ocultar(true);
+        else if (acimaDoMeio) ocultar(false);
+        anterior = y;
+      }
       const limite = Math.max(96, Math.min(innerHeight * 0.28, 220));
       const fim =
         scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -109,6 +121,7 @@ export default function Navegacao({
       className={s.barra}
       ref={nav}
       data-compacto={compacto}
+      data-oculto={oculto && !aberto}
     >
       {aberto && (
         <div

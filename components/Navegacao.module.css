@@ -238,3 +238,18 @@
     }
   }
 }
+
+.barra[data-oculto="true"]:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 20px));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .barra[data-oculto="true"] {
+    transition: transform 0.24s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .barra[data-oculto="false"] {
+    transition:
+      transform 0.28s var(--curva),
+      background-color 0.18s;
+  }
+}

@@ -146,7 +146,7 @@ export default function Cardapio({
     return (
       <article
         key={[categoria, favoritos, sub, ordem, compacto, p.id].join("-")}
-        style={{ animationDelay: Math.min(i, 5) * 45 + "ms" }}
+        style={{ animationDelay: Math.min(i, 3) * 25 + "ms" }}
         data-esgotado={!!p.esgotado}
         data-ativo={vitrine && i === posicao && lanches.includes(p)}
       >

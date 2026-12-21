@@ -586,7 +586,7 @@ dialog h3 {
     animation: pousarRC 0.66s var(--curva);
   }
   #inicio nav .marca-rc svg {
-    animation: escreverRC 0.42s var(--curva);
+    animation: escreverRC 0.28s var(--curva);
   }
   #inicio nav button[aria-expanded="true"] svg {
     animation: marcarRC 0.23s var(--curva);
@@ -594,29 +594,29 @@ dialog h3 {
   main section h2[data-entrou],
   [data-entrada="filtros"][data-entrou] > *,
   .rodape-rc[data-entrou] > div {
-    animation: surgirRC 0.42s var(--curva);
+    animation: surgirRC 0.28s var(--curva);
   }
   [data-entrada="placas"][data-entrou] > a,
   [data-entrada="prato"][data-entrou],
   [data-entrada="retrato"][data-entrou] {
-    animation: pousarRC 0.56s var(--curva) backwards;
+    animation: pousarRC 0.34s var(--curva) backwards;
   }
   [data-entrada="placas"] > a:nth-child(2) {
-    animation-delay: 75ms;
+    animation-delay: 40ms;
   }
   [data-entrada="placas"] > a:nth-child(3) {
-    animation-delay: 150ms;
+    animation-delay: 80ms;
   }
   [data-entrada="oferta"][data-entrou] > span,
   [data-entrada="retrato"][data-entrou] > svg:last-child {
-    animation: marcarRC 0.43s 0.16s var(--curva) backwards;
+    animation: marcarRC 0.3s 0.06s var(--curva) backwards;
   }
   [data-entrada="oferta"][data-entrou] > strong {
-    animation: surgirRC 0.42s 0.1s var(--curva) backwards;
+    animation: surgirRC 0.28s 0.04s var(--curva) backwards;
   }
   [data-entrada="assinatura"][data-entrou],
   #titulo-chef[data-entrou] svg {
-    animation: escreverRC 0.65s var(--curva);
+    animation: escreverRC 0.38s var(--curva);
   }
   [data-entrada="perguntas"][data-entrou] h3 {
     animation: surgirRC 0.36s var(--curva) backwards;
@@ -628,7 +628,7 @@ dialog h3 {
     animation-delay: 80ms;
   }
   [data-entrada="perguntas"] > :nth-child(n + 4) h3 {
-    animation-delay: 120ms;
+    animation-delay: 75ms;
   }
   .pedido input:checked,
   .pedido .quantidade b,
@@ -669,7 +669,60 @@ dialog h3 {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #como-pedir [data-visivel] li img {animation-delay:.2s}
-  #como-pedir [data-visivel] li:nth-child(2) img {animation-delay:.36s}
-  #como-pedir [data-visivel] li:nth-child(3) img {animation-delay:.52s}
+  #como-pedir [data-visivel] li img {
+    animation-delay: 0.08s;
+  }
+  #como-pedir [data-visivel] li:nth-child(2) img {
+    animation-delay: 0.15s;
+  }
+  #como-pedir [data-visivel] li:nth-child(3) img {
+    animation-delay: 0.22s;
+  }
+}
+
+.abertura-rc {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .abertura-rc {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+      ellipse at 50% 45%,
+      #c3162c,
+      var(--acao) 38%,
+      var(--vinho)
+    );
+    color: white;
+    pointer-events: none;
+    animation: subirRC 0.38s 0.32s cubic-bezier(0.72, 0, 0.22, 1) forwards;
+  }
+  .abertura-rc .marca-rc {
+    font-size: clamp(34px, 9vw, 64px);
+    rotate: -3deg;
+    animation: assinarRC 0.28s var(--curva);
+  }
+  .abertura-rc .marca-rc svg {
+    animation: escreverRC 0.26s 0.06s var(--curva) backwards;
+  }
+  body:has(:target) .abertura-rc,
+  body:has(:focus-visible) .abertura-rc {
+    visibility: hidden;
+  }
+  @keyframes subirRC {
+    to {
+      transform: translateY(-101%);
+      visibility: hidden;
+    }
+  }
+  @keyframes assinarRC {
+    from {
+      scale: 0.92;
+      opacity: 0.5;
+      translate: 0 6px;
+    }
+  }
 }
